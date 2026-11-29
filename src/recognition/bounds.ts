@@ -179,22 +179,40 @@ export function findCard(frame: HTMLCanvasElement, guide: Rect, debug?: Record<s
     }
   }
 
-  const lefts: Side[] = [], rights: Side[] = [], tops: Side[] = [], bottoms: Side[] = []
+  // The card's own angle first: its four edges and every printed line inside it (art
+  // box, text frames) pile up at one angle, and the projections are sharpest there.
+  // Loose cards fanned out underneath lie at other angles; sides are only taken from
+  // within a few degrees of the card's, which keeps their edges out of the running.
+  const cols = new Map<number, Float32Array>(), rowsAt = new Map<number, Float32Array>()
+  const sharpAt: { deg: number; sharp: number }[] = []
   for (const deg of ANGLES) {
     const tan = Math.tan((deg * Math.PI) / 180)
-    const col = project(mx, w, h, tan, true)
+    const col = project(mx, w, h, tan, true), row = project(my, w, h, tan, false)
+    cols.set(deg, col); rowsAt.set(deg, row)
+    const peaks = (prof: Float32Array) => { const v: number[] = []; for (let i = 1; i < prof.length - 1; i++) if (prof[i] >= 0.3 && prof[i] >= prof[i - 1] && prof[i] >= prof[i + 1]) v.push(prof[i]); return v.sort((a, b) => b - a).slice(0, 4).reduce((a, b) => a + b, 0) }
+    sharpAt.push({ deg, sharp: peaks(col) + peaks(row) })
+  }
+  // The three sharpest angles at least five degrees apart (the table's edge or the
+  // stack underneath can be sharper than the card): each is searched, the best quad wins.
+  const centres: number[] = []
+  for (const s of [...sharpAt].sort((a, b) => b.sharp - a.sharp)) { if (centres.every((c) => Math.abs(c - s.deg) >= 5)) centres.push(s.deg); if (centres.length === 3) break }
+
+  const gw = guide.w * scale, gcx = (guide.x + guide.w / 2) * scale, gcy = (guide.y + guide.h / 2) * scale
+  let best: { score: number; q: Quad; L: Side; R: Side; T: Side; B: Side } | null = null
+  for (const centre of centres) {
+  const lefts: Side[] = [], rights: Side[] = [], tops: Side[] = [], bottoms: Side[] = []
+  for (const deg of ANGLES) {
+    if (Math.abs(deg - centre) > 4) continue
+    const tan = Math.tan((deg * Math.PI) / 180)
+    const col = cols.get(deg)!, row = rowsAt.get(deg)!
     collect(col, 0, Math.floor(w * 0.45), tan, lefts)
     collect(col, Math.ceil(w * 0.55), w, tan, rights)
-    const row = project(my, w, h, tan, false)
     collect(row, 0, Math.floor(h * 0.45), tan, tops)
     collect(row, Math.ceil(h * 0.55), h, tan, bottoms)
   }
   const top4 = (s: Side[]) => s.sort((a, b) => b.c - a.c).slice(0, 4)
   const L4 = top4(lefts), R4 = top4(rights), T4 = top4(tops), B4 = top4(bottoms)
-  if (!L4.length || !R4.length || !T4.length || !B4.length) return null
-
-  const gw = guide.w * scale, gcx = (guide.x + guide.w / 2) * scale, gcy = (guide.y + guide.h / 2) * scale
-  let best: { score: number; q: Quad; L: Side; R: Side; T: Side; B: Side } | null = null
+  if (!L4.length || !R4.length || !T4.length || !B4.length) continue
   for (const L of L4) for (const R of R4) for (const T of T4) for (const B of B4) {
     const tl = cross(L, T, w, h), tr = cross(R, T, w, h), br = cross(R, B, w, h), bl = cross(L, B, w, h)
     const cw = (dist(tl, tr) + dist(bl, br)) / 2, ch = (dist(tl, bl) + dist(tr, br)) / 2
@@ -223,6 +241,7 @@ export function findCard(frame: HTMLCanvasElement, guide: Rect, debug?: Record<s
     const score = strength + Math.min(1, con / 0.2) * 0.3 + (cw / gw - 1) * 0.3 - aspectErr * 2 - off * 0.3
     if (debug) debug.push({ score, strength, con, sL, sR, sT, sB, outer: cw / gw - 1, aspectErr, off, l: tl.x / w, t: tl.y / h, r: br.x / w, b: br.y / h })
     if (!best || score > best.score) best = { score, q: { tl, tr, br, bl }, L, R, T, B }
+  }
   }
   if (!best) return null
 
