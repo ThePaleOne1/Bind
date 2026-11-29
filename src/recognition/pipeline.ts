@@ -100,7 +100,9 @@ export function locateCard(frame: HTMLCanvasElement, wide: Roi, guide: Roi, prev
   const roi: Roi = found ? { x: wide.x + r.x / scale / vw, y: wide.y + r.y / scale / vh, w: r.w / scale / vw, h: r.h / scale / vh } : (prev ?? guide)
   const cur = prev ?? guide
   const moved = !!found && (Math.abs(roi.x - cur.x) > 0.01 || Math.abs(roi.y - cur.y) > 0.01 || Math.abs(roi.w - cur.w) > 0.01 || Math.abs(roi.h - cur.h) > 0.01)
-  const canvas = found ? warpCard(frame, found.quad, avoid) : cropCanvas(frame, r, avoid)
+  // Square to within a third of a degree: a plain crop, since every resampling pass
+  // softens the small print a little and there is nothing to straighten.
+  const canvas = found && (Math.abs(found.tilt) >= 0.35 || found.skew >= 2.5) ? warpCard(frame, found.quad, avoid) : cropCanvas(frame, r, avoid)
   return { canvas, found: !!found, roi, moved, tilt: found?.tilt ?? 0, skew: found?.skew ?? 0 }
 }
 

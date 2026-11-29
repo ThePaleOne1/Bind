@@ -227,7 +227,9 @@ export async function tieBreak(ocr: { corner: string; bottom: string }, close: C
   // ...and the digits actually read must contain the number or the set size as printed:
   // the confusion costs otherwise let a copyright-line fragment fit anything.
   const verbatim = (c: Candidate) => { const n = c.entry.n.replace(/^[A-Z]+/, '').padStart(3, '0'), tot = String(c.entry.total).padStart(3, '0'); return runs.some((r) => r.includes(n) || r.includes(tot)) }
-  const sure = t && ((t.num >= 0.85 && verbatim(t.c)) || (t.ill >= 0.5 && t.num >= 0.5))
+  // The illustrator route needs a real match of the credit and a fair number fit: a half
+  // match on a garbled credit beside a loose fit committed a Sentret for a Meowstic.
+  const sure = t && ((t.num >= 0.85 && verbatim(t.c)) || (t.ill >= 0.6 && t.num >= 0.6))
   const pick = t && sure && t.s >= 0.45 && (!u || t.s - u.s >= 0.1) ? t : null
   return { ranked, pick }
 }

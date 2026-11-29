@@ -27,6 +27,8 @@ interface Attempt {
   /** Card rotation in the frame (degrees), flattened before the read. */
   tilt?: number
   skew?: number
+  /** Where the card was found in the wide grab (fractions of it), for the wide thumbnail. */
+  box?: [number, number, number, number]
   cardPct: number            // detected card width as % of the guide
   ocr: Recognition['ocr']
   number: string | null
@@ -49,19 +51,11 @@ interface CardRun { index: number; card: BenchCard; attempts: Attempt[]; started
  */
 const DRAFT_KEY = 'bench:draft'
 
-/** A small copy of the wide grab with the located card outlined (video fractions → frame pixels). */
-function wideThumb(frame: HTMLCanvasElement, loc: { found: boolean; roi: Roi }, wide: Roi, v: HTMLVideoElement): string {
-  const c = document.createElement('canvas')
-  const sc = Math.min(1, 640 / frame.height)
-  c.width = Math.max(1, Math.round(frame.width * sc)); c.height = Math.max(1, Math.round(frame.height * sc))
-  const ctx = c.getContext('2d')!
-  ctx.drawImage(frame, 0, 0, c.width, c.height)
-  if (loc.found) {
-    const k = c.width / (wide.w * v.videoWidth)
-    ctx.strokeStyle = '#00e676'; ctx.lineWidth = 2
-    ctx.strokeRect((loc.roi.x - wide.x) * v.videoWidth * k, (loc.roi.y - wide.y) * v.videoHeight * k, loc.roi.w * v.videoWidth * k, loc.roi.h * v.videoHeight * k)
-  }
-  return c.toDataURL('image/jpeg', 0.6)
+/** Where the located card sits in the wide grab, as fractions of it (drawn on at the desk, never on the picture itself). */
+function wideBox(loc: { found: boolean; roi: Roi }, wide: Roi): [number, number, number, number] | undefined {
+  if (!loc.found) return undefined
+  const f = (v: number) => Math.round(v * 1000) / 1000
+  return [f((loc.roi.x - wide.x) / wide.w), f((loc.roi.y - wide.y) / wide.h), f(loc.roi.w / wide.w), f(loc.roi.h / wide.h)]
 }
 interface Draft {
   id: string
@@ -188,7 +182,7 @@ export default function Bench() {
         if (loc.moved) { track.current = loc.roi; layout() }
         // The whole wide grab once per card, with the edges the locator chose drawn on:
         // how the card sits in the jig is what the locator is judged on at the desk.
-        if (i === 0) crops.current.push({ card: idx, i, jpeg: wideThumb(grab.canvas, loc, wide, v), kind: 'wide' })
+        if (i === 0) crops.current.push({ card: idx, i, jpeg: thumb(grab.canvas, 720, 0.6), kind: 'wide' })
         const rec = await recognize(loc.canvas, { ja })
         const cropIndex = crops.current.length
         crops.current.push({ card: idx, i, jpeg: thumb(loc.canvas, 480, 0.5), kind: 'card' })
@@ -199,7 +193,7 @@ export default function Bench() {
         crops.current.push({ card: idx, i, jpeg: thumb(cc, 150, 0.8), kind: 'corner' })
         const best = rec.alternatives[0] ?? null
         const a: Attempt = {
-          i, ms: performance.now() - t0, still: grab.still, found: loc.found, tilt: Math.round(loc.tilt * 10) / 10, skew: Math.round(loc.skew * 10) / 10,
+          i, ms: performance.now() - t0, still: grab.still, found: loc.found, tilt: Math.round(loc.tilt * 10) / 10, skew: Math.round(loc.skew * 10) / 10, box: wideBox(loc, wide),
           cardPct: Math.round(loc.roi.w / guide.w * 100),
           ocr: rec.ocr,
           number: rec.parsed.number, total: rec.parsed.total, nameGuess: rec.parsed.nameGuess, setCodes: rec.parsed.setCodes,

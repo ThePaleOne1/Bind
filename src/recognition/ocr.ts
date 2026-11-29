@@ -188,7 +188,7 @@ export interface OcrBands { top: string; bottom: string; corner: string }
 // Regions as fractions of the card: [x, y, w, h, output height in px]
 // Output heights are chosen so the smallest text in the band comes out ~25–35 px tall.
 const REGIONS = {
-  top: [0.03, 0.02, 0.94, 0.095, 220] as const,     // name + HP: stops above the artwork, which otherwise reads as junk lines
+  top: [0.03, 0.0, 0.94, 0.11, 250] as const,       // name + HP from the very top (a crop to the sleeve's edge shifts it down); stops above the artwork, which otherwise reads as junk lines
   bottom: [0.02, 0.85, 0.96, 0.15, 400] as const,   // illustrator credit, number (small print, any era)
   corner: [0, 0.9, 0.5, 0.1, 360] as const,         // bottom-left: number on BW → SV era
   number: [0.03, 0.915, 0.42, 0.06, 110] as const,  // just the "032/191" line on SV-era cards, read as one line of digits
@@ -229,9 +229,18 @@ export async function readPrimary(card: HTMLCanvasElement): Promise<{ top: strin
       const y0 = fy + (num.bbox.y0 / hit.nb.height) * fh, y1 = fy + (num.bbox.y1 / hit.nb.height) * fh
       const ch = (y1 - y0) * 1.7, cy = Math.max(0, y0 - (ch - (y1 - y0)) / 2)
       const cw = sx - fx - 0.004
-      if (cw <= 0.04) return ''
       await w2.setParameters({ tessedit_pageseg_mode: PSM.SINGLE_LINE, tessedit_char_whitelist: CODE_CHARS })
-      return clean((await w2.recognize(band(card, fx, cy, cw, ch, 120, 'code', true), {}, OUTPUT)).data.text)
+      let left = ''
+      if (cw > 0.04) left = clean((await w2.recognize(band(card, fx, cy, cw, ch, 120, 'code', true), {}, OUTPUT)).data.text)
+      // Japanese cards print the set code to the right of the number instead ("077/063 M1S",
+      // left of it only the regulation mark): when nothing code-shaped came from the left,
+      // read the strip on the right.
+      if (/(?:^|\s)[A-Z]{1,4}\d{0,2}[A-Z]?(?:\s|$)/.test(left)) return left
+      const ex = fx + (num.bbox.x1 / hit.nb.width) * fw + 0.004
+      const rw = fx + fw - ex
+      if (rw <= 0.04) return left
+      const right = clean((await w2.recognize(band(card, ex, cy, rw, ch, 120, 'code2', true), {}, OUTPUT)).data.text)
+      return `${left} ${right}`.trim()
     }
     try {
       // Where the number line is, the corner block's own line boxes say: cards differ by a

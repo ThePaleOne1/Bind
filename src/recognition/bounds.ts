@@ -226,6 +226,18 @@ export function findCard(frame: HTMLCanvasElement, guide: Rect, debug?: Record<s
   }
   if (!best) return null
 
+  // The short sides are measured in half-degree steps over a hundred pixels, so a card
+  // flat under the lens still comes out with its sides a degree or three from parallel.
+  // Below a real keystone, opposite sides are taken as parallel (their mean angle): the
+  // warp is then a plain rotation, drawn in one pass, with no false stretch.
+  const deg = (t: number) => (Math.atan(t) * 180) / Math.PI
+  const skew = (Math.abs(deg(best.L.tan) - deg(best.R.tan)) + Math.abs(deg(best.T.tan) - deg(best.B.tan))) / 2
+  if (skew < 2.5) {
+    const tv = (best.L.tan + best.R.tan) / 2, th = (best.T.tan + best.B.tan) / 2
+    const L = { ...best.L, tan: tv }, R = { ...best.R, tan: tv }, T = { ...best.T, tan: th }, B = { ...best.B, tan: th }
+    best = { ...best, L, R, T, B, q: { tl: cross(L, T, w, h), tr: cross(R, T, w, h), br: cross(R, B, w, h), bl: cross(L, B, w, h) } }
+  }
+
   // Back to frame pixels, pulled in by half a percent so the background sliver
   // outside the printed edge stays out of the strips.
   const q = best.q
@@ -234,11 +246,9 @@ export function findCard(frame: HTMLCanvasElement, guide: Rect, debug?: Record<s
   const quad: Quad = { tl: pull(q.tl), tr: pull(q.tr), br: pull(q.br), bl: pull(q.bl) }
   const xs = [quad.tl.x, quad.tr.x, quad.br.x, quad.bl.x], ys = [quad.tl.y, quad.tr.y, quad.br.y, quad.bl.y]
   const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys)
-  const deg = (t: number) => (Math.atan(t) * 180) / Math.PI
   // A clockwise turn tips the top edge down to the right (y up with x: positive tan) and
   // the left edge up to the right (x down with y: negative tan).
   const tilt = (deg(best.T.tan) + deg(best.B.tan) - deg(best.L.tan) - deg(best.R.tan)) / 4
-  const skew = (Math.abs(deg(best.L.tan) - deg(best.R.tan)) + Math.abs(deg(best.T.tan) - deg(best.B.tan))) / 2
   return { rect: { x: x0, y: y0, w: x1 - x0, h: y1 - y0 }, quad, tilt, skew }
 }
 

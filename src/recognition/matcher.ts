@@ -65,7 +65,17 @@ function findNumbers(text: string): NumberRead[] {
   // A stray digit glued on before the number ("1053/191": the rarity mark read as 1), or
   // the slash read as a digit and then as itself ("0807/088", "0807/0880" with a stray 0).
   for (const m of s.matchAll(/(?<!\d)\d(\d{3})\s*[\/|]\s*(\d{3})(?!\d)/g)) push(normNumber(m[1]), parseInt(m[2], 10), true, true)
-  for (const m of s.matchAll(/(?<!\d)(\d{3})[741]\s*[\/|]\s*(\d{3})\d?(?!\d)/g)) push(normNumber(m[1]), parseInt(m[2], 10), true, true)
+  for (const m of s.matchAll(/(?<!\d)(\d{3})([741])\s*[\/|]\s*(\d{3})(\d?)(?!\d)/g)) {
+    // "2021 / 2021" is the copyright year twice, not card 202/202.
+    if (/^(?:19|20)\d\d$/.test(m[1] + m[2]) && m[1] + m[2] === m[3] + m[4]) continue
+    push(normNumber(m[1]), parseInt(m[3], 10), true, true)
+  }
+  // ...or the slash dropped but the gap kept ("094 088", "094 0884" with a stray digit): both
+  // halves as printed, three digits each.
+  for (const m of s.matchAll(/(?<![\d\/|])(\d{3}) (\d{3})\d?(?![\d\/|])/g)) {
+    if (/^(?:19|20)\d$/.test(m[2].slice(0, 3)) || /^(?:19|20)\d$/.test(m[1])) continue
+    if (parseInt(m[1], 10) <= parseInt(m[2], 10) * 1.5) push(normNumber(m[1]), parseInt(m[2], 10), true, true)
+  }
   // ...or as itself and then as a digit ("32/4191").
   for (const m of s.matchAll(/(?<!\d)(\d{1,3})\s*[\/|]\s*[741](\d{3})(?!\d)/g)) push(normNumber(m[1]), parseInt(m[2], 10), true, m[1].length === 3)
   // Slash lost by the OCR ("04189", "0 04189", "4 189"): split a digit run as n/total both ways.
@@ -257,7 +267,7 @@ export function matchCards(
     const padded = parsed.numberWeak && parsed.numberPadded && parsed.total != null && index.entries.some((e) => e.n === parsed.number && e.total === parsed.total)
     // The printed form outranks a junk name, not a clearly read one: "mesprit" beside
     // "070/191" still says this is not card 070.
-    const nameReadable = padded && variants.length > 0 && entries.some((e) => e.total === parsed.total && bestSim(variants, e.name) >= 0.5)
+    const nameReadable = padded && variants.length > 0 && entries.some((e) => e.total === parsed.total && e.n !== parsed.number && bestSim(variants, e.name) >= 0.5)
     scored = scoreNumber({ number: parsed.number, total: parsed.total }, { printedForm: padded && !nameReadable })
     // Three digits with no set size are only read right after a set code (energies: "MEE 003");
     // when that code is the best candidate's own, the read is the printed form too.
@@ -299,6 +309,13 @@ export function matchCards(
   const second = scored[1]
   let confidence = best ? Math.min(1, best.score) : 0
   if (best && second && second.score > best.score - 0.05) confidence *= 0.6 // ambiguous
+  // Two sets print the same number over the same size (088/088 in two sets, 033/080 in M2
+  // and M3): with no set code and no readable name there is nothing to choose on, and a
+  // coin toss must not commit. The tie-break can still settle it on the illustrator.
+  if (best && scored.some((c) => c !== best && c.score > best.score - 0.1 && c.entry.n === best.entry.n && Math.abs((c.entry.total ?? 0) - (best.entry.total ?? 0)) <= 2 && c.entry.set !== best.entry.set)) {
+    const simBest = variants.length ? bestSim(variants, best.entry.name) : 0
+    if (simBest < 0.6 && !codeHit(parsed.setCodes, printedCodeOf(best.entry.set, index.sets))) confidence = Math.min(confidence, 0.45)
+  }
   // A Japanese print with the same number and set size as an English best whose name did
   // not really read: do not commit the English card; bring the twin within reach and let
   // the tie-break decide on the illustrator credit, which is Latin on Japanese cards too.
