@@ -4,7 +4,7 @@
  */
 import type { CameraHandle } from './camera'
 import type { Roi } from './frameAnalyzer'
-import { captureRoi, grabRegion, cropCanvas } from './recognizer'
+import { captureRoi, grabRegion, cropCanvas, warpCard } from './recognizer'
 import { findCard } from './bounds'
 
 /** Guide region: card aspect 63:88 centred, 74% of the shorter side wide (fractions of the video). */
@@ -72,12 +72,23 @@ export async function grabWide(video: HTMLVideoElement, cam: CameraHandle | null
   return { canvas: captureRoi(video, wide, avoid), still: false }
 }
 
-export interface Located { canvas: HTMLCanvasElement; found: boolean; roi: Roi; moved: boolean }
+export interface Located {
+  canvas: HTMLCanvasElement
+  found: boolean
+  roi: Roi
+  moved: boolean
+  /** Rotation of the card in the frame (degrees, clockwise), corrected in `canvas`; 0 when not found. */
+  tilt: number
+  /** Perspective between opposite sides (degrees); 0 when not found. */
+  skew: number
+}
 
 /**
- * Find the card inside a wide grab and crop it out. `prev` is where it was last seen
- * (used when the edges cannot be found this time); `roi` in the result is where it is
- * now, in video fractions, and `moved` says it differs from `prev`/the guide by over 1%.
+ * Find the card inside a wide grab and crop it out, flattened: a tilted or
+ * keystoned card is warped square before anything reads it. `prev` is where it was
+ * last seen (used when the edges cannot be found this time); `roi` in the result is
+ * where it is now, in video fractions, and `moved` says it differs from `prev`/the
+ * guide by over 1%.
  */
 export function locateCard(frame: HTMLCanvasElement, wide: Roi, guide: Roi, prev: Roi | null, video: HTMLVideoElement, avoid?: HTMLCanvasElement): Located {
   const vw = video.videoWidth, vh = video.videoHeight
@@ -85,11 +96,12 @@ export function locateCard(frame: HTMLCanvasElement, wide: Roi, guide: Roi, prev
   const toFrame = (r: Roi) => ({ x: (r.x - wide.x) * vw * scale, y: (r.y - wide.y) * vh * scale, w: r.w * vw * scale, h: r.h * vh * scale })
   const guideF = toFrame(guide)
   const found = findCard(frame, guideF)
-  const r = found ?? (prev ? toFrame(prev) : guideF)
+  const r = found?.rect ?? (prev ? toFrame(prev) : guideF)
   const roi: Roi = found ? { x: wide.x + r.x / scale / vw, y: wide.y + r.y / scale / vh, w: r.w / scale / vw, h: r.h / scale / vh } : (prev ?? guide)
   const cur = prev ?? guide
   const moved = !!found && (Math.abs(roi.x - cur.x) > 0.01 || Math.abs(roi.y - cur.y) > 0.01 || Math.abs(roi.w - cur.w) > 0.01 || Math.abs(roi.h - cur.h) > 0.01)
-  return { canvas: cropCanvas(frame, r, avoid), found: !!found, roi, moved }
+  const canvas = found ? warpCard(frame, found.quad, avoid) : cropCanvas(frame, r, avoid)
+  return { canvas, found: !!found, roi, moved, tilt: found?.tilt ?? 0, skew: found?.skew ?? 0 }
 }
 
 /** A small JPEG of a canvas (data URL), for reports. */

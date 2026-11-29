@@ -348,7 +348,7 @@ export default function Scan() {
     const r = locateCard(frame, wide, g, track.current, v, avoid)
     if (r.found) {
       if (r.moved) { track.current = r.roi; analyzer.current.rebaseNext(); layoutFrame() }
-      logEvent('card', `found, ${(r.roi.w / g.w * 100).toFixed(0)}% of guide width`)
+      logEvent('card', `found, ${(r.roi.w / g.w * 100).toFixed(0)}% of guide width, tilt ${r.tilt.toFixed(1)}°${r.skew >= 0.5 ? `, skew ${r.skew.toFixed(1)}°` : ''}`)
     } else logEvent('card', 'not found, using ' + (track.current ? 'last position' : 'guide'))
     return r.canvas
   }

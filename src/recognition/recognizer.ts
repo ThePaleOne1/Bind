@@ -6,6 +6,7 @@ import { similarity } from '../utils/text'
 import type { Roi } from './frameAnalyzer'
 import { sharpnessOf } from './focus'
 import { readFoil, type FoilRead } from './foil'
+import { squareToQuad, type Quad } from './bounds'
 
 export interface Recognition {
   card: CardRecord | null
@@ -62,6 +63,60 @@ export function cropCanvas(src: HTMLCanvasElement, r: { x: number; y: number; w:
   if (c.width !== w || c.height !== h) { c.width = w; c.height = h }
   const ctx = c.getContext('2d', { willReadFrequently: true })!
   ctx.drawImage(src, r.x, r.y, r.w, r.h, 0, 0, w, h)
+  return c
+}
+
+/**
+ * The card inside `quad` (frame pixels, clockwise from top-left) drawn flat into a
+ * reusable software canvas at the card's true 63:88 shape. A plain tilt is an affine
+ * map and the canvas draws it in one resampling pass; real perspective (the lens not
+ * square to the card) goes through a projective inverse map with bilinear sampling.
+ */
+export function warpCard(src: HTMLCanvasElement, quad: Quad, avoid?: HTMLCanvasElement): HTMLCanvasElement {
+  if (cropSlots.length < 2) { cropSlots.push(document.createElement('canvas')); cropSlots.push(document.createElement('canvas')) }
+  const c = cropSlots[0] === avoid ? cropSlots[1] : cropSlots[0]
+  const len = (p: { x: number; y: number }, q: { x: number; y: number }) => Math.hypot(p.x - q.x, p.y - q.y)
+  const W = Math.max(1, Math.round((len(quad.tl, quad.tr) + len(quad.bl, quad.br)) / 2))
+  const H = Math.max(1, Math.round((W * 88) / 63))
+  if (c.width !== W || c.height !== H) { c.width = W; c.height = H }
+  const ctx = c.getContext('2d', { willReadFrequently: true })!
+  const m = squareToQuad(quad)
+  if (Math.abs(m.g) + Math.abs(m.h) < 0.004) {
+    // source = [a/W b/H; d/W e/H]·(i, j) + (c, f); the canvas wants the inverse (source → output).
+    const a = m.a / W, b = m.b / H, d = m.d / W, e = m.e / H
+    const det = a * e - b * d || 1e-9
+    const ia = e / det, ib = -b / det, id = -d / det, ie = a / det
+    ctx.imageSmoothingQuality = 'high'
+    ctx.setTransform(ia, id, ib, ie, -(ia * m.c + ib * m.f), -(id * m.c + ie * m.f))
+    ctx.drawImage(src, 0, 0)
+    ctx.setTransform(1, 0, 0, 1, 0, 0)
+    return c
+  }
+  const xs = [quad.tl.x, quad.tr.x, quad.br.x, quad.bl.x], ys = [quad.tl.y, quad.tr.y, quad.br.y, quad.bl.y]
+  const bx = Math.max(0, Math.floor(Math.min(...xs)) - 1), by = Math.max(0, Math.floor(Math.min(...ys)) - 1)
+  const bw = Math.min(src.width - bx, Math.ceil(Math.max(...xs)) + 2 - bx), bh = Math.min(src.height - by, Math.ceil(Math.max(...ys)) + 2 - by)
+  const sd = src.getContext('2d', { willReadFrequently: true })!.getImageData(bx, by, bw, bh).data
+  const out = ctx.createImageData(W, H), od = out.data
+  const xmax = bw - 2, ymax = bh - 2
+  for (let j = 0; j < H; j++) {
+    const v = (j + 0.5) / H
+    for (let i = 0; i < W; i++) {
+      const u = (i + 0.5) / W
+      const den = m.g * u + m.h * v + 1
+      let x = (m.a * u + m.b * v + m.c) / den - bx, y = (m.d * u + m.e * v + m.f) / den - by
+      if (x < 0) x = 0; else if (x > xmax) x = xmax
+      if (y < 0) y = 0; else if (y > ymax) y = ymax
+      const x0 = x | 0, y0 = y | 0, fx = x - x0, fy = y - y0
+      const p00 = (y0 * bw + x0) * 4, p01 = p00 + 4, p10 = p00 + bw * 4, p11 = p10 + 4
+      const w00 = (1 - fx) * (1 - fy), w01 = fx * (1 - fy), w10 = (1 - fx) * fy, w11 = fx * fy
+      const o = (j * W + i) * 4
+      od[o] = sd[p00] * w00 + sd[p01] * w01 + sd[p10] * w10 + sd[p11] * w11
+      od[o + 1] = sd[p00 + 1] * w00 + sd[p01 + 1] * w01 + sd[p10 + 1] * w10 + sd[p11 + 1] * w11
+      od[o + 2] = sd[p00 + 2] * w00 + sd[p01 + 2] * w01 + sd[p10 + 2] * w10 + sd[p11 + 2] * w11
+      od[o + 3] = 255
+    }
+  }
+  ctx.putImageData(out, 0, 0)
   return c
 }
 
