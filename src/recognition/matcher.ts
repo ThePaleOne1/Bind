@@ -61,9 +61,18 @@ function findNumbers(text: string): NumberRead[] {
   // Lettered numbering carries the letters on both sides (TG12/TG30); "SV 025/198" is the
   // set code sitting next to a plain number and must not be read as SV25.
   const lettered = s.match(/(?<![A-Za-z])((?:TG|GG|RC|SV|SH|SL|SWSH|SM|XY|BW|DP|HGSS)\s?\d{1,3})\s*[\/|]\s*[A-Z]{1,4}\s?(\d{1,3})/i)
-  if (lettered) push(normNumber(lettered[1]), parseInt(lettered[2], 10))
+  if (lettered) {
+    push(normNumber(lettered[1]), parseInt(lettered[2], 10))
+    // "GG12/GG 708": the rarity mark after the size read as a digit; the size is two digits.
+    if (lettered[2].length === 3) push(normNumber(lettered[1]), parseInt(lettered[2].slice(0, 2), 10))
+  }
   // Plain. The total must end there: "191/ 2024" is the copyright year, not 191/202.
-  for (const m of s.matchAll(/(?<!\d)(\d{1,3})\s*[\/|]\s*(\d{1,3})(?!\d)/g)) push(normNumber(m[1]), parseInt(m[2], 10))
+  for (const m of s.matchAll(/(?<!\d)(\d{1,3})\s*[\/|]\s*(\d{1,3})(?!\d)/g)) {
+    push(normNumber(m[1]), parseInt(m[2], 10))
+    // "12/708", "12/700": the galarian-gallery size GG70 with its letters lost and the rarity
+    // mark or a lost letter glued on; the two-digit size is tried too, as a guess.
+    if (m[2].length === 3 && parseInt(m[2], 10) >= 700) push(normNumber(m[1]), parseInt(m[2].slice(0, 2), 10), true)
+  }
   // A stray digit glued on before the number ("1053/191": the rarity mark read as 1), or
   // the slash read as a digit and then as itself ("0807/088", "0807/0880" with a stray 0).
   for (const m of s.matchAll(/(?<!\d)\d(\d{3})\s*[\/|]\s*(\d{3})(?!\d)/g)) push(normNumber(m[1]), parseInt(m[2], 10), true, true)

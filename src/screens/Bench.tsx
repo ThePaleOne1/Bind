@@ -61,7 +61,7 @@ interface Draft {
   id: string
   deckNames: string[]
   runs: CardRun[]
-  crops: { card: number; i: number; jpeg: string; kind?: 'card' | 'corner' | 'wide' }[]
+  crops: { card: number; i: number; jpeg: string; kind?: 'card' | 'corner' | 'corner-right' | 'wide' }[]
   idx: number
   conditions: { lighting: 'overhead' | 'daylight' | 'lamp' | 'dim'; rig: 'jig' | 'handheld'; note: string; endNote: string }
 }
@@ -88,7 +88,7 @@ export default function Bench() {
   const [busy, setBusy] = useState(false)
   const [progress, setProgress] = useState(0)
   const [runs, setRuns] = useState<CardRun[]>([])
-  const crops = useRef<{ card: number; i: number; jpeg: string; kind?: 'card' | 'corner' | 'wide' }[]>([])
+  const crops = useRef<{ card: number; i: number; jpeg: string; kind?: 'card' | 'corner' | 'corner-right' | 'wide' }[]>([])
   const [sending, setSending] = useState(false)
   const [sentNote, setSentNote] = useState<string | null>(null)
   const sessionId = useRef(Math.random().toString(36).slice(2, 8))
@@ -191,6 +191,9 @@ export default function Bench() {
         const cornerIndex = crops.current.length
         const cc = cropCanvas(loc.canvas, { x: 0, y: loc.canvas.height * 0.87, w: loc.canvas.width * 0.6, h: loc.canvas.height * 0.13 }, loc.canvas)
         crops.current.push({ card: idx, i, jpeg: thumb(cc, 150, 0.8), kind: 'corner' })
+        // ...and the bottom-right corner: classic Japanese cards print "No.021" there.
+        const cr = cropCanvas(loc.canvas, { x: loc.canvas.width * 0.4, y: loc.canvas.height * 0.87, w: loc.canvas.width * 0.6, h: loc.canvas.height * 0.13 }, loc.canvas)
+        crops.current.push({ card: idx, i, jpeg: thumb(cr, 150, 0.8), kind: 'corner-right' })
         const best = rec.alternatives[0] ?? null
         const a: Attempt = {
           i, ms: performance.now() - t0, still: grab.still, found: loc.found, tilt: Math.round(loc.tilt * 10) / 10, skew: Math.round(loc.skew * 10) / 10, box: wideBox(loc, wide),
