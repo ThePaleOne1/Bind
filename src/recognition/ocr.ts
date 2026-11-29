@@ -97,6 +97,11 @@ function boxBlur(src: Float32Array, w: number, h: number, r: number): Float32Arr
  *     Tesseract sees dark text on light.
  */
 const bandCanvases = new Map<string, HTMLCanvasElement>()
+/** Preprocessing knobs for the number band, settable from the desk harness to try variants on recorded crops. */
+// Defaults measured on the recorded corner crops (desk harness, 190 crops): the brightest
+// channel with a light unsharp mask read 26 of the 100 hardest foil corners against 14 for
+// the luminance/auto choice, and 40 against 36 on the plain ones.
+export const bandOptions: { channel: 'auto' | 'lum' | 'val' | 'min'; numberH: number; sharpen: number; binarize: boolean; flatten: boolean; pad: number } = { channel: 'val', numberH: 100, sharpen: 1, binarize: false, flatten: true, pad: 0 }
 function band(src: HTMLCanvasElement, fx: number, fy: number, fw: number, fh: number, targetH: number, slot = 'x', delines = false): HTMLCanvasElement {
   const sx = Math.round(fx * src.width), sy = Math.round(fy * src.height)
   const sw = Math.round(fw * src.width), sh = Math.round(fh * src.height)
@@ -124,12 +129,25 @@ function band(src: HTMLCanvasElement, fx: number, fy: number, fw: number, fh: nu
     s1 += l; q1 += l * l; s2 += v; q2 += v * v
   }
   const n0 = w * h
-  const g = (q1 / n0 - (s1 / n0) ** 2) >= (q2 / n0 - (s2 / n0) ** 2) ? lum : val
+  let g = (q1 / n0 - (s1 / n0) ** 2) >= (q2 / n0 - (s2 / n0) ** 2) ? lum : val
+  const knobs = slot === 'number' || slot === 'test'
+  if (knobs) {
+    if (bandOptions.channel === 'lum') g = lum
+    else if (bandOptions.channel === 'val') g = val
+    else if (bandOptions.channel === 'min') { g = new Float32Array(w * h); for (let i = 0, j = 0; i < d.length; i += 4, j++) g[j] = Math.min(d[i], d[i + 1], d[i + 2]) }
+  }
 
   // illumination flattening
-  const bg = boxBlur(g, w, h, Math.max(8, Math.round(h / 3)))
   const flat = new Float32Array(w * h)
-  for (let i = 0; i < g.length; i++) flat[i] = (g[i] / (bg[i] + 8)) * 160
+  if (bandOptions.flatten || !knobs) {
+    const bg = boxBlur(g, w, h, Math.max(8, Math.round(h / 3)))
+    for (let i = 0; i < g.length; i++) flat[i] = (g[i] / (bg[i] + 8)) * 160
+  } else for (let i = 0; i < g.length; i++) flat[i] = g[i]
+  if (knobs && bandOptions.sharpen > 0) {
+    // unsharp mask: strokes against a soft foil pattern
+    const bl = boxBlur(flat, w, h, 2)
+    for (let i = 0; i < flat.length; i++) flat[i] = flat[i] + bandOptions.sharpen * (flat[i] - bl[i])
+  }
 
   // percentile contrast stretch
   const hist = new Uint32Array(1024)
@@ -174,6 +192,14 @@ function band(src: HTMLCanvasElement, fx: number, fy: number, fw: number, fh: nu
     dark = 0   // already upright: never flip again below
   }
   const invert = dark > n * 0.55
+  if (knobs && bandOptions.binarize) {
+    // Otsu threshold on the stretched band
+    const hh = new Uint32Array(256); for (let i = 0; i < out.length; i++) hh[out[i]]++
+    let sum = 0; for (let t = 0; t < 256; t++) sum += t * hh[t]
+    let sumB = 0, wB = 0, bestV = 0, thr = 127
+    for (let t = 0; t < 256; t++) { wB += hh[t]; if (!wB) continue; const wF = out.length - wB; if (!wF) break; sumB += t * hh[t]; const mB = sumB / wB, mF = (sum - sumB) / wF; const v = wB * wF * (mB - mF) * (mB - mF); if (v > bestV) { bestV = v; thr = t } }
+    for (let i = 0; i < out.length; i++) out[i] = out[i] > thr ? 255 : 0
+  }
   for (let i = 0, j = 0; i < d.length; i += 4, j++) {
     const v = invert ? 255 - out[j] : out[j]
     d[i] = d[i + 1] = d[i + 2] = v
@@ -264,7 +290,7 @@ export async function readPrimary(card: HTMLCanvasElement): Promise<{ top: strin
         const firstDigits = (cands[0].l.words ?? []).find((w: any) => w.bbox && (w.text.match(/\d/g) ?? []).length >= 2)
         const fx = firstDigits ? Math.max(cx, cx + (firstDigits.bbox.x0 / cb.width) * cw - 0.025) : cx + cw * 0.18
         for (const delines of [false, true]) {
-          const t = await readDigits(fx, fy, cx + cw * 0.95 - fx, fh, 100, delines, true)
+          const t = await readDigits(fx, fy - lh * bandOptions.pad, cx + cw * 0.95 - fx, fh + 2 * lh * bandOptions.pad, bandOptions.numberH, delines, true)
           if (numRe.test(t.text)) { hit = t; break }
           if (!line) line = t.text
         }

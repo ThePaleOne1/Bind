@@ -38,7 +38,7 @@ const DW = 160            // analysis width in px
 const EDGE = 0.10         // gradient (0–1 luminance) that counts as an edge
 const ASPECT = 63 / 88
 const ANGLES: number[] = []
-for (let a = -12; a <= 12.01; a += 0.5) ANGLES.push(a)   // a card a dozen degrees off square is still found
+for (let a = -20; a <= 20.01; a += 0.5) ANGLES.push(a)   // a hand-held card twenty degrees off square is still found
 
 const scratch = document.createElement('canvas')
 const sctx = scratch.getContext('2d', { willReadFrequently: true })!

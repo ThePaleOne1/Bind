@@ -23,6 +23,8 @@ export interface Parsed {
   numberWeak: boolean
   /** ...but both halves were three digits, as printed. */
   numberPadded: boolean
+  /** The corner and bottom text the numbers were read from (for counting how often each was seen). */
+  rawDigits?: string
   /** Other ways the digits could be read (slash dropped, second band); tried when the first finds nothing. */
   numberAlts: NumberRead[]
   nameGuess: string
@@ -70,12 +72,6 @@ function findNumbers(text: string): NumberRead[] {
     if (/^(?:19|20)\d\d$/.test(m[1] + m[2]) && m[1] + m[2] === m[3] + m[4]) continue
     push(normNumber(m[1]), parseInt(m[3], 10), true, true)
   }
-  // ...or the slash dropped but the gap kept ("094 088", "094 0884" with a stray digit): both
-  // halves as printed, three digits each.
-  for (const m of s.matchAll(/(?<![\d\/|])(\d{3}) (\d{3})\d?(?![\d\/|])/g)) {
-    if (/^(?:19|20)\d$/.test(m[2].slice(0, 3)) || /^(?:19|20)\d$/.test(m[1])) continue
-    if (parseInt(m[1], 10) <= parseInt(m[2], 10) * 1.5) push(normNumber(m[1]), parseInt(m[2], 10), true, true)
-  }
   // ...or as itself and then as a digit ("32/4191").
   for (const m of s.matchAll(/(?<!\d)(\d{1,3})\s*[\/|]\s*[741](\d{3})(?!\d)/g)) push(normNumber(m[1]), parseInt(m[2], 10), true, m[1].length === 3)
   // Slash lost by the OCR ("04189", "0 04189", "4 189"): split a digit run as n/total both ways.
@@ -94,10 +90,19 @@ function findNumbers(text: string): NumberRead[] {
   }
   // "SPoJ0327191": number, slash read as a digit (7, 1 or 4, sometimes two of them:
   // "203277191"), total, often glued to the set code's letters. Only the 3+1+3 split makes sense.
-  for (const m of s.matchAll(/(?<!\d)(\d{3})[741]{1,2}(\d{3})\d{0,2}(?!\d)/g)) {
+  for (const m of s.matchAll(/(?<!\d)\d?(\d{3})[741]{1,2}(\d{3})\d{0,3}(?!\d)/g)) {
     const total = parseInt(m[2], 10)
     if (parseInt(m[1], 10) <= total * 1.5 && !/^(?:19|20)\d\d$/.test(m[2])) push(normNumber(m[1]), total, true, true)
   }
+  // ...or the slash dropped but the gap kept ("094 088", "094 0884" with a stray digit): both
+  // halves as printed, three digits each. After the forms above: "088 094 / 40947088" has
+  // the halves swapped in the first pair and right in the second.
+  for (const m of s.matchAll(/(?<![\d\/|])(\d{3}) (\d{3})\d?(?![\d\/|])/g)) {
+    if (/^(?:19|20)\d$/.test(m[2].slice(0, 3)) || /^(?:19|20)\d$/.test(m[1])) continue
+    if (parseInt(m[1], 10) <= parseInt(m[2], 10) * 1.5) push(normNumber(m[1]), parseInt(m[2], 10), true, true)
+  }
+  // A digit split off the front of the number by a space ("1 16/191" for 116/191).
+  for (const m of s.matchAll(/(?<!\d)(\d) ([1-9]\d)\s*[\/|]\s*(\d{3})(?!\d)/g)) push(normNumber(m[1] + m[2]), parseInt(m[3], 10), true, true)
   // No set size printed (basic energies: "MEE EN 003", "SVE 003"): three digits right after
   // a set code. A guess, since any three digits beside capitals would fit.
   for (const m of s.matchAll(/(?<![A-Za-z])(?!HP|LV)[A-Z]{2,4}[\]\)\|\s]{0,3}(?:EN\s)?(\d{3})(?![\d\/|])/g)) push(normNumber(m[1]), null, true)
@@ -150,7 +155,7 @@ export function parseOcr(t: OcrText): Parsed {
     `${t.corner ?? ''} ${t.bottom}`.toUpperCase().replace(/-/g, '').split(/[^A-Z0-9+]+/)
       .filter((w) => (/^[A-Z]{1,4}\d{1,2}[A-Z]?$|^[A-Z]{1,2}\d?[A-Z]$|^[A-Z]{3}E?E?N$/.test(w)) && w.length >= 2 && w.length <= 6),
   ))
-  return { number, total, numberWeak, numberPadded, numberAlts, nameGuess, illustratorGuess, setCodes }
+  return { number, total, numberWeak, numberPadded, numberAlts, nameGuess, illustratorGuess, setCodes, rawDigits: `${t.corner ?? ''} ${t.bottom ?? ''}` }
 }
 
 /** Set id as the OCR would see the printed code: "ja:M2a" → "M2A". */
@@ -192,9 +197,18 @@ export function nameVariants(guess: string): string[] {
   return v.filter((x, i, a) => x.length >= 3 && a.indexOf(x) === i)
 }
 
+// Words of a card name that say nothing on their own.
+const BLAND = new Set(['energy', 'basic', 'special', 'trainer', 'pokemon', 'pokémon', 'team', 'grunt', 'ball', 'rocket', 'professor'])
 const bestSim = (variants: string[], name: string) => {
   let sim = 0
   for (const v of variants) sim = Math.max(sim, similarity(v, name))
+  // One long word of the band against one long word of the name: "tjelenathic" is
+  // Telepathic Psychic Energy, which the whole name never shows.
+  const words = name.toLowerCase().split(/[^a-zé]+/).filter((w) => w.length >= 6 && !BLAND.has(w))
+  if (words.length) for (const v of variants) {
+    if (v.includes(' ') || v.length < 5) continue
+    for (const w of words) sim = Math.max(sim, similarity(v, w) * 0.95)
+  }
   return sim
 }
 
@@ -222,17 +236,49 @@ export function matchCards(
   let scored: Candidate[] = []
   const variants = nameVariants(parsed.nameGuess)
 
+  // One digit of the set size read as its usual confusion ("197" for 191): same length,
+  // one position apart, and that pair a known swap.
+  const totalConfusable = (a: number, b: number) => {
+    const x = String(a), y = String(b)
+    if (x.length !== y.length) return false
+    let diff = 0
+    for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) { diff++; if (confusable(x[i], y[i]) >= 1) return false }
+    return diff === 1
+  }
+  // Two numbers one usual confusion apart ("081" and "087"): the same print read twice.
+  const oneOff = (a: string, b: string) => { const x = a.replace(/^[A-Z]+/, '').padStart(3, '0'), y = b.replace(/^[A-Z]+/, '').padStart(3, '0'); let d = 0; for (let i = 0; i < 3; i++) if (x[i] !== y[i]) d += confusable(x[i], y[i]) >= 1 ? 2 : 1; return d <= 1 }
+  // A real word was read in the name band (five letters or more): junk is shorter.
+  const wordRead = /[a-z]{4,}/i.test(parsed.nameGuess)
   const scoreNumber = (read: NumberRead, opts2: { printedForm?: boolean } = {}): Candidate[] => {
     const out: Candidate[] = []
     const bare = /^\d+$/.test(read.number)
+    const cands: { e: IndexEntry; sim: number; code: boolean }[] = []
     for (const e of entries) {
       // Lettered numbering (GG12/GG70, TG05/TG30) often loses its letters on the foil: the
       // bare digits still count when the set size agrees.
       const lettered = bare && read.total != null && e.total === read.total && /^(GG|TG|RC|SV|SWSH)\d/.test(e.n) && e.n.replace(/^[A-Z]+/, '') === read.number
       if (e.n !== read.number && !lettered) continue
+      cands.push({ e, sim: e.lang === 'ja' || !variants.length ? 0 : bestSim(variants, e.name), code: codeHit(parsed.setCodes, printedCodeOf(e.set, index.sets)) })
+    }
+    // The name band reads as one of these cards: then a name that does not fit is evidence
+    // against. When it fits none of them it is junk (foil, glare) and says nothing...
+    const nameReads = cands.some((c) => c.sim >= 0.6)
+    // ...unless it reads as another card of the same set size: "Rust Syndicate Grunt" over
+    // "087/084" is card 081 with its 1 read as 7, not Goldeen 087. That card joins the
+    // candidates when its number is one confusion away, and the others are marked down.
+    let other: IndexEntry | null = null
+    if (variants.length && read.total != null && wordRead) {
+      for (const e of entries) {
+        if (e.lang === 'ja' || e.total !== read.total || e.n === read.number) continue
+        if (bestSim(variants, e.name) >= 0.6) { other = e; break }
+      }
+    }
+    if (other && oneOff(other.n, read.number)) out.push({ entry: other, score: 0.78 + nudge(other.set) })
+    for (const { e, sim, code } of cands) {
       let s = 0.45
       if (read.total != null) {
         if (e.total === read.total) s += 0.35
+        else if ((code || sim >= 0.5) && totalConfusable(e.total, read.total)) s += 0.3     // "SSP 032/197", "Mesprit 079/197": the code or the name says sv08, whose size is 191
         else if (Math.abs(e.total - read.total) <= 2) s += 0.1
         else if (String(read.total).length >= 2 && String(e.total).startsWith(String(read.total))) s += 0.25   // last digit lost: "116/19"
         else s -= 0.2
@@ -242,18 +288,16 @@ export function matchCards(
         // The name is Japanese and unreadable; the printed set code decides instead. Without
         // it the English card with the same number keeps winning, as it should.
         // "Expect Japanese" mode: a Japanese print needs no code to be in the running.
-        s += codeHit(parsed.setCodes, printedCodeOf(e.set, index.sets)) ? 0.3 : opts.ja && !read.weak && read.total != null ? 0.1 : -0.35
+        s += code ? 0.3 : opts.ja && !read.weak && read.total != null ? 0.1 : -0.35
       } else {
         // English prints carry a code too from Scarlet & Violet on (SSP, MEE): a match is a
         // nudge; its absence says nothing, older cards have none and the code may not be known.
-        if (codeHit(parsed.setCodes, printedCodeOf(e.set, index.sets))) s += 0.2
-        if (variants.length) {
-          const sim = bestSim(variants, e.name)
-          // A clearly different name is evidence against, but only when enough of it was read,
-          // and not against the printed form of the number ("034/088" read whole): the name
-          // band on a foil card is often junk while the number is right.
-          s += 0.3 * sim - (sim < 0.2 && parsed.nameGuess.length >= 4 && !opts2.printedForm ? 0.25 : 0)
-        }
+        if (code) s += 0.2
+        // A clearly different name is evidence against, but only when the band read as a
+        // name at all, and not against the printed form of the number ("034/088" read
+        // whole): the name band on a foil card is often junk while the number is right.
+        if (variants.length) s += 0.3 * sim - (sim < 0.2 && (nameReads || (read.total == null && wordRead)) && !opts2.printedForm ? 0.25 : 0)
+        if (other && sim < 0.3) s -= 0.35
       }
       out.push({ entry: e, score: s })
     }
@@ -277,11 +321,17 @@ export function matchCards(
   // The first reading found no card with that number and total: try the other readings.
   // A reading with a real slash needs number + total to match a card outright; a guessed
   // split (slash dropped) also needs the name to agree, or it is too easy to hit by chance.
-  if (!scored.length || scored[0].score < 0.8) {
+  const simOf = (c?: Candidate) => (c && variants.length ? bestSim(variants, c.entry.name) : 0)
+  if (!scored.length || scored[0].score < 0.8 || simOf(scored[0]) < 0.3) {
+    const weakName = !scored.length || simOf(scored[0]) < 0.3
     for (const alt of parsed.numberAlts) {
       const alted = scoreNumber(alt)
       const need = alt.weak ? 0.92 : 0.8
-      if (alted.length && alted[0].score >= need) {
+      if (!alted.length) continue
+      // The name band reads as the card of another reading of the number and not as this
+      // one's ("16/191" beside "Koraidon", which is 116/191): that reading is the card.
+      const named = weakName && scored.length > 0 && simOf(alted[0]) >= 0.6 && alted[0].score >= need - 0.15
+      if (alted[0].score >= need && (!scored.length || scored[0].score < 0.8) || named) {
         scored = alted
         parsed = { ...parsed, number: alt.number, total: alt.total }
         break
@@ -292,6 +342,7 @@ export function matchCards(
   // Name fallback when the number gave nothing usable (misread digits are common under glare).
   const numberWeak = scored.length === 0 || scored[0].score < 0.5
   if (numberWeak && parsed.nameGuess.length >= 3) {
+    const setTotals = new Set(Object.values(index.sets).map((s) => s.total))
     const seen = new Set(scored.map((c) => c.entry.id))
     for (const e of entries) {
       if (seen.has(e.id) || e.lang === 'ja') continue
@@ -300,7 +351,11 @@ export function matchCards(
       // The set total is usually read right even when the number is not: a name match
       // in a set with that total is near-certain.
       const totalHit = parsed.total != null && e.total === parsed.total
-      scored.push({ entry: e, score: sim * 0.6 + (totalHit ? 0.3 : 0) + nudge(e.set) })
+      // A number was read with a real slash and it is not this card's within one confusion:
+      // the name alone must not commit ("0/196" beside "Mimikyu" is not Mimikyu 033).
+      // ...a read over a size no set has ("5/519") is junk and contradicts nothing.
+      const contradicted = parsed.number != null && !parsed.numberWeak && parsed.total != null && setTotals.has(parsed.total) && !oneOff(e.n, parsed.number)
+      scored.push({ entry: e, score: Math.min(contradicted ? 0.45 : 1, sim * 0.6 + (totalHit ? 0.3 : 0)) + nudge(e.set) })
     }
   }
 
@@ -312,9 +367,17 @@ export function matchCards(
   // Two sets print the same number over the same size (088/088 in two sets, 033/080 in M2
   // and M3): with no set code and no readable name there is nothing to choose on, and a
   // coin toss must not commit. The tie-break can still settle it on the illustrator.
-  if (best && scored.some((c) => c !== best && c.score > best.score - 0.1 && c.entry.n === best.entry.n && Math.abs((c.entry.total ?? 0) - (best.entry.total ?? 0)) <= 2 && c.entry.set !== best.entry.set)) {
+  if (best && scored.some((c) => c !== best && c.score > best.score - 0.1 && c.entry.n === best.entry.n && c.entry.total === best.entry.total && c.entry.set !== best.entry.set)) {
     const simBest = variants.length ? bestSim(variants, best.entry.name) : 0
     if (simBest < 0.6 && !codeHit(parsed.setCodes, printedCodeOf(best.entry.set, index.sets))) confidence = Math.min(confidence, 0.45)
+  }
+  // The corner read the number two ways over the same set size ("079 191" and "070/191"),
+  // each naming a card of the set, each seen once: nothing says which, so neither commits.
+  if (best && parsed.total != null && confidence >= 0.5) {
+    const text = `${parsedIn.number ?? ''}`
+    const seen = (n: string) => (digitRuns(parsedIn.rawDigits ?? '').filter((r) => r.includes(n.padStart(3, '0'))).length)
+    const rival = parsed.numberAlts.find((a) => a.total === parsed.total && a.number !== parsed.number && a.number !== text && !oneOff(a.number, parsed.number ?? "") && entries.some((e) => e.n === a.number && e.total === a.total && e.set === best.entry.set))
+    if (rival && (variants.length ? bestSim(variants, best.entry.name) : 0) < 0.5 && seen(rival.number) >= seen(best.entry.n)) confidence = Math.min(confidence, 0.45)
   }
   // A Japanese print with the same number and set size as an English best whose name did
   // not really read: do not commit the English card; bring the twin within reach and let
