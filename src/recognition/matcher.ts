@@ -91,9 +91,10 @@ function findNumbers(text: string): NumberRead[] {
   // No set size printed (basic energies: "MEE EN 003", "SVE 003"): three digits right after
   // a set code. A guess, since any three digits beside capitals would fit.
   for (const m of s.matchAll(/(?<![A-Za-z])(?!HP|LV)[A-Z]{2,4}[\]\)\|\s]{0,3}(?:EN\s)?(\d{3})(?![\d\/|])/g)) push(normNumber(m[1]), null, true)
-  // ...or three digits opening the bottom band ("003 ©2025"), the code having read as junk.
-  const lead = s.match(/^[\s(\[|]*(\d{3})(?![\d\/|])/)
-  if (lead) push(normNumber(lead[1]), null, true)
+  // ...or a zero-padded three-digit token on its own ("003", "A 003 ©2025"): energies print
+  // nothing else, and the code beside it often reads as junk. Only with a leading zero,
+  // so an HP or a damage figure cannot pass for it.
+  for (const m of s.matchAll(/(?<![\d\/|.])(0\d{2})(?![\d\/|])/g)) push(normNumber(m[1]), null, true, true)
   const promo = s.match(PROMO_RE)
   if (promo) push(normNumber(promo[1]), null)
   return out
@@ -103,6 +104,13 @@ export function parseOcr(t: OcrText): Parsed {
   // The tight corner crop is read at a higher scale, so trust it first; the rest are fallbacks.
   const reads = [...(t.corner ? findNumbers(t.corner) : []), ...findNumbers(t.bottom)]
     .filter((r, i, a) => a.findIndex((o) => o.number === r.number && o.total === r.total) === i)
+  // "7/063" beside "0777063": the plain read lost the number's leading zeros; the padded
+  // form with the same set size and the same trailing digits is the printed one.
+  const first = reads[0]
+  if (first && !first.padded && first.number.length < 3) {
+    const k = reads.findIndex((r) => r.padded && r.total === first.total && r.number.endsWith(first.number))
+    if (k > 0) reads.unshift(...reads.splice(k, 1))
+  }
   const number = reads[0]?.number ?? null
   const total = reads[0]?.total ?? null
   const numberWeak = !!reads[0]?.weak
@@ -206,8 +214,12 @@ export function matchCards(
 
   const scoreNumber = (read: NumberRead, opts2: { printedForm?: boolean } = {}): Candidate[] => {
     const out: Candidate[] = []
+    const bare = /^\d+$/.test(read.number)
     for (const e of entries) {
-      if (e.n !== read.number) continue
+      // Lettered numbering (GG12/GG70, TG05/TG30) often loses its letters on the foil: the
+      // bare digits still count when the set size agrees.
+      const lettered = bare && read.total != null && e.total === read.total && /^(GG|TG|RC|SV|SWSH)\d/.test(e.n) && e.n.replace(/^[A-Z]+/, '') === read.number
+      if (e.n !== read.number && !lettered) continue
       let s = 0.45
       if (read.total != null) {
         if (e.total === read.total) s += 0.35

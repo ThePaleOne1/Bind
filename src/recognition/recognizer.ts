@@ -169,7 +169,10 @@ export async function tieBreak(ocr: { corner: string; bottom: string }, close: C
   const [t, u] = ranked
   // Commit only on a number that really fits the digits read (a loose fit to junk picked
   // Poké Ball 079 over 080 and a promo Mimikyu over the set print), or on the illustrator.
-  const sure = t && (t.num >= 0.85 || (t.ill >= 0.5 && t.num >= 0.5))
+  // ...and the digits actually read must contain the number or the set size as printed:
+  // the confusion costs otherwise let a copyright-line fragment fit anything.
+  const verbatim = (c: Candidate) => { const n = c.entry.n.replace(/^[A-Z]+/, '').padStart(3, '0'), tot = String(c.entry.total).padStart(3, '0'); return runs.some((r) => r.includes(n) || r.includes(tot)) }
+  const sure = t && ((t.num >= 0.85 && verbatim(t.c)) || (t.ill >= 0.5 && t.num >= 0.5))
   const pick = t && sure && t.s >= 0.45 && (!u || t.s - u.s >= 0.1) ? t : null
   return { ranked, pick }
 }
