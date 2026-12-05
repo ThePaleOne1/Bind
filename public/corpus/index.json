@@ -1,24 +1,5 @@
 [
  {
-  "id": "m2x7bz",
-  "build": "33e348b",
-  "buildTime": "2026-11-29T07:30:59.551Z",
-  "at": "2026-12-05T05:08:02.736Z",
-  "conditions": {
-   "lighting": "overhead",
-   "rig": "jig",
-   "note": "",
-   "endNote": ""
-  },
-  "cards": 20,
-  "attempts": 100,
-  "hits": 44,
-  "wide": 20,
-  "corners": 100,
-  "right": 100,
-  "files": 321
- },
- {
   "id": "7qu2ec",
   "build": "33e348b",
   "buildTime": "2026-11-29T07:30:59.551Z",
@@ -32,6 +13,25 @@
   "cards": 20,
   "attempts": 100,
   "hits": 30,
+  "wide": 20,
+  "corners": 100,
+  "right": 100,
+  "files": 321
+ },
+ {
+  "id": "m2x7bz",
+  "build": "33e348b",
+  "buildTime": "2026-11-29T07:30:59.551Z",
+  "at": "2026-12-05T05:08:02.736Z",
+  "conditions": {
+   "lighting": "overhead",
+   "rig": "jig",
+   "note": "",
+   "endNote": ""
+  },
+  "cards": 20,
+  "attempts": 100,
+  "hits": 44,
   "wide": 20,
   "corners": 100,
   "right": 100,

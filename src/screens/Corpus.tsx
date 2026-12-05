@@ -13,7 +13,7 @@ import { Title, TitleBar, toast } from '../components/ui'
  * to where they should have been. The marked corners are the ground truth the
  * locator is measured against; they live in this browser and export as one JSON file.
  */
-interface BenchInfo { id: string; build?: string; buildTime?: string; at?: number; conditions?: { lighting?: string; rig?: string }; attempts: number; hits: number; wide: number }
+interface BenchInfo { id: string; build?: string; buildTime?: string; at?: number | string; conditions?: { lighting?: string; rig?: string }; attempts: number; hits: number; wide: number }
 interface Attempt {
   card: string; number?: string; expected?: string[]; lang?: string; build?: string
   read: { i?: number; number?: string | null; total?: number | null; best?: string | null; conf?: number | null; hit?: boolean; sharp?: number; tilt?: number; skew?: number; found?: boolean; box?: [number, number, number, number]; quad?: [number, number][]; cardPct?: number }
@@ -161,7 +161,7 @@ export default function Corpus() {
 
       <div className="row" style={{ gap: 12, flexWrap: 'wrap', marginBottom: 14 }}>
         <select className="input" value={benchId} onChange={(e) => setBenchId(e.target.value)} style={{ maxWidth: 420 }}>
-          {benches.map((b) => <option key={b.id} value={b.id}>{b.buildTime ? b.buildTime.slice(0, 10) : '?'} · build {b.build ?? '?'} · {b.conditions?.rig ?? '?'} / {b.conditions?.lighting ?? '?'} · {b.hits}/{b.attempts} · {b.wide} wide · {b.id}</option>)}
+          {benches.map((b) => { const at = (b.at ? new Date(b.at) : null); const when = at ? `${at.toISOString().slice(0, 10)} ${at.toTimeString().slice(0, 5)}` : (b.buildTime ? b.buildTime.slice(0, 10) : '?'); return <option key={b.id} value={b.id}>{when} · build {b.build ?? '?'} · {b.conditions?.rig ?? '?'} / {b.conditions?.lighting ?? '?'} · {b.hits}/{b.attempts} · {b.wide} wide · {b.id}</option> })}
         </select>
         <label className="row" style={{ gap: 6 }}><input type="checkbox" checked={onlyWide} onChange={(e) => { setOnlyWide(e.target.checked); setIdx(0) }} /> only attempts with a wide frame</label>
         <label className="row" style={{ gap: 6 }}><input type="checkbox" checked={showLive} onChange={(e) => setShowLive(e.target.checked)} /> show this build's locator</label>
