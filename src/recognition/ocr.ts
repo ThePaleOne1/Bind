@@ -276,20 +276,31 @@ export async function readPrimary(card: HTMLCanvasElement): Promise<{ top: strin
       // fixed band, and a tight band read as one line of digits is also what the italic
       // digits on a foil pattern need. The copyright line is not it.
       const lines: any[] = ((r2.data as any).blocks ?? []).flatMap((b: any) => b.paragraphs.flatMap((pg: any) => pg.lines))
-      const cands = lines
-        .filter((l) => l.bbox && !/(?:19|20)\d\d|P\s*\/\s*N/.test(l.text))
+      const isCopyright = (t: string) => /(?:19|20)\d\d|P\s*\/\s*N|Pok|Nintendo|Creatures/i.test(t)
+      let cands = lines
+        .filter((l) => l.bbox && !isCopyright(l.text))
         .map((l) => ({ l, digits: (l.text.match(/\d/g) ?? []).length, len: l.text.trim().length }))
         .sort((a, b) => b.digits - a.digits || b.len - a.len)
+      // The number is printed directly above the copyright line on every modern card: when
+      // the block read placed a copyright line, the line just above it goes first, whatever
+      // its digits came out as (italic foil digits often read as letters in the block pass),
+      // and the next best line is tried when it gives no number.
+      const copy = lines.filter((l) => l.bbox && isCopyright(l.text)).sort((a, b) => a.bbox.y0 - b.bbox.y0)[0]
+      if (copy) {
+        const above = cands.filter((c) => c.l.bbox.y1 <= copy.bbox.y0 + (copy.bbox.y1 - copy.bbox.y0) * 0.5).sort((a, b) => b.l.bbox.y1 - a.l.bbox.y1)[0]
+        if (above) cands = [above, ...cands.filter((c) => c !== above)]
+      }
       const [cx, cy, cw, ch] = REGIONS.corner
       let hit: Awaited<ReturnType<typeof readDigits>> | null = null
-      if (cands[0]) {
-        const bb = cands[0].l.bbox
+      for (const cand of cands.slice(0, 2)) {
+        if (hit) break
+        const bb = cand.l.bbox
         const y0 = cy + (bb.y0 / cb.height) * ch, y1 = cy + (bb.y1 / cb.height) * ch
         const lh = Math.max(0.012, y1 - y0)
         const fy = Math.max(0, y0 - lh * 0.35), fh = Math.min(1 - fy, lh * 1.7)
         // Start just left of the first digits: the regulation and set-code boxes before them
         // ("[H] [SSP EN]") turn a digits-only read into junk when they are in the band.
-        const firstDigits = (cands[0].l.words ?? []).find((w: any) => w.bbox && (w.text.match(/\d/g) ?? []).length >= 2)
+        const firstDigits = (cand.l.words ?? []).find((w: any) => w.bbox && (w.text.match(/\d/g) ?? []).length >= 2)
         const fx = firstDigits ? Math.max(cx, cx + (firstDigits.bbox.x0 / cb.width) * cw - 0.025) : cx + cw * 0.18
         for (const delines of [false, true]) {
           const t = await readDigits(fx, fy - lh * bandOptions.pad, cx + cw * 0.95 - fx, fh + 2 * lh * bandOptions.pad, bandOptions.numberH, delines, true)
