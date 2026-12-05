@@ -21,7 +21,7 @@ interface Attempt {
   file?: string; corner?: string; 'corner-right'?: string; wide?: string
 }
 type Pts = [number, number][]            // clockwise from top-left, fractions of the wide frame
-interface Label { quad: Pts; at: number; none?: boolean; cropped?: boolean; verified?: boolean }   // verified: the user checked these corners by hand; only those count as truth   // cropped: a side of the card is out of frame, so the marked corners there are a guess
+interface Label { quad: Pts; at: number; none?: boolean; cropped?: boolean; verified?: boolean; note?: string }   // verified: the user checked these corners by hand; only those count as truth   // cropped: a side of the card is out of frame, so the marked corners there are a guess
 
 const BASE = import.meta.env.BASE_URL
 const LABELS_KEY = 'corpus:labels'
@@ -236,6 +236,7 @@ export default function Corpus() {
               <span style={{ color: '#00e676' }}>■</span> found by the phone (build {cur.build ?? bench?.build ?? '?'}) &nbsp; <span style={{ color: '#50c8ff' }}>■</span> this build's locator &nbsp; <span style={{ color: '#ff4fd8' }}>■</span> marked truth: drag a corner, or drag a square on an edge to swing that edge into line (the corners follow). Arrow keys move between cards.
             </div>
             <div className="row row--between" style={{ gap: 8, flexWrap: 'wrap' }}>
+              <input className="input" placeholder="Note for this card (finger in shot, glare over the number, …)" value={labels[key]?.note ?? ''} onChange={(e) => { if (!pts) return; const l = { ...labels, [key]: { ...(labels[key] ?? { quad: pts, at: Date.now() }), note: e.target.value } }; setLabels(l); storeLabels(l) }} style={{ width: '100%', marginBottom: 4 }} />
               <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
               <button className="btn btn--sm btn--ghost" onClick={() => { if (found) setPts(found) }}><RotateCcw size={14} /> Reset to found</button>
               {labels[key]?.verified && <button className="btn btn--sm btn--ghost" onClick={() => { const l = { ...labels, [key]: { ...labels[key], verified: false } }; setLabels(l); storeLabels(l) }}>Unverify</button>}
@@ -268,7 +269,7 @@ export default function Corpus() {
               {rows.map(({ a }, i) => (
                 <div key={i} className="row row--between" style={{ cursor: 'pointer', padding: '2px 0', background: i === idx ? 'rgba(255,255,255,0.06)' : undefined }} onClick={() => setIdx(i)}>
                   <span>{a.card} <span className="setting__sub">#{a.read.i ?? '?'}</span></span>
-                  <span>{(() => { const l = labels[`${benchId}/${a.wide ?? a.file}`]; return l ? `${l.verified ? '✓ verified' : '· touched'}${l.cropped ? ' · cropped' : ''}` : '' })()} <span style={{ color: a.read.hit ? 'var(--accent)' : 'var(--danger)' }}>{a.read.hit ? 'hit' : 'miss'}</span></span>
+                  <span>{(() => { const l = labels[`${benchId}/${a.wide ?? a.file}`]; return l ? `${l.verified ? '✓ verified' : '· touched'}${l.cropped ? ' · cropped' : ''}${l.note ? ' · note' : ''}` : '' })()} <span style={{ color: a.read.hit ? 'var(--accent)' : 'var(--danger)' }}>{a.read.hit ? 'hit' : 'miss'}</span></span>
                 </div>
               ))}
             </div>
