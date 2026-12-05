@@ -46,7 +46,22 @@ export default function Corpus() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const foundRef = useRef<HTMLCanvasElement>(null)
   const markedRef = useRef<HTMLCanvasElement>(null)
-  const drag = useRef<{ k: number } | null>(null)
+  // A drag moves a corner, or pivots one edge about a fixed point on it: the two thirds
+  // marks on every edge are handles, and dragging one swings the edge about the other
+  // while the two corners slide along the neighbouring edges. Lining the edges up on a
+  // rounded-cornered card is easier than guessing where the corner would be.
+  const drag = useRef<{ kind: 'corner'; k: number } | { kind: 'edge'; k: number; pivot: [number, number] } | null>(null)
+  const edgeHandles = (p: Pts): { k: number; t: number; x: number; y: number }[] => {
+    const out: { k: number; t: number; x: number; y: number }[] = []
+    for (let k = 0; k < 4; k++) { const a = p[k], b = p[(k + 1) % 4]; for (const t of [1 / 3, 2 / 3]) out.push({ k, t, x: a[0] + (b[0] - a[0]) * t, y: a[1] + (b[1] - a[1]) * t }) }
+    return out
+  }
+  const intersect = (a1: [number, number], a2: [number, number], b1: [number, number], b2: [number, number]): [number, number] | null => {
+    const d = (a2[0] - a1[0]) * (b2[1] - b1[1]) - (a2[1] - a1[1]) * (b2[0] - b1[0])
+    if (Math.abs(d) < 1e-9) return null
+    const t = ((b1[0] - a1[0]) * (b2[1] - b1[1]) - (b1[1] - a1[1]) * (b2[0] - b1[0])) / d
+    return [a1[0] + (a2[0] - a1[0]) * t, a1[1] + (a2[1] - a1[1]) * t]
+  }
   const [pts, setPts] = useState<Pts | null>(null)
 
   useEffect(() => {
@@ -97,7 +112,10 @@ export default function Corpus() {
     poly(found, 'rgba(0, 230, 118, 0.9)', [], 2)            // what the phone found (ghost)
     if (showLive) poly(live, 'rgba(80, 200, 255, 0.9)', [6, 5], 2)   // what this build finds now
     poly(pts, '#ff4fd8', [], 2.5)                             // marked truth, draggable
-    if (pts) for (const [x, y] of pts) { ctx.beginPath(); ctx.arc(x * W, y * H, 9, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,79,216,0.25)'; ctx.fill(); ctx.strokeStyle = '#ff4fd8'; ctx.lineWidth = 2; ctx.stroke() }
+    if (pts) {
+      for (const h of edgeHandles(pts)) { ctx.beginPath(); ctx.rect(h.x * W - 5, h.y * H - 5, 10, 10); ctx.fillStyle = 'rgba(255,79,216,0.25)'; ctx.fill(); ctx.strokeStyle = '#ff4fd8'; ctx.lineWidth = 1.5; ctx.stroke() }
+      for (const [x, y] of pts) { ctx.beginPath(); ctx.arc(x * W, y * H, 9, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,79,216,0.25)'; ctx.fill(); ctx.strokeStyle = '#ff4fd8'; ctx.lineWidth = 2; ctx.stroke() }
+    }
     // flattened views
     const src = document.createElement('canvas'); src.width = img.width; src.height = img.height; src.getContext('2d')!.drawImage(img, 0, 0)
     const show = (target: HTMLCanvasElement | null, p: Pts | null) => {
@@ -116,13 +134,31 @@ export default function Corpus() {
     if (!c || !pts) return
     const r = c.getBoundingClientRect()
     const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height
+    const px = (p: { x: number; y: number } | [number, number]) => { const [qx, qy] = Array.isArray(p) ? p : [p.x, p.y]; return Math.hypot((qx - x) * c.width, (qy - y) * c.height) / c.width }
     if (e.type === 'pointerdown') {
-      let k = -1, best = 0.04
-      pts.forEach((p, i) => { const d = Math.hypot((p[0] - x) * c.width, (p[1] - y) * c.height) / c.width; if (d < best) { best = d; k = i } })
-      if (k >= 0) { drag.current = { k }; c.setPointerCapture(e.pointerId) }
+      let k = -1, best = 0.03
+      pts.forEach((p, i) => { const d = px(p); if (d < best) { best = d; k = i } })
+      if (k >= 0) { drag.current = { kind: 'corner', k }; c.setPointerCapture(e.pointerId); return }
+      let eh: { k: number; t: number; x: number; y: number } | null = null; best = 0.025
+      for (const h of edgeHandles(pts)) { const d = px(h); if (d < best) { best = d; eh = h } }
+      if (eh) {
+        const other = edgeHandles(pts).find((h) => h.k === eh!.k && h.t !== eh!.t)!
+        drag.current = { kind: 'edge', k: eh.k, pivot: [other.x, other.y] }; c.setPointerCapture(e.pointerId)
+      }
     } else if (e.type === 'pointermove' && drag.current) {
-      const next = pts.map((p, i) => (i === drag.current!.k ? [Math.min(1, Math.max(0, x)), Math.min(1, Math.max(0, y))] : p)) as Pts
-      setPts(next)
+      const cx = Math.min(1, Math.max(0, x)), cy = Math.min(1, Math.max(0, y))
+      if (drag.current.kind === 'corner') {
+        const k = drag.current.k
+        setPts(pts.map((p, i) => (i === k ? [cx, cy] : p)) as Pts)
+      } else {
+        // the edge now runs through the cursor and the pivot; its corners are where that
+        // line meets the neighbouring edges
+        const { k, pivot } = drag.current
+        const line: [[number, number], [number, number]] = [[cx, cy], pivot]
+        const prev = pts[(k + 3) % 4], a = pts[k], b = pts[(k + 1) % 4], nxt = pts[(k + 2) % 4]
+        const na = intersect(line[0], line[1], prev, a), nb = intersect(line[0], line[1], b, nxt)
+        if (na && nb) setPts(pts.map((p, i) => (i === k ? na : i === (k + 1) % 4 ? nb : p)) as Pts)
+      }
     } else if (e.type === 'pointerup' && drag.current) {
       drag.current = null
       const l = { ...labels, [key]: { quad: pts, at: Date.now() } }
@@ -182,7 +218,7 @@ export default function Corpus() {
               <div className="card-panel">No wide frame for this attempt (benches before c51bcce kept only the card crop).{cur.file && <div><img src={`${BASE}corpus/${benchId}/${cur.file}`} alt="" style={{ maxHeight: 320, marginTop: 8, borderRadius: 6 }} /></div>}</div>
             )}
             <div className="setting__sub">
-              <span style={{ color: '#00e676' }}>■</span> found by the phone (build {cur.build ?? bench?.build ?? '?'}) &nbsp; <span style={{ color: '#50c8ff' }}>■</span> this build's locator &nbsp; <span style={{ color: '#ff4fd8' }}>■</span> marked truth: drag the corners. Arrow keys move between cards.
+              <span style={{ color: '#00e676' }}>■</span> found by the phone (build {cur.build ?? bench?.build ?? '?'}) &nbsp; <span style={{ color: '#50c8ff' }}>■</span> this build's locator &nbsp; <span style={{ color: '#ff4fd8' }}>■</span> marked truth: drag a corner, or drag a square on an edge to swing that edge into line (the corners follow). Arrow keys move between cards.
             </div>
             <div className="row" style={{ gap: 8 }}>
               <button className="btn btn--sm btn--ghost" onClick={() => { if (found) setPts(found) }}><RotateCcw size={14} /> Reset to found</button>
