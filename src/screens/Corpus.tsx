@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { ArrowLeft, Download, Upload, RotateCcw, ChevronLeft, ChevronRight, Layers } from 'lucide-react'
+import { ArrowLeft, Download, Upload, RotateCcw, ChevronLeft, ChevronRight, Layers, Check } from 'lucide-react'
 import { findCard, type Quad } from '../recognition/bounds'
 import { warpCard } from '../recognition/recognizer'
 import { Title, TitleBar, toast } from '../components/ui'
@@ -21,7 +21,7 @@ interface Attempt {
   file?: string; corner?: string; 'corner-right'?: string; wide?: string
 }
 type Pts = [number, number][]            // clockwise from top-left, fractions of the wide frame
-interface Label { quad: Pts; at: number; none?: boolean; cropped?: boolean }   // cropped: a side of the card is out of frame, so the marked corners there are a guess
+interface Label { quad: Pts; at: number; none?: boolean; cropped?: boolean; verified?: boolean }   // verified: the user checked these corners by hand; only those count as truth   // cropped: a side of the card is out of frame, so the marked corners there are a guess
 
 const BASE = import.meta.env.BASE_URL
 const LABELS_KEY = 'corpus:labels'
@@ -178,7 +178,8 @@ export default function Corpus() {
     f.text().then((t) => { const j = JSON.parse(t); const l = { ...labels, ...(j.labels ?? j) }; setLabels(l); storeLabels(l); toast(`${Object.keys(l).length} labels`) }).catch(() => toast('Not a labels file'))
   }
   const bench = benches.find((b) => b.id === benchId)
-  const labelled = rows.filter(({ a }) => labels[`${benchId}/${a.wide ?? a.file}`]).length
+  const labelled = rows.filter(({ a }) => labels[`${benchId}/${a.wide ?? a.file}`]?.verified).length
+  const verifiedAll = Object.values(labels).filter((l) => l.verified).length
   const go = (d: number) => setIdx((i) => Math.min(rows.length - 1, Math.max(0, i + d)))
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === 'ArrowRight' || e.key === 'n') go(1); if (e.key === 'ArrowLeft' || e.key === 'p') go(-1) }
@@ -204,7 +205,7 @@ export default function Corpus() {
         </select>
         <label className="row" style={{ gap: 6 }}><input type="checkbox" checked={onlyWide} onChange={(e) => { setOnlyWide(e.target.checked); setIdx(0) }} /> only attempts with a wide frame</label>
         <label className="row" style={{ gap: 6 }}><input type="checkbox" checked={showLive} onChange={(e) => setShowLive(e.target.checked)} /> show the found corners (phone and this build)</label>
-        <span className="setting__sub">{labelled}/{rows.length} marked in this bench · {Object.keys(labels).length} marked in all</span>
+        <span className="setting__sub">{labelled}/{rows.length} verified in this bench · {verifiedAll} verified in all ({Object.keys(labels).length} touched)</span>
       </div>
 
       {cur && (
@@ -224,6 +225,7 @@ export default function Corpus() {
               <span style={{ color: '#00e676' }}>■</span> found by the phone (build {cur.build ?? bench?.build ?? '?'}) &nbsp; <span style={{ color: '#50c8ff' }}>■</span> this build's locator &nbsp; <span style={{ color: '#ff4fd8' }}>■</span> marked truth: drag a corner, or drag a square on an edge to swing that edge into line (the corners follow). Arrow keys move between cards.
             </div>
             <div className="row" style={{ gap: 8 }}>
+              <button className={`btn btn--sm ${labels[key]?.verified ? 'btn--accent' : ''}`} title="These corners are right: I checked them" onClick={() => { if (!pts) return; const cur = labels[key]; const l = { ...labels, [key]: { ...(cur ?? { quad: pts, at: Date.now() }), quad: pts, verified: !cur?.verified, at: Date.now() } }; setLabels(l); storeLabels(l) }}><Check size={14} /> {labels[key]?.verified ? 'Verified' : 'Mark as verified'}</button>
               <button className="btn btn--sm btn--ghost" onClick={() => { if (found) setPts(found) }}><RotateCcw size={14} /> Reset to found</button>
               <button className="btn btn--sm btn--ghost" onClick={() => { if (live) setPts(live) }}>Use this build's</button>
               <button className="btn btn--sm btn--ghost" onClick={() => { const l = { ...labels }; delete l[key]; setLabels(l); storeLabels(l) }}>Clear mark</button>
@@ -252,7 +254,7 @@ export default function Corpus() {
               {rows.map(({ a }, i) => (
                 <div key={i} className="row row--between" style={{ cursor: 'pointer', padding: '2px 0', background: i === idx ? 'rgba(255,255,255,0.06)' : undefined }} onClick={() => setIdx(i)}>
                   <span>{a.card} <span className="setting__sub">#{a.read.i ?? '?'}</span></span>
-                  <span>{labels[`${benchId}/${a.wide ?? a.file}`] ? (labels[`${benchId}/${a.wide ?? a.file}`].cropped ? '✓ marked · cropped' : '✓ marked') : ''} <span style={{ color: a.read.hit ? 'var(--accent)' : 'var(--danger)' }}>{a.read.hit ? 'hit' : 'miss'}</span></span>
+                  <span>{(() => { const l = labels[`${benchId}/${a.wide ?? a.file}`]; return l ? `${l.verified ? '✓ verified' : '· touched'}${l.cropped ? ' · cropped' : ''}` : '' })()} <span style={{ color: a.read.hit ? 'var(--accent)' : 'var(--danger)' }}>{a.read.hit ? 'hit' : 'miss'}</span></span>
                 </div>
               ))}
             </div>
