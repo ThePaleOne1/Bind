@@ -32,7 +32,8 @@ const quadToPts = (q: Quad, w: number, h: number): Pts => [q.tl, q.tr, q.br, q.b
 const ptsToQuad = (p: Pts, w: number, h: number): Quad => ({ tl: { x: p[0][0] * w, y: p[0][1] * h }, tr: { x: p[1][0] * w, y: p[1][1] * h }, br: { x: p[2][0] * w, y: p[2][1] * h }, bl: { x: p[3][0] * w, y: p[3][1] * h } })
 // The frame fits the window without scrolling: the title bar, the controls above and the
 // nav below take about 290 px, the rest is for the picture.
-const frameWidth = (img: { width: number; height: number }) => Math.max(240, Math.min(560, window.innerWidth - 48, Math.floor((window.innerHeight - 290) * img.width / img.height)))
+const frameWidth = (img: { width: number; height: number }, max: number) => Math.max(240, Math.min(max, window.innerWidth - 48, Math.floor((window.innerHeight - 290) * img.width / img.height)))
+const SIZE_KEY = 'corpus:frameMax'
 const boxToPts = (b: [number, number, number, number]): Pts => [[b[0], b[1]], [b[0] + b[2], b[1]], [b[0] + b[2], b[1] + b[3]], [b[0], b[1] + b[3]]]
 
 export default function Corpus() {
@@ -46,6 +47,7 @@ export default function Corpus() {
   const [live, setLive] = useState<Pts | null>(null)
   const [showLive, setShowLive] = useState(true)
   const [onlyWide, setOnlyWide] = useState(true)
+  const [frameMax, setFrameMax] = useState<number>(() => { try { return Number(localStorage.getItem(SIZE_KEY)) || 560 } catch { return 560 } })
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const foundRef = useRef<HTMLCanvasElement>(null)
   const markedRef = useRef<HTMLCanvasElement>(null)
@@ -103,7 +105,7 @@ export default function Corpus() {
   useEffect(() => {
     const c = canvasRef.current
     if (!c || !img) return
-    const W = frameWidth(img), S = W / img.width, H = Math.round(img.height * S)
+    const W = frameWidth(img, frameMax), S = W / img.width, H = Math.round(img.height * S)
     c.width = W; c.height = H
     const ctx = c.getContext('2d')!
     ctx.drawImage(img, 0, 0, W, H)
@@ -130,7 +132,7 @@ export default function Corpus() {
     }
     show(foundRef.current, found)
     show(markedRef.current, pts)
-  }, [img, found, live, pts, showLive])
+  }, [img, found, live, pts, showLive, frameMax])
 
   const onPointer = useCallback((e: React.PointerEvent<HTMLCanvasElement>) => {
     const c = canvasRef.current
@@ -205,13 +207,14 @@ export default function Corpus() {
         </select>
         <label className="row" style={{ gap: 6 }}><input type="checkbox" checked={onlyWide} onChange={(e) => { setOnlyWide(e.target.checked); setIdx(0) }} /> only attempts with a wide frame</label>
         <label className="row" style={{ gap: 6 }}><input type="checkbox" checked={showLive} onChange={(e) => setShowLive(e.target.checked)} /> show the found corners (phone and this build)</label>
+        <label className="row" style={{ gap: 6 }} title="Picture size"><span className="setting__sub">size</span><input type="range" min={240} max={1100} step={10} value={frameMax} onChange={(e) => { const v = Number(e.target.value); setFrameMax(v); try { localStorage.setItem(SIZE_KEY, String(v)) } catch { /* ignore */ } }} style={{ width: 120 }} /></label>
         <span className="setting__sub">{labelled}/{rows.length} verified in this bench · {verifiedAll} verified in all ({Object.keys(labels).length} touched)</span>
       </div>
 
       {cur && (
         <div className="row" style={{ gap: 18, alignItems: 'flex-start', flexWrap: 'wrap' }}>
           <div className="stack" style={{ gap: 8 }}>
-            <div className="row row--between" style={{ width: img ? frameWidth(img) : Math.min(560, window.innerWidth - 48) }}>
+            <div className="row row--between" style={{ width: img ? frameWidth(img, frameMax) : Math.min(frameMax, window.innerWidth - 48) }}>
               <button className="btn btn--sm" onClick={() => go(-1)} disabled={idx === 0}><ChevronLeft size={16} /></button>
               <b>{idx + 1}/{rows.length} · {cur.card} · attempt {cur.read.i ?? '?'}</b>
               <button className="btn btn--sm" onClick={() => go(1)} disabled={idx >= rows.length - 1}><ChevronRight size={16} /></button>
@@ -224,14 +227,17 @@ export default function Corpus() {
             <div className="setting__sub">
               <span style={{ color: '#00e676' }}>■</span> found by the phone (build {cur.build ?? bench?.build ?? '?'}) &nbsp; <span style={{ color: '#50c8ff' }}>■</span> this build's locator &nbsp; <span style={{ color: '#ff4fd8' }}>■</span> marked truth: drag a corner, or drag a square on an edge to swing that edge into line (the corners follow). Arrow keys move between cards.
             </div>
-            <div className="row" style={{ gap: 8 }}>
-              <button className={`btn btn--sm ${labels[key]?.verified ? 'btn--accent' : ''}`} title="These corners are right: I checked them" onClick={() => { if (!pts) return; const cur = labels[key]; const l = { ...labels, [key]: { ...(cur ?? { quad: pts, at: Date.now() }), quad: pts, verified: !cur?.verified, at: Date.now() } }; setLabels(l); storeLabels(l) }}><Check size={14} /> {labels[key]?.verified ? 'Verified' : 'Mark as verified'}</button>
+            <div className="row row--between" style={{ gap: 8, flexWrap: 'wrap' }}>
+              <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
               <button className="btn btn--sm btn--ghost" onClick={() => { if (found) setPts(found) }}><RotateCcw size={14} /> Reset to found</button>
+              {labels[key]?.verified && <button className="btn btn--sm btn--ghost" onClick={() => { const l = { ...labels, [key]: { ...labels[key], verified: false } }; setLabels(l); storeLabels(l) }}>Unverify</button>}
               <button className="btn btn--sm btn--ghost" onClick={() => { if (live) setPts(live) }}>Use this build's</button>
               <button className="btn btn--sm btn--ghost" onClick={() => { const l = { ...labels }; delete l[key]; setLabels(l); storeLabels(l) }}>Clear mark</button>
               <label className="row" style={{ gap: 6, marginLeft: 8 }} title="A side of the card is out of frame: the corners on that side are a guess, so treat this entry with caution">
                 <input type="checkbox" checked={!!labels[key]?.cropped} onChange={(e) => { if (!pts) return; const l = { ...labels, [key]: { ...(labels[key] ?? { quad: pts, at: Date.now() }), cropped: e.target.checked } }; setLabels(l); storeLabels(l) }} /> card cropped by the frame
               </label>
+              </div>
+              <button className={`btn btn--sm ${labels[key]?.verified ? 'btn--accent' : 'btn--accent'}`} title="These corners are right: save them as checked and move to the next card" onClick={() => { if (!pts) return; const cur = labels[key]; const l = { ...labels, [key]: { ...(cur ?? { quad: pts, at: Date.now() }), quad: pts, verified: true, at: Date.now() } }; setLabels(l); storeLabels(l); go(1) }}><Check size={14} /> {labels[key]?.verified ? 'Verified · next' : 'Verify and go to next card'}</button>
             </div>
           </div>
           <div className="stack" style={{ gap: 10 }}>
