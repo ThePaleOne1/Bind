@@ -192,7 +192,12 @@ export default function Corpus() {
     window.addEventListener('resize', onResize); return () => window.removeEventListener('resize', onResize)
   }, [])
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'ArrowRight' || e.key === 'n') go(1); if (e.key === 'ArrowLeft' || e.key === 'p') go(-1) }
+    // Arrow keys step between cards, except while typing in a field (the note, the bench picker).
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement | null
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return
+      if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1)
+    }
     window.addEventListener('keydown', onKey); return () => window.removeEventListener('keydown', onKey)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [rows.length])
@@ -233,7 +238,7 @@ export default function Corpus() {
               <div className="card-panel">No wide frame for this attempt (benches before c51bcce kept only the card crop).{cur.file && <div><img src={`${BASE}corpus/${benchId}/${cur.file}`} alt="" style={{ maxHeight: 320, marginTop: 8, borderRadius: 6 }} /></div>}</div>
             )}
             <div className="setting__sub">
-              <span style={{ color: '#00e676' }}>■</span> found by the phone (build {cur.build ?? bench?.build ?? '?'}) &nbsp; <span style={{ color: '#50c8ff' }}>■</span> this build's locator &nbsp; <span style={{ color: '#ff4fd8' }}>■</span> marked truth: drag a corner, or drag a square on an edge to swing that edge into line (the corners follow). Arrow keys move between cards.
+              <span style={{ color: '#00e676' }}>■</span> found by the phone (build {cur.build ?? bench?.build ?? '?'}) &nbsp; <span style={{ color: '#50c8ff' }}>■</span> this build's locator &nbsp; <span style={{ color: '#ff4fd8' }}>■</span> marked truth: drag a corner, or drag a square on an edge to swing that edge into line (the corners follow). Left and right arrow keys move between cards.
             </div>
             <div className="row row--between" style={{ gap: 8, flexWrap: 'wrap' }}>
               <input className="input" placeholder="Note for this card (finger in shot, glare over the number, …)" value={labels[key]?.note ?? ''} onChange={(e) => { if (!pts) return; const l = { ...labels, [key]: { ...(labels[key] ?? { quad: pts, at: Date.now() }), note: e.target.value } }; setLabels(l); storeLabels(l) }} style={{ width: '100%', marginBottom: 4 }} />
