@@ -4,7 +4,9 @@ import { useNavigate } from 'react-router-dom'
 import { startCamera, type CameraHandle } from '../recognition/camera'
 import type { Roi } from '../recognition/frameAnalyzer'
 import { recognize, cropCanvas, type Recognition } from '../recognition/recognizer'
-import { guideRoi, widen, roiToScreen, grabWide, locateCard, thumb } from '../recognition/pipeline'
+import { guideRoi, widen, roiToScreen, grabWide, locateCard, thumb, pointToScreen } from '../recognition/pipeline'
+import type { Quad } from '../recognition/bounds'
+import { CardOverlay, roiToQuad, type ScreenQuad } from '../components/CardOverlay'
 import { warmOcr } from '../recognition/ocr'
 import { loadIndex, getCard, printedCode } from '../api/tcgdex'
 import { BENCH_CARDS, BENCH_ATTEMPTS, type BenchCard } from '../data/bench'
@@ -113,10 +115,17 @@ export default function Bench() {
   // A card the catalogue lacks: the bench still records what the scanner makes of it.
   const [unlisted, setUnlisted] = useState<{ name: string; number: string; finish: Finish; ja: boolean } | null>(null)
 
+  // The corners as the locator last found them (video fractions), drawn as the quadrilateral they are.
+  const quadRef = useRef<Quad | null>(null)
+  const [quadScreen, setQuadScreen] = useState<ScreenQuad | null>(null)
+  const [guideScreen, setGuideScreen] = useState<ScreenQuad | null>(null)
   const layout = () => {
     const v = videoRef.current
     if (!v || !v.videoWidth) return
     setFrameBox(roiToScreen(v, track.current ?? guideRoi(v)))
+    setGuideScreen(roiToQuad(v, guideRoi(v)))
+    const q = quadRef.current
+    setQuadScreen(q ? ([q.tl, q.tr, q.br, q.bl].map((p) => pointToScreen(v, p)) as ScreenQuad) : null)
   }
 
   const saveDraft = (runsNow: CardRun[], idxNow: number) => {
@@ -186,7 +195,9 @@ export default function Bench() {
         const wide = widen(guide)
         const grab = await grabWide(v, cam.current, wide)
         const loc = await locateCard(grab.canvas, wide, guide, track.current, v)
-        if (loc.moved) { track.current = loc.roi; layout() }
+        quadRef.current = loc.quad ?? null
+        if (loc.moved) track.current = loc.roi
+        layout()
         // The whole wide grab once per card, with the edges the locator chose drawn on:
         // how the card sits in the jig is what the locator is judged on at the desk.
         if (i === 0) crops.current.push({ card: idx, i, jpeg: thumb(grab.canvas, 720, 0.6), kind: 'wide' })
@@ -315,17 +326,7 @@ export default function Bench() {
   return (
     <div className="scan">
       <video ref={videoRef} playsInline muted autoPlay />
-      {frameBox && (
-        <>
-          <div className="scan__dim" style={{ left: 0, top: 0, right: 0, height: frameBox.top }} />
-          <div className="scan__dim" style={{ left: 0, top: frameBox.top + frameBox.height, right: 0, bottom: 0 }} />
-          <div className="scan__dim" style={{ left: 0, top: frameBox.top, width: frameBox.left, height: frameBox.height }} />
-          <div className="scan__dim" style={{ left: frameBox.left + frameBox.width, top: frameBox.top, right: 0, height: frameBox.height }} />
-          <div className={`scan__frame ${busy ? 'scan__frame--busy' : ''}`} style={{ ...frameBox, transition: 'left 0.25s, top 0.25s, width 0.25s, height 0.25s' }}>
-            <i className="scan__corner tl" /><i className="scan__corner tr" /><i className="scan__corner bl" /><i className="scan__corner br" />
-          </div>
-        </>
-      )}
+      {frameBox && <CardOverlay quad={quadScreen} guide={guideScreen} color={busy ? 'var(--new)' : 'var(--accent)'} />}
 
       <div className="scan__top">
         <button className="iconbtn iconbtn--ghost" style={{ background: 'rgba(7,20,17,.6)' }} onClick={() => nav(-1)} aria-label="Back"><ChevronLeft /></button>

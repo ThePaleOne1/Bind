@@ -28,8 +28,13 @@ import { Particles, PALETTES } from '../components/Particles'
 import { CardImage, prefetchCardImage, Sheet, Segmented, TileTags, STATUS_WORD, toast } from '../components/ui'
 import { jaSetEn } from '../data/jaSets'
 import { CardDetailSheet } from '../components/CardDetail'
+import { CardOverlay, roiToQuad, type ScreenQuad } from '../components/CardOverlay'
 
 type Result = { ev: ScanEvent; card: CardRecord; rec: Recognition }
+
+/** How long the grabbed frame stays on screen after the shutter: at least this, and at most that, read or not. */
+const FREEZE_MIN_MS = 600
+const FREEZE_MAX_MS = 1000
 
 /** Short name for a lens: "0" / "2" on Android ("camera2 0, facing back"), "Wide" / "Ultra" on iOS. */
 function lensName(devices: { id: string; label: string }[], id: string | null): string {
@@ -142,11 +147,12 @@ export default function Scan() {
   // The corners as the locator found them (video fractions): drawn as the quadrilateral they
   // are, so a tilted or keystoned card shows exactly what the reader was given.
   const quadRef = useRef<Quad | null>(null)
-  const [quadPts, setQuadPts] = useState<string | null>(null)
+  const [quadScreen, setQuadScreen] = useState<ScreenQuad | null>(null)
+  const [guideScreen, setGuideScreen] = useState<ScreenQuad | null>(null)
   const layoutQuad = useCallback(() => {
     const v = videoRef.current, q = quadRef.current
-    if (!v || !q || !v.videoWidth) { setQuadPts(null); return }
-    setQuadPts([q.tl, q.tr, q.br, q.bl].map((p) => { const s = pointToScreen(v, p); return `${s.x.toFixed(1)},${s.y.toFixed(1)}` }).join(' '))
+    if (!v || !q || !v.videoWidth) { setQuadScreen(null); return }
+    setQuadScreen([q.tl, q.tr, q.br, q.bl].map((p) => pointToScreen(v, p)) as ScreenQuad)
   }, [])
   const layoutFrame = useCallback(() => {
     const v = videoRef.current
@@ -157,8 +163,63 @@ export default function Scan() {
     const scale = Math.max(el.width / vw, el.height / vh)
     const offX = (el.width - vw * scale) / 2, offY = (el.height - vh * scale) / 2
     setFrameBox({ left: offX + r.x * vw * scale, top: offY + r.y * vh * scale, width: r.w * vw * scale, height: r.h * vh * scale })
+    setGuideScreen(roiToQuad(v, roi()))
+    layoutQuad()
     particles.current?.resize()
-  }, [scanRoi])
+  }, [scanRoi, roi, layoutQuad])
+
+  // The shutter: the moment a frame is taken the screen flashes white and holds that very
+  // frame (the live feed hides behind it) while the card is read, then the feed comes back.
+  const stillRef = useRef<HTMLCanvasElement>(null)
+  const [frozen, setFrozen] = useState(false)
+  const [shutter, setShutter] = useState(0)
+  const freezeSeq = useRef(0)
+  const freezeAt = useRef(0)                                 // when the held frame was painted (0: not yet)
+  const releasePending = useRef(false)                       // the read finished before the frame was even painted
+  const freezeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const unfreeze = useCallback((seq: number) => {
+    if (seq !== freezeSeq.current) return
+    if (freezeTimer.current) { clearTimeout(freezeTimer.current); freezeTimer.current = null }
+    setFrozen(false)
+  }, [])
+  const armUnfreeze = useCallback((seq: number, ms: number) => {
+    if (freezeTimer.current) clearTimeout(freezeTimer.current)
+    freezeTimer.current = setTimeout(() => unfreeze(seq), Math.max(0, ms))
+  }, [unfreeze])
+  /**
+   * Hold the frame just grabbed: the preview as it is now, with the wide grab (the exact
+   * pixels being read) laid over its region. Resolves once it is on screen, so the heavy
+   * work that follows does not keep the flash waiting; the hold is timed from that paint.
+   */
+  const freeze = useCallback((grab: HTMLCanvasElement, wide: Roi): Promise<void> => {
+    const v = videoRef.current, c = stillRef.current
+    if (!v || !c || !v.videoWidth) return Promise.resolve()
+    try {
+      if (c.width !== v.videoWidth || c.height !== v.videoHeight) { c.width = v.videoWidth; c.height = v.videoHeight }
+      const g = c.getContext('2d')!
+      g.drawImage(v, 0, 0, c.width, c.height)
+      g.drawImage(grab, wide.x * c.width, wide.y * c.height, wide.w * c.width, wide.h * c.height)
+    } catch { return Promise.resolve() }
+    const seq = ++freezeSeq.current
+    freezeAt.current = 0; releasePending.current = false
+    setFrozen(true)
+    setShutter(seq)
+    return new Promise((resolve) => {
+      requestAnimationFrame(() => setTimeout(() => {
+        if (seq === freezeSeq.current) {
+          freezeAt.current = performance.now()
+          armUnfreeze(seq, releasePending.current ? FREEZE_MIN_MS : FREEZE_MAX_MS)   // back to live at the latest here, read or not
+        }
+        resolve()
+      }, 0))
+    })
+  }, [armUnfreeze])
+  /** The read is over: let the held frame go once it has been up for the minimum. */
+  const releaseFreeze = useCallback(() => {
+    const seq = freezeSeq.current
+    if (!freezeAt.current) { releasePending.current = true; return }
+    armUnfreeze(seq, FREEZE_MIN_MS - (performance.now() - freezeAt.current))
+  }, [armUnfreeze])
 
   // Camera lifecycle
   useEffect(() => {
@@ -380,6 +441,7 @@ export default function Scan() {
       const wide = wideRoi()
       const grab = await grabWideHere(wide)
       still = grab.still
+      await freeze(grab.canvas, wide)
       let frame = await locate(grab.canvas, wide)
       lastFrame.current = frame
       const ja = useSettings.getState().japanese
@@ -462,9 +524,10 @@ export default function Scan() {
       if (softMiss) analyzer.current.retry()
       else analyzer.current.release()
       busy.current = false
+      releaseFreeze()
       void recycleOcrIfNeeded()
     }
-  }, [scanRoi, wideRoi, commit, debug, focusOpts])
+  }, [scanRoi, wideRoi, commit, debug, focusOpts, freeze, releaseFreeze])
 
   const cycleExposure = async () => {
     if (!cam.current?.exposureRange) return
@@ -646,30 +709,22 @@ export default function Scan() {
   return (
     <div className="scan" onDoubleClick={() => setDebug((d) => !d)}>
       <video ref={videoRef} playsInline muted autoPlay />
+      {/* The frame being read, held over the live feed from the shutter until the read is done */}
+      <canvas ref={stillRef} className="scan__still" style={{ visibility: frozen ? 'visible' : 'hidden' }} />
       <AnimatePresence>
+        {frozen && <motion.div key={shutter} className="scan__shutter" initial={{ opacity: 0.9 }} animate={{ opacity: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.3, ease: 'easeOut' }} />}
         {flash && <motion.div className="scan__flash" style={{ background: flash }} initial={{ opacity: 0.35 }} animate={{ opacity: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.35 }} />}
       </AnimatePresence>
 
+      {/* The card's outline as found: its real corners, not a box around them */}
+      <CardOverlay
+        quad={quadScreen}
+        guide={guideScreen}
+        found={!!found}
+        color={found && out ? out.color : mode === 'remove' ? 'var(--danger)' : phase === 'capture' || busy.current ? 'var(--new)' : phase === 'settling' ? 'var(--accent-3)' : 'var(--accent)'}
+      />
       {frameBox && (
-        <>
-          <div className="scan__dim" style={{ left: 0, top: 0, right: 0, height: frameBox.top }} />
-          <div className="scan__dim" style={{ left: 0, top: frameBox.top + frameBox.height, right: 0, bottom: 0 }} />
-          <div className="scan__dim" style={{ left: 0, top: frameBox.top, width: frameBox.left, height: frameBox.height }} />
-          <div className="scan__dim" style={{ left: frameBox.left + frameBox.width, top: frameBox.top, right: 0, height: frameBox.height }} />
-        </>
-      )}
-      {frameBox && (
-        <div
-          ref={frameRef}
-          className={`scan__frame ${phase === 'settling' ? 'scan__frame--hold' : ''} ${phase === 'capture' || busy.current ? 'scan__frame--busy' : ''} ${mode === 'remove' ? 'scan__frame--remove' : ''} ${found ? 'scan__frame--found' : ''}`}
-          style={{ ...frameBox, ...(found && out ? { borderColor: out.color } : {}), transition: 'left 0.25s, top 0.25s, width 0.25s, height 0.25s, border-color 0.2s' }}
-        >
-          <i className="scan__corner tl" /><i className="scan__corner tr" /><i className="scan__corner bl" /><i className="scan__corner br" />
-          {quadPts && (
-            <svg style={{ position: 'absolute', left: -frameBox.left, top: -frameBox.top, width: '100vw', height: '100vh', overflow: 'visible', pointerEvents: 'none' }}>
-              <polygon points={quadPts} fill="none" stroke={found && out ? out.color : 'var(--accent)'} strokeWidth={3} strokeLinejoin="round" opacity={0.95} />
-            </svg>
-          )}
+        <div ref={frameRef} className="scan__frame" style={{ ...frameBox, transition: 'left 0.25s, top 0.25s, width 0.25s, height 0.25s' }}>
           {/* Big badge on the card itself: which pile it goes on */}
           {found && out && (
             <div className="scan__badge" style={{ background: out.color, color: out.ink }}>
