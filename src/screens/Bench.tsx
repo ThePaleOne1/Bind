@@ -29,6 +29,8 @@ interface Attempt {
   skew?: number
   /** Where the card was found in the wide grab (fractions of it), for the wide thumbnail. */
   box?: [number, number, number, number]
+  /** The four corners as found, fractions of the wide grab, clockwise from top-left. */
+  quad?: [number, number][]
   cardPct: number            // detected card width as % of the guide
   ocr: Recognition['ocr']
   number: string | null
@@ -52,6 +54,11 @@ interface CardRun { index: number; card: BenchCard; attempts: Attempt[]; started
 const DRAFT_KEY = 'bench:draft'
 
 /** Where the located card sits in the wide grab, as fractions of it (drawn on at the desk, never on the picture itself). */
+function wideQuad(loc: { quad?: { tl: { x: number; y: number }; tr: { x: number; y: number }; br: { x: number; y: number }; bl: { x: number; y: number } } }, wide: Roi): [number, number][] | undefined {
+  if (!loc.quad) return undefined
+  const f = (v: number) => Math.round(v * 1000) / 1000
+  return [loc.quad.tl, loc.quad.tr, loc.quad.br, loc.quad.bl].map((p) => [f((p.x - wide.x) / wide.w), f((p.y - wide.y) / wide.h)] as [number, number])
+}
 function wideBox(loc: { found: boolean; roi: Roi }, wide: Roi): [number, number, number, number] | undefined {
   if (!loc.found) return undefined
   const f = (v: number) => Math.round(v * 1000) / 1000
@@ -196,7 +203,7 @@ export default function Bench() {
         crops.current.push({ card: idx, i, jpeg: thumb(cr, 150, 0.8), kind: 'corner-right' })
         const best = rec.alternatives[0] ?? null
         const a: Attempt = {
-          i, ms: performance.now() - t0, still: grab.still, found: loc.found, tilt: Math.round(loc.tilt * 10) / 10, skew: Math.round(loc.skew * 10) / 10, box: wideBox(loc, wide),
+          i, ms: performance.now() - t0, still: grab.still, found: loc.found, tilt: Math.round(loc.tilt * 10) / 10, skew: Math.round(loc.skew * 10) / 10, box: wideBox(loc, wide), quad: wideQuad(loc, wide),
           cardPct: Math.round(loc.roi.w / guide.w * 100),
           ocr: rec.ocr,
           number: rec.parsed.number, total: rec.parsed.total, nameGuess: rec.parsed.nameGuess, setCodes: rec.parsed.setCodes,

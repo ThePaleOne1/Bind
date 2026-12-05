@@ -5,7 +5,7 @@
 import type { CameraHandle } from './camera'
 import type { Roi } from './frameAnalyzer'
 import { captureRoi, grabRegion, cropCanvas, warpCard } from './recognizer'
-import { findCard } from './bounds'
+import { findCard, type Quad } from './bounds'
 
 /** Guide region: card aspect 63:88 centred, 74% of the shorter side wide (fractions of the video). */
 export function guideRoi(video: HTMLVideoElement | null): Roi {
@@ -26,6 +26,15 @@ export function widen(g: Roi): Roi {
   const mx = g.w * 0.15, my = g.h * 0.15
   const x = Math.max(0, g.x - mx), y = Math.max(0, g.y - my)
   return { x, y, w: Math.min(1 - x, g.w + 2 * mx), h: Math.min(1 - y, g.h + 2 * my) }
+}
+
+/** Where a point of the video (fractions) lands on screen (the video is object-fit: cover). */
+export function pointToScreen(video: HTMLVideoElement, p: { x: number; y: number }): { x: number; y: number } {
+  const el = video.getBoundingClientRect()
+  const vw = video.videoWidth, vh = video.videoHeight
+  const scale = Math.max(el.width / vw, el.height / vh)
+  const offX = (el.width - vw * scale) / 2, offY = (el.height - vh * scale) / 2
+  return { x: offX + p.x * vw * scale, y: offY + p.y * vh * scale }
 }
 
 /** Where a region of the video lands on screen (the video is object-fit: cover). */
@@ -81,6 +90,8 @@ export interface Located {
   tilt: number
   /** Perspective between opposite sides (degrees); 0 when not found. */
   skew: number
+  /** The four corners as found, in video fractions, clockwise from top-left; absent when not found. */
+  quad?: Quad
 }
 
 /**
@@ -103,7 +114,9 @@ export function locateCard(frame: HTMLCanvasElement, wide: Roi, guide: Roi, prev
   // Square to within a third of a degree: a plain crop, since every resampling pass
   // softens the small print a little and there is nothing to straighten.
   const canvas = found && (Math.abs(found.tilt) >= 0.35 || found.skew >= 2.5) ? warpCard(frame, found.quad, avoid) : cropCanvas(frame, r, avoid)
-  return { canvas, found: !!found, roi, moved, tilt: found?.tilt ?? 0, skew: found?.skew ?? 0 }
+  const toVideo = (p: { x: number; y: number }) => ({ x: wide.x + p.x / scale / vw, y: wide.y + p.y / scale / vh })
+  const quad = found ? { tl: toVideo(found.quad.tl), tr: toVideo(found.quad.tr), br: toVideo(found.quad.br), bl: toVideo(found.quad.bl) } : undefined
+  return { canvas, found: !!found, roi, moved, tilt: found?.tilt ?? 0, skew: found?.skew ?? 0, quad }
 }
 
 /** A small JPEG of a canvas (data URL), for reports. */

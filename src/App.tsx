@@ -14,6 +14,7 @@ const ArtistDetail = lazy(() => import('./screens/ArtistDetail'))
 const Companion = lazy(() => import('./screens/Companion'))
 const Settings = lazy(() => import('./screens/Settings'))
 const Bench = lazy(() => import('./screens/Bench'))
+const Corpus = lazy(() => import('./screens/Corpus'))
 
 function Shell() {
   const { pathname } = useLocation()
@@ -34,6 +35,7 @@ function Shell() {
             <Route path="/companion" element={<Companion />} />
             <Route path="/settings" element={<Settings />} />
             <Route path="/bench" element={<Bench />} />
+            <Route path="/corpus" element={<Corpus />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Suspense>

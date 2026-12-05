@@ -1,0 +1,192 @@
+[
+ {
+  "id": "m2x7bz",
+  "build": "33e348b",
+  "buildTime": "2026-11-29T07:30:59.551Z",
+  "at": "2026-12-05T05:08:02.736Z",
+  "conditions": {
+   "lighting": "overhead",
+   "rig": "jig",
+   "note": "",
+   "endNote": ""
+  },
+  "cards": 20,
+  "attempts": 100,
+  "hits": 44,
+  "wide": 20,
+  "corners": 100,
+  "right": 100,
+  "files": 321
+ },
+ {
+  "id": "7qu2ec",
+  "build": "33e348b",
+  "buildTime": "2026-11-29T07:30:59.551Z",
+  "at": "2026-12-05T05:20:42.363Z",
+  "conditions": {
+   "lighting": "overhead",
+   "rig": "handheld",
+   "note": "",
+   "endNote": ""
+  },
+  "cards": 20,
+  "attempts": 100,
+  "hits": 30,
+  "wide": 20,
+  "corners": 100,
+  "right": 100,
+  "files": 321
+ },
+ {
+  "id": "341pyv",
+  "build": "1ffebe2",
+  "buildTime": "2026-11-29T05:58:19.020Z",
+  "at": "2026-11-29T06:34:59.647Z",
+  "conditions": {
+   "lighting": "overhead",
+   "rig": "handheld",
+   "note": "",
+   "endNote": ""
+  },
+  "cards": 20,
+  "attempts": 100,
+  "hits": 17,
+  "wide": 20,
+  "corners": 100,
+  "right": 0,
+  "files": 221
+ },
+ {
+  "id": "z8icmf",
+  "build": "c51bcce",
+  "buildTime": "2026-11-29T05:12:41.281Z",
+  "at": "2026-11-29T05:48:04.999Z",
+  "conditions": {
+   "lighting": "overhead",
+   "rig": "jig",
+   "note": "",
+   "endNote": ""
+  },
+  "cards": 20,
+  "attempts": 100,
+  "hits": 54,
+  "wide": 20,
+  "corners": 100,
+  "right": 0,
+  "files": 221
+ },
+ {
+  "id": "2y6gpi",
+  "build": "0b79b32",
+  "buildTime": "2026-11-29T03:23:30.383Z",
+  "at": "2026-11-29T05:06:36.421Z",
+  "conditions": {
+   "lighting": "overhead",
+   "rig": "jig",
+   "note": "",
+   "endNote": ""
+  },
+  "cards": 19,
+  "attempts": 95,
+  "hits": 44,
+  "wide": 0,
+  "corners": 95,
+  "right": 0,
+  "files": 191
+ },
+ {
+  "id": "umwntn",
+  "build": "465881b",
+  "buildTime": "2026-11-28T02:17:46.089Z",
+  "at": "2026-11-29T03:12:25.167Z",
+  "conditions": {
+   "lighting": "overhead",
+   "rig": "jig",
+   "note": "",
+   "endNote": ""
+  },
+  "cards": 20,
+  "attempts": 100,
+  "hits": 50,
+  "wide": 0,
+  "corners": 100,
+  "right": 0,
+  "files": 201
+ },
+ {
+  "id": "k8g0qg",
+  "build": "ce23841",
+  "buildTime": "2026-11-24T11:14:18.580Z",
+  "at": "2026-11-28T02:06:38.291Z",
+  "conditions": {
+   "lighting": "overhead",
+   "rig": "jig",
+   "note": "",
+   "endNote": ""
+  },
+  "cards": 32,
+  "attempts": 160,
+  "hits": 91,
+  "wide": 0,
+  "corners": 160,
+  "right": 0,
+  "files": 321
+ },
+ {
+  "id": "vd0cmg",
+  "build": "fc27655",
+  "buildTime": "2026-11-24T10:47:36.056Z",
+  "at": "2026-11-24T11:07:56.697Z",
+  "conditions": {
+   "lighting": "overhead",
+   "rig": "jig",
+   "note": "",
+   "endNote": ""
+  },
+  "cards": 32,
+  "attempts": 160,
+  "hits": 96,
+  "wide": 0,
+  "corners": 0,
+  "right": 0,
+  "files": 161
+ },
+ {
+  "id": "ne8shb",
+  "build": "82f074b",
+  "buildTime": "2026-11-24T10:03:28.540Z",
+  "at": "2026-11-24T10:31:19.444Z",
+  "conditions": {
+   "lighting": "overhead",
+   "rig": "jig",
+   "note": "",
+   "endNote": ""
+  },
+  "cards": 32,
+  "attempts": 160,
+  "hits": 91,
+  "wide": 0,
+  "corners": 0,
+  "right": 0,
+  "files": 1
+ },
+ {
+  "id": "x2bj2u",
+  "build": "4941799",
+  "buildTime": "2026-11-24T06:49:15.494Z",
+  "at": "2026-11-24T07:04:48.318Z",
+  "conditions": {
+   "lighting": "overhead",
+   "rig": "jig",
+   "note": "",
+   "endNote": ""
+  },
+  "cards": 18,
+  "attempts": 90,
+  "hits": 57,
+  "wide": 0,
+  "corners": 0,
+  "right": 0,
+  "files": 1
+ }
+]

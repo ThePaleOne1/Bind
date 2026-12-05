@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useLiveQuery } from 'dexie-react-hooks'
-import { Monitor, ExternalLink, Palette, Wifi, WifiOff, Sparkles, Minus } from 'lucide-react'
+import { Monitor, ExternalLink, Palette, Wifi, WifiOff, Sparkles, Minus, Layers } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { db } from '../data/db'
 import type { CardRecord, ScanEvent } from '../data/types'
@@ -103,9 +103,12 @@ export default function Companion() {
   return (
     <div className="screen">
       <TitleBar actions={
-        <span className={`chip ${connected ? 'chip--collecting' : 'chip--outline'}`} style={{ height: 32 }}>
-          {connected ? <Wifi size={14} /> : <WifiOff size={14} />} {connected ? 'Linked' : session ? 'Linking' : 'Local'}
-        </span>
+        <div className="row" style={{ gap: 8 }}>
+          <button className="btn btn--sm btn--ghost" onClick={() => nav('/corpus')} title="Bench corpus: mark where the card's corners really are"><Layers size={14} /> Corpus</button>
+          <span className={`chip ${connected ? 'chip--collecting' : 'chip--outline'}`} style={{ height: 32 }}>
+            {connected ? <Wifi size={14} /> : <WifiOff size={14} />} {connected ? 'Linked' : session ? 'Linking' : 'Local'}
+          </span>
+        </div>
       }>
         <Title icon={<Monitor size={20} strokeWidth={3} />}>Desk</Title>
       </TitleBar>

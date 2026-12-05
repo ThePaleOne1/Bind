@@ -98,10 +98,12 @@ function boxBlur(src: Float32Array, w: number, h: number, r: number): Float32Arr
  */
 const bandCanvases = new Map<string, HTMLCanvasElement>()
 /** Preprocessing knobs for the number band, settable from the desk harness to try variants on recorded crops. */
-// Defaults measured on the recorded corner crops (desk harness, 190 crops): the brightest
-// channel with a light unsharp mask read 26 of the 100 hardest foil corners against 14 for
-// the luminance/auto choice, and 40 against 36 on the plain ones.
-export const bandOptions: { channel: 'auto' | 'lum' | 'val' | 'min'; numberH: number; sharpen: number; binarize: boolean; flatten: boolean; pad: number } = { channel: 'val', numberH: 100, sharpen: 1, binarize: false, flatten: true, pad: 0 }
+// The desk harness on recorded corner crops preferred the brightest channel with a light
+// unsharp mask (26 against 14 of the 100 hardest foil corners), but on the phone that
+// setting turned 080/088 into 050/055 on silver foil and the jig run fell from 54 to 44:
+// the phone's band is larger than the harness's and the sharpen eats the 8's upper bowl.
+// Defaults stay as the phone had them; the knobs remain for the harness.
+export const bandOptions: { channel: 'auto' | 'lum' | 'val' | 'min'; numberH: number; sharpen: number; binarize: boolean; flatten: boolean; pad: number } = { channel: 'auto', numberH: 100, sharpen: 0, binarize: false, flatten: true, pad: 0 }
 function band(src: HTMLCanvasElement, fx: number, fy: number, fw: number, fh: number, targetH: number, slot = 'x', delines = false): HTMLCanvasElement {
   const sx = Math.round(fx * src.width), sy = Math.round(fy * src.height)
   const sw = Math.round(fw * src.width), sh = Math.round(fh * src.height)

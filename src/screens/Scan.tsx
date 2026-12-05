@@ -8,7 +8,8 @@ import { type CardRecord, type IndexEntry, type ScanEvent } from '../data/types'
 import { startCamera, type CameraHandle } from '../recognition/camera'
 import { FrameAnalyzer, Pacer, type Phase, type Roi } from '../recognition/frameAnalyzer'
 import { recognize, isBlank, setNameOf, MIN_CONTRAST, type Recognition } from '../recognition/recognizer'
-import { grabWide, locateCard } from '../recognition/pipeline'
+import { grabWide, locateCard, pointToScreen } from '../recognition/pipeline'
+import type { Quad } from '../recognition/bounds'
 import type { FoilRead } from '../recognition/foil'
 import { sharpnessOfVideo, BLUR_THRESHOLD } from '../recognition/focus'
 import { warmOcr, ocrJobs, recycleOcrIfNeeded } from '../recognition/ocr'
@@ -138,6 +139,15 @@ export default function Scan() {
 
   // Place the on-screen frame where the (tracked) card is
   const [frameBox, setFrameBox] = useState<{ left: number; top: number; width: number; height: number } | null>(null)
+  // The corners as the locator found them (video fractions): drawn as the quadrilateral they
+  // are, so a tilted or keystoned card shows exactly what the reader was given.
+  const quadRef = useRef<Quad | null>(null)
+  const [quadPts, setQuadPts] = useState<string | null>(null)
+  const layoutQuad = useCallback(() => {
+    const v = videoRef.current, q = quadRef.current
+    if (!v || !q || !v.videoWidth) { setQuadPts(null); return }
+    setQuadPts([q.tl, q.tr, q.br, q.bl].map((p) => { const s = pointToScreen(v, p); return `${s.x.toFixed(1)},${s.y.toFixed(1)}` }).join(' '))
+  }, [])
   const layoutFrame = useCallback(() => {
     const v = videoRef.current
     if (!v || !v.videoWidth) return
@@ -346,6 +356,8 @@ export default function Scan() {
     const v = videoRef.current!
     const g = roi()
     const r = locateCard(frame, wide, g, track.current, v, avoid)
+    quadRef.current = r.quad ?? null
+    layoutQuad()
     if (r.found) {
       if (r.moved) { track.current = r.roi; analyzer.current.rebaseNext(); layoutFrame() }
       logEvent('card', `found, ${(r.roi.w / g.w * 100).toFixed(0)}% of guide width, tilt ${r.tilt.toFixed(1)}°${r.skew >= 0.5 ? `, skew ${r.skew.toFixed(1)}°` : ''}`)
@@ -653,6 +665,11 @@ export default function Scan() {
           style={{ ...frameBox, ...(found && out ? { borderColor: out.color } : {}), transition: 'left 0.25s, top 0.25s, width 0.25s, height 0.25s, border-color 0.2s' }}
         >
           <i className="scan__corner tl" /><i className="scan__corner tr" /><i className="scan__corner bl" /><i className="scan__corner br" />
+          {quadPts && (
+            <svg style={{ position: 'absolute', left: -frameBox.left, top: -frameBox.top, width: '100vw', height: '100vh', overflow: 'visible', pointerEvents: 'none' }}>
+              <polygon points={quadPts} fill="none" stroke={found && out ? out.color : 'var(--accent)'} strokeWidth={3} strokeLinejoin="round" opacity={0.95} />
+            </svg>
+          )}
           {/* Big badge on the card itself: which pile it goes on */}
           {found && out && (
             <div className="scan__badge" style={{ background: out.color, color: out.ink }}>
