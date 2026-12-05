@@ -112,7 +112,7 @@ export default function Corpus() {
       ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = width; ctx.setLineDash(dash)
       ctx.beginPath(); ctx.moveTo(p[0][0] * W, p[0][1] * H); for (let k = 1; k <= 4; k++) ctx.lineTo(p[k % 4][0] * W, p[k % 4][1] * H); ctx.stroke(); ctx.restore()
     }
-    poly(found, 'rgba(0, 230, 118, 0.9)', [], 2)            // what the phone found (ghost)
+    if (showLive) poly(found, 'rgba(0, 230, 118, 0.9)', [], 2)   // what the phone found (ghost)
     if (showLive) poly(live, 'rgba(80, 200, 255, 0.9)', [6, 5], 2)   // what this build finds now
     poly(pts, '#ff4fd8', [], 2.5)                             // marked truth, draggable
     if (pts) {
@@ -203,7 +203,7 @@ export default function Corpus() {
           {benches.map((b) => { const at = (b.at ? new Date(b.at) : null); const when = at ? `${at.toISOString().slice(0, 10)} ${at.toTimeString().slice(0, 5)}` : (b.buildTime ? b.buildTime.slice(0, 10) : '?'); return <option key={b.id} value={b.id}>{when} · build {b.build ?? '?'} · {b.conditions?.rig ?? '?'} / {b.conditions?.lighting ?? '?'} · {b.hits}/{b.attempts} · {b.wide} wide · {b.id}</option> })}
         </select>
         <label className="row" style={{ gap: 6 }}><input type="checkbox" checked={onlyWide} onChange={(e) => { setOnlyWide(e.target.checked); setIdx(0) }} /> only attempts with a wide frame</label>
-        <label className="row" style={{ gap: 6 }}><input type="checkbox" checked={showLive} onChange={(e) => setShowLive(e.target.checked)} /> show this build's locator</label>
+        <label className="row" style={{ gap: 6 }}><input type="checkbox" checked={showLive} onChange={(e) => setShowLive(e.target.checked)} /> show the found corners (phone and this build)</label>
         <span className="setting__sub">{labelled}/{rows.length} marked in this bench · {Object.keys(labels).length} marked in all</span>
       </div>
 
