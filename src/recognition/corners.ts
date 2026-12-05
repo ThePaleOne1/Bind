@@ -167,9 +167,11 @@ export async function locateQuad(frame: HTMLCanvasElement): Promise<{ quad: Quad
 /**
  * Snap each side of `quad` to the strongest step edge within `range` of the card's width
  * along its normal, at the frame's full resolution, and meet the sides at the corners. The
- * network places a side to within a few pixels; the picture says exactly where it is.
+ * networks place a side to within a couple of pixels; the picture says exactly where it is.
+ * (Range 0.8%, step threshold 0.02 and 25 samples per side from 3% in were chosen on the
+ * hand-marked frames after the refiner: frames passing 16 → 24 of 99.)
  */
-export function snapQuad(frame: HTMLCanvasElement, quad: Quad, range = 0.012): Quad {
+export function snapQuad(frame: HTMLCanvasElement, quad: Quad, range = 0.008, threshold = 0.02): Quad {
   const w = frame.width, h = frame.height
   const d = frame.getContext('2d', { willReadFrequently: true })!.getImageData(0, 0, w, h).data
   const grey = (x: number, y: number) => {
@@ -190,7 +192,8 @@ export function snapQuad(frame: HTMLCanvasElement, quad: Quad, range = 0.012): Q
     const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2
     if ((cx - mx) * nx + (cy - my) * ny < 0) { nx = -nx; ny = -ny }
     const pts: { x: number; y: number; o: number }[] = []
-    for (let t = 0.1; t <= 0.9; t += 0.08) {
+    for (let k = 0; k < 25; k++) {
+      const t = 0.03 + (0.94 * k) / 24
       const px = a[0] + (b[0] - a[0]) * t, py = a[1] + (b[1] - a[1]) * t
       let best = 0, bo: number | null = null
       for (let o = -range; o <= range; o += step) {
@@ -198,7 +201,7 @@ export function snapQuad(frame: HTMLCanvasElement, quad: Quad, range = 0.012): Q
         const v = Math.abs(g) * (1 - 0.3 * Math.abs(o) / range)     // the strongest step, the nearer the better on a tie
         if (v > best) { best = v; bo = o }
       }
-      if (bo != null && best >= 0.03) pts.push({ x: px + nx * bo * cw, y: py + ny * bo * cw, o: bo })
+      if (bo != null && best >= threshold) pts.push({ x: px + nx * bo * cw, y: py + ny * bo * cw, o: bo })
     }
     const l = Math.hypot(b[0] - a[0], b[1] - a[1])
     if (pts.length < 4) { lines.push({ x: a[0], y: a[1], dx: (b[0] - a[0]) / l, dy: (b[1] - a[1]) / l }); continue }
