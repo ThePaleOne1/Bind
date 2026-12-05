@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ArrowLeft, Download, Upload, RotateCcw, ChevronLeft, ChevronRight, Layers, Check } from 'lucide-react'
 import { findCard, locatorOptions, type Quad } from '../recognition/bounds'
-import { findCorners, snapQuad } from '../recognition/corners'
+import { locateQuad } from '../recognition/corners'
 import { warpCard } from '../recognition/recognizer'
 import { Title, TitleBar, toast } from '../components/ui'
 
@@ -105,7 +105,7 @@ export default function Corpus() {
       const saved = labels[key]
       setPts(saved?.quad ?? found ?? (r ? quadToPts(r.quad, im.width, im.height) : [[0.2, 0.2], [0.8, 0.2], [0.8, 0.8], [0.2, 0.8]]))
       // the learned detector, as the phone would run it: its corners snapped to the picture's edges
-      if (locatorOptions.cnn) findCorners(c).then((cr) => { if (cr && Math.min(...cr.conf) >= 0.25) setLive(quadToPts(snapQuad(c, cr.quad), im.width, im.height)) }).catch(() => {})
+      if (locatorOptions.cnn) locateQuad(c).then((cr) => { if (cr) setLive(quadToPts(cr.quad, im.width, im.height)) }).catch(() => {})
     }
     im.src = `${BASE}corpus/${benchId}/${cur.wide}`
     // eslint-disable-next-line react-hooks/exhaustive-deps

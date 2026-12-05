@@ -7,31 +7,67 @@
  * side to the strongest step edge within a couple of pixels at full resolution, since
  * the network's own placement is good to a few pixels and the step is exact.
  *
- * The runtime (onnxruntime-web) and the model are loaded on first use and kept.
+ * A second, smaller network then refines each corner: it looks at a 64×64 patch of the frame
+ * at full resolution around the coarse corner (flipped into a top-left pose so one network
+ * serves all four) and places the corner to within a pixel or so. Two passes, since the
+ * second starts from a better centre.
+ *
+ * The runtime (onnxruntime-web) and the models are loaded on first use and kept.
  */
-import type { Quad, Pt } from './bounds'
+import { locatorOptions, type Quad, type Pt } from './bounds'
 
 const IW = 192, IH = 256, OW = 96, OH = 128
 
+const PATCH = 64, PH = 32          // refiner input and heatmap (stride 2)
+
 let session: any = null
 let loading: Promise<any> | null = null
+let refiner: any = null
+let refLoading: Promise<any> | null = null
 const scratch = document.createElement('canvas')
 scratch.width = IW; scratch.height = IH
+const pscratch = document.createElement('canvas')
+pscratch.width = PATCH; pscratch.height = PATCH
+
+async function runtime() {
+  const ort = await import('onnxruntime-web')
+  // the runtime's wasm comes from the CDN the OCR engine already uses (cached by the service worker)
+  ort.env.wasm.wasmPaths = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/'
+  ort.env.wasm.numThreads = 1
+  return ort
+}
 
 async function load(): Promise<any> {
   if (session) return session
   if (!loading) loading = (async () => {
-    const ort = await import('onnxruntime-web')
-    const base = import.meta.env.BASE_URL
-    // the runtime's wasm comes from the CDN the OCR engine already uses (cached by the service worker)
-    void base
-    ort.env.wasm.wasmPaths = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/'
-    ort.env.wasm.numThreads = 1
-    session = await ort.InferenceSession.create(`${base}models/corners.onnx`, { executionProviders: ['wasm'] })
+    const ort = await runtime()
+    session = await ort.InferenceSession.create(`${import.meta.env.BASE_URL}models/corners.onnx`, { executionProviders: ['wasm'] })
     ;(session as any).__ort = ort
     return session
   })()
   return loading
+}
+
+async function loadRefiner(): Promise<any> {
+  if (refiner) return refiner
+  if (!refLoading) refLoading = (async () => {
+    const ort = await runtime()
+    refiner = await ort.InferenceSession.create(`${import.meta.env.BASE_URL}models/refine.onnx`, { executionProviders: ['wasm'] })
+    ;(refiner as any).__ort = ort
+    return refiner
+  })()
+  return refLoading
+}
+
+/** Soft-argmax over a 7×7 window around the peak of one heatmap (a second blob cannot pull the mean). */
+function peak(heat: Float32Array, off: number, w: number, h: number): { x: number; y: number; conf: number } {
+  let pk = -1e9, px = 0, py = 0
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const v = heat[off + y * w + x]; if (v > pk) { pk = v; px = x; py = y } }
+  let sw = 0, sx = 0, sy = 0
+  for (let y = Math.max(0, py - 3); y <= Math.min(h - 1, py + 3); y++) for (let x = Math.max(0, px - 3); x <= Math.min(w - 1, px + 3); x++) {
+    const v = Math.exp(40 * (heat[off + y * w + x] - pk)); sw += v; sx += v * (x + 0.5); sy += v * (y + 0.5)
+  }
+  return { x: sx / sw / w, y: sy / sw / h, conf: Math.max(0, Math.min(1, pk)) }
 }
 
 /** True once the model is in memory (the first call to findCorners loads it). */
@@ -56,18 +92,76 @@ export async function findCorners(frame: HTMLCanvasElement): Promise<{ quad: Qua
   const heat: Float32Array = out.heat.data
   const pts: Pt[] = [], conf: number[] = []
   for (let c = 0; c < 4; c++) {
-    const off = c * OW * OH
-    // soft-argmax around the peak (a 7×7 window keeps a second blob from pulling the mean)
-    let pk = -1e9, px = 0, py = 0
-    for (let y = 0; y < OH; y++) for (let x = 0; x < OW; x++) { const v = heat[off + y * OW + x]; if (v > pk) { pk = v; px = x; py = y } }
-    let sw = 0, sx = 0, sy = 0
-    for (let y = Math.max(0, py - 3); y <= Math.min(OH - 1, py + 3); y++) for (let x = Math.max(0, px - 3); x <= Math.min(OW - 1, px + 3); x++) {
-      const w = Math.exp(40 * (heat[off + y * OW + x] - pk)); sw += w; sx += w * (x + 0.5); sy += w * (y + 0.5)
-    }
-    pts.push({ x: (sx / sw / OW) * frame.width, y: (sy / sw / OH) * frame.height })
-    conf.push(Math.max(0, Math.min(1, pk)))
+    const p = peak(heat, c * OW * OH, OW, OH)
+    pts.push({ x: p.x * frame.width, y: p.y * frame.height }); conf.push(p.conf)
   }
   return { quad: { tl: pts[0], tr: pts[1], br: pts[2], bl: pts[3] }, conf }
+}
+
+const FLIPX = [false, true, true, false], FLIPY = [false, false, true, true]   // tl tr br bl → top-left pose
+
+/**
+ * Refine each corner of `quad` with the patch network: `passes` rounds of looking at the
+ * 64×64 patch around the current estimate. Corners outside the frame are left alone. The
+ * quad is returned unchanged when the model cannot be loaded.
+ */
+export async function refineCorners(frame: HTMLCanvasElement, quad: Quad, passes = 2): Promise<Quad> {
+  let s: any
+  try { s = await loadRefiner() } catch (e) { console.warn('corner refiner unavailable', e); return quad }
+  const ort = s.__ort
+  const W = frame.width, H = frame.height
+  const pts = [quad.tl, quad.tr, quad.br, quad.bl].map((p) => ({ ...p }))
+  const ctx = pscratch.getContext('2d', { willReadFrequently: true })!
+  for (let pass = 0; pass < passes; pass++) {
+    const which: { c: number; cx: number; cy: number }[] = []
+    const inputs: Float32Array[] = []
+    for (let c = 0; c < 4; c++) {
+      const { x, y } = pts[c]
+      if (x < -4 || y < -4 || x > W + 4 || y > H + 4) continue
+      const cx = Math.round(x), cy = Math.round(y)
+      // the patch, black outside the frame; the source rectangle clipped to the frame so the
+      // browser does not stretch a partial crop
+      ctx.fillStyle = '#000'; ctx.fillRect(0, 0, PATCH, PATCH)
+      const x0 = cx - PATCH / 2, y0 = cy - PATCH / 2
+      const sx = Math.max(0, x0), sy = Math.max(0, y0), ex = Math.min(W, x0 + PATCH), ey = Math.min(H, y0 + PATCH)
+      if (ex > sx && ey > sy) ctx.drawImage(frame, sx, sy, ex - sx, ey - sy, sx - x0, sy - y0, ex - sx, ey - sy)
+      const d = ctx.getImageData(0, 0, PATCH, PATCH).data
+      const input = new Float32Array(3 * PATCH * PATCH)
+      for (let y = 0; y < PATCH; y++) for (let x = 0; x < PATCH; x++) {
+        const sxp = FLIPX[c] ? PATCH - 1 - x : x, syp = FLIPY[c] ? PATCH - 1 - y : y
+        const i = (syp * PATCH + sxp) * 4, j = y * PATCH + x
+        input[j] = d[i] / 255; input[PATCH * PATCH + j] = d[i + 1] / 255; input[2 * PATCH * PATCH + j] = d[i + 2] / 255
+      }
+      inputs.push(input); which.push({ c, cx, cy })
+    }
+    if (!which.length) break
+    const batch = new Float32Array(inputs.length * 3 * PATCH * PATCH)
+    inputs.forEach((v, i) => batch.set(v, i * 3 * PATCH * PATCH))
+    const out = await s.run({ patch: new ort.Tensor('float32', batch, [inputs.length, 3, PATCH, PATCH]) })
+    const heat: Float32Array = out.heat.data
+    which.forEach(({ c, cx, cy }, i) => {
+      const p = peak(heat, i * PH * PH, PH, PH)
+      let dx = p.x * PATCH - PATCH / 2, dy = p.y * PATCH - PATCH / 2
+      if (FLIPX[c]) dx = -dx
+      if (FLIPY[c]) dy = -dy
+      pts[c] = { x: cx + dx, y: cy + dy }
+    })
+  }
+  return { tl: pts[0], tr: pts[1], br: pts[2], bl: pts[3] }
+}
+
+/**
+ * The card's corners as the scanner uses them: the coarse network, then the patch refiner,
+ * then each side snapped to the picture's edge (each stage switchable in locatorOptions).
+ * Null when the coarse network is unavailable or unsure of a corner.
+ */
+export async function locateQuad(frame: HTMLCanvasElement): Promise<{ quad: Quad; conf: number[] } | null> {
+  const c = await findCorners(frame)
+  if (!c || Math.min(...c.conf) < 0.25) return null
+  let quad = c.quad
+  if (locatorOptions.cnnRefine) quad = await refineCorners(frame, quad)
+  if (locatorOptions.cnnSnap) quad = snapQuad(frame, quad)
+  return { quad, conf: c.conf }
 }
 
 /**

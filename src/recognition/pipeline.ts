@@ -7,7 +7,7 @@ import type { Roi } from './frameAnalyzer'
 type Pt2 = { x: number; y: number }
 import { captureRoi, grabRegion, cropCanvas, warpCard } from './recognizer'
 import { findCard, locatorOptions, type Quad } from './bounds'
-import { findCorners, snapQuad } from './corners'
+import { locateQuad } from './corners'
 
 /** Guide region: card aspect 63:88 centred, 74% of the shorter side wide (fractions of the video). */
 export function guideRoi(video: HTMLVideoElement | null): Roi {
@@ -108,13 +108,13 @@ export async function locateCard(frame: HTMLCanvasElement, wide: Roi, guide: Roi
   const scale = frame.width / (wide.w * vw)
   const toFrame = (r: Roi) => ({ x: (r.x - wide.x) * vw * scale, y: (r.y - wide.y) * vh * scale, w: r.w * vw * scale, h: r.h * vh * scale })
   const guideF = toFrame(guide)
-  // The learned detector first (its corners snapped to the picture's edges); the classical
-  // search when the model is unavailable or unsure of a corner.
+  // The learned detector first (coarse network, patch refiner, snap to the picture's edges);
+  // the classical search when the model is unavailable or unsure of a corner.
   let found = null as ReturnType<typeof findCard>
   if (locatorOptions.cnn) {
-    const c = await findCorners(frame)
-    if (c && Math.min(...c.conf) >= 0.25) {
-      const quad = snapQuad(frame, c.quad)
+    const c = await locateQuad(frame)
+    if (c) {
+      const quad = c.quad
       const xs = [quad.tl.x, quad.tr.x, quad.br.x, quad.bl.x], ys = [quad.tl.y, quad.tr.y, quad.br.y, quad.bl.y]
       const deg = (a: Pt2, b: Pt2) => (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI
       const tilt = (deg(quad.tl, quad.tr) + deg(quad.bl, quad.br)) / 2
