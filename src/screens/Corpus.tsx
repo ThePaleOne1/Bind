@@ -30,12 +30,9 @@ const storeLabels = (l: Record<string, Label>) => { try { localStorage.setItem(L
 
 const quadToPts = (q: Quad, w: number, h: number): Pts => [q.tl, q.tr, q.br, q.bl].map((p) => [p.x / w, p.y / h] as [number, number])
 const ptsToQuad = (p: Pts, w: number, h: number): Quad => ({ tl: { x: p[0][0] * w, y: p[0][1] * h }, tr: { x: p[1][0] * w, y: p[1][1] * h }, br: { x: p[2][0] * w, y: p[2][1] * h }, bl: { x: p[3][0] * w, y: p[3][1] * h } })
-// The frame fits the window without scrolling: whatever is above it is measured from
-// where the canvas sits, and the button row and the nav below need about 150 px.
-const frameWidth = (img: { width: number; height: number }, max: number, top: number) => {
-  const availH = Math.max(200, window.innerHeight - top - 150)
-  return Math.max(200, Math.min(max, window.innerWidth - 48, Math.floor(availH * img.width / img.height)))
-}
+// The picture's width is the slider's choice, capped only by the window's width: taller
+// than the window is allowed, since zooming in is worth a little scrolling.
+const frameWidth = (img: { width: number; height: number }, max: number, _top: number) => Math.max(200, Math.min(max, window.innerWidth - 48))
 const SIZE_KEY = 'corpus:frameMax'
 const boxToPts = (b: [number, number, number, number]): Pts => [[b[0], b[1]], [b[0] + b[2], b[1]], [b[0] + b[2], b[1] + b[3]], [b[0], b[1] + b[3]]]
 
@@ -218,7 +215,7 @@ export default function Corpus() {
         </select>
         <label className="row" style={{ gap: 6 }}><input type="checkbox" checked={onlyWide} onChange={(e) => { setOnlyWide(e.target.checked); setIdx(0) }} /> only attempts with a wide frame</label>
         <label className="row" style={{ gap: 6 }}><input type="checkbox" checked={showLive} onChange={(e) => setShowLive(e.target.checked)} /> show the found corners (phone and this build)</label>
-        <label className="row" style={{ gap: 6 }} title="Picture size"><span className="setting__sub">size</span><input type="range" min={240} max={1100} step={10} value={frameMax} onChange={(e) => { const v = Number(e.target.value); setFrameMax(v); try { localStorage.setItem(SIZE_KEY, String(v)) } catch { /* ignore */ } }} style={{ width: 120 }} /></label>
+        <label className="row" style={{ gap: 6 }} title="Picture size"><span className="setting__sub">size</span><input type="range" min={240} max={1600} step={10} value={frameMax} onChange={(e) => { const v = Number(e.target.value); setFrameMax(v); try { localStorage.setItem(SIZE_KEY, String(v)) } catch { /* ignore */ } }} style={{ width: 120 }} /></label>
         <span className="setting__sub">{labelled}/{rows.length} verified in this bench · {verifiedAll} verified in all ({Object.keys(labels).length} touched)</span>
       </div>
 
