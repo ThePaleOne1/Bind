@@ -30,9 +30,12 @@ const storeLabels = (l: Record<string, Label>) => { try { localStorage.setItem(L
 
 const quadToPts = (q: Quad, w: number, h: number): Pts => [q.tl, q.tr, q.br, q.bl].map((p) => [p.x / w, p.y / h] as [number, number])
 const ptsToQuad = (p: Pts, w: number, h: number): Quad => ({ tl: { x: p[0][0] * w, y: p[0][1] * h }, tr: { x: p[1][0] * w, y: p[1][1] * h }, br: { x: p[2][0] * w, y: p[2][1] * h }, bl: { x: p[3][0] * w, y: p[3][1] * h } })
-// The frame fits the window without scrolling: the title bar, the controls above and the
-// nav below take about 290 px, the rest is for the picture.
-const frameWidth = (img: { width: number; height: number }, max: number) => Math.max(240, Math.min(max, window.innerWidth - 48, Math.floor((window.innerHeight - 290) * img.width / img.height)))
+// The frame fits the window without scrolling: whatever is above it is measured from
+// where the canvas sits, and the button row and the nav below need about 150 px.
+const frameWidth = (img: { width: number; height: number }, max: number, top: number) => {
+  const availH = Math.max(200, window.innerHeight - top - 150)
+  return Math.max(200, Math.min(max, window.innerWidth - 48, Math.floor(availH * img.width / img.height)))
+}
 const SIZE_KEY = 'corpus:frameMax'
 const boxToPts = (b: [number, number, number, number]): Pts => [[b[0], b[1]], [b[0] + b[2], b[1]], [b[0] + b[2], b[1] + b[3]], [b[0], b[1] + b[3]]]
 
@@ -48,6 +51,8 @@ export default function Corpus() {
   const [showLive, setShowLive] = useState(true)
   const [onlyWide, setOnlyWide] = useState(true)
   const [frameMax, setFrameMax] = useState<number>(() => { try { return Number(localStorage.getItem(SIZE_KEY)) || 560 } catch { return 560 } })
+  const [shownW, setShownW] = useState(560)
+  const [tick, setTick] = useState(0)             // bumps on window resize so the fit follows the window
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const foundRef = useRef<HTMLCanvasElement>(null)
   const markedRef = useRef<HTMLCanvasElement>(null)
@@ -105,7 +110,8 @@ export default function Corpus() {
   useEffect(() => {
     const c = canvasRef.current
     if (!c || !img) return
-    const W = frameWidth(img, frameMax), S = W / img.width, H = Math.round(img.height * S)
+    const W = frameWidth(img, frameMax, c.getBoundingClientRect().top), S = W / img.width, H = Math.round(img.height * S)
+    setShownW(W)
     c.width = W; c.height = H
     const ctx = c.getContext('2d')!
     ctx.drawImage(img, 0, 0, W, H)
@@ -132,7 +138,7 @@ export default function Corpus() {
     }
     show(foundRef.current, found)
     show(markedRef.current, pts)
-  }, [img, found, live, pts, showLive, frameMax])
+  }, [img, found, live, pts, showLive, frameMax, tick])
 
   const onPointer = useCallback((e: React.PointerEvent<HTMLCanvasElement>) => {
     const c = canvasRef.current
@@ -184,6 +190,10 @@ export default function Corpus() {
   const verifiedAll = Object.values(labels).filter((l) => l.verified).length
   const go = (d: number) => setIdx((i) => Math.min(rows.length - 1, Math.max(0, i + d)))
   useEffect(() => {
+    const onResize = () => setTick((t) => t + 1)
+    window.addEventListener('resize', onResize); return () => window.removeEventListener('resize', onResize)
+  }, [])
+  useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === 'ArrowRight' || e.key === 'n') go(1); if (e.key === 'ArrowLeft' || e.key === 'p') go(-1) }
     window.addEventListener('keydown', onKey); return () => window.removeEventListener('keydown', onKey)
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -214,7 +224,7 @@ export default function Corpus() {
       {cur && (
         <div className="row" style={{ gap: 18, alignItems: 'flex-start', flexWrap: 'wrap' }}>
           <div className="stack" style={{ gap: 8 }}>
-            <div className="row row--between" style={{ width: img ? frameWidth(img, frameMax) : Math.min(frameMax, window.innerWidth - 48) }}>
+            <div className="row row--between" style={{ width: shownW }}>
               <button className="btn btn--sm" onClick={() => go(-1)} disabled={idx === 0}><ChevronLeft size={16} /></button>
               <b>{idx + 1}/{rows.length} · {cur.card} · attempt {cur.read.i ?? '?'}</b>
               <button className="btn btn--sm" onClick={() => go(1)} disabled={idx >= rows.length - 1}><ChevronRight size={16} /></button>
