@@ -21,7 +21,7 @@ interface Attempt {
   file?: string; corner?: string; 'corner-right'?: string; wide?: string
 }
 type Pts = [number, number][]            // clockwise from top-left, fractions of the wide frame
-interface Label { quad: Pts; at: number; none?: boolean }
+interface Label { quad: Pts; at: number; none?: boolean; cropped?: boolean }   // cropped: a side of the card is out of frame, so the marked corners there are a guess
 
 const BASE = import.meta.env.BASE_URL
 const LABELS_KEY = 'corpus:labels'
@@ -224,6 +224,9 @@ export default function Corpus() {
               <button className="btn btn--sm btn--ghost" onClick={() => { if (found) setPts(found) }}><RotateCcw size={14} /> Reset to found</button>
               <button className="btn btn--sm btn--ghost" onClick={() => { if (live) setPts(live) }}>Use this build's</button>
               <button className="btn btn--sm btn--ghost" onClick={() => { const l = { ...labels }; delete l[key]; setLabels(l); storeLabels(l) }}>Clear mark</button>
+              <label className="row" style={{ gap: 6, marginLeft: 8 }} title="A side of the card is out of frame: the corners on that side are a guess, so treat this entry with caution">
+                <input type="checkbox" checked={!!labels[key]?.cropped} onChange={(e) => { if (!pts) return; const l = { ...labels, [key]: { ...(labels[key] ?? { quad: pts, at: Date.now() }), cropped: e.target.checked } }; setLabels(l); storeLabels(l) }} /> card cropped by the frame
+              </label>
             </div>
           </div>
           <div className="stack" style={{ gap: 10 }}>
@@ -246,7 +249,7 @@ export default function Corpus() {
               {rows.map(({ a }, i) => (
                 <div key={i} className="row row--between" style={{ cursor: 'pointer', padding: '2px 0', background: i === idx ? 'rgba(255,255,255,0.06)' : undefined }} onClick={() => setIdx(i)}>
                   <span>{a.card} <span className="setting__sub">#{a.read.i ?? '?'}</span></span>
-                  <span>{labels[`${benchId}/${a.wide ?? a.file}`] ? '✓ marked' : ''} <span style={{ color: a.read.hit ? 'var(--accent)' : 'var(--danger)' }}>{a.read.hit ? 'hit' : 'miss'}</span></span>
+                  <span>{labels[`${benchId}/${a.wide ?? a.file}`] ? (labels[`${benchId}/${a.wide ?? a.file}`].cropped ? '✓ marked · cropped' : '✓ marked') : ''} <span style={{ color: a.read.hit ? 'var(--accent)' : 'var(--danger)' }}>{a.read.hit ? 'hit' : 'miss'}</span></span>
                 </div>
               ))}
             </div>
