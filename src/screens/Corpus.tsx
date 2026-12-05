@@ -34,6 +34,7 @@ const ptsToQuad = (p: Pts, w: number, h: number): Quad => ({ tl: { x: p[0][0] * 
 // than the window is allowed, since zooming in is worth a little scrolling.
 const frameWidth = (img: { width: number; height: number }, max: number, _top: number) => Math.max(200, Math.min(max, window.innerWidth - 48))
 const SIZE_KEY = 'corpus:frameMax'
+const TOL_KEY = 'corpus:tolerance'
 const boxToPts = (b: [number, number, number, number]): Pts => [[b[0], b[1]], [b[0] + b[2], b[1]], [b[0] + b[2], b[1] + b[3]], [b[0], b[1] + b[3]]]
 
 export default function Corpus() {
@@ -50,6 +51,10 @@ export default function Corpus() {
   const [frameMax, setFrameMax] = useState<number>(() => { try { return Number(localStorage.getItem(SIZE_KEY)) || 560 } catch { return 560 } })
   const [shownW, setShownW] = useState(560)
   const [tick, setTick] = useState(0)             // bumps on window resize so the fit follows the window
+  // Tolerance: a radius in pixels of the frame itself (not of the display) around each marked
+  // corner, drawn as a ring, with how far this build's corners fall from the marks.
+  const [showTol, setShowTol] = useState(true)
+  const [tol, setTol] = useState<number>(() => { try { return Number(localStorage.getItem(TOL_KEY)) || 3 } catch { return 3 } })
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const foundRef = useRef<HTMLCanvasElement>(null)
   const markedRef = useRef<HTMLCanvasElement>(null)
@@ -121,6 +126,9 @@ export default function Corpus() {
     if (showLive) poly(found, 'rgba(0, 230, 118, 0.9)', [], 2)   // what the phone found (ghost)
     if (showLive) poly(live, 'rgba(80, 200, 255, 0.9)', [6, 5], 2)   // what this build finds now
     poly(pts, '#ff4fd8', [], 2.5)                             // marked truth, draggable
+    if (showTol && pts) {
+      for (const [x, y] of pts) { ctx.beginPath(); ctx.arc(x * W, y * H, tol * S, 0, Math.PI * 2); ctx.strokeStyle = 'rgba(255, 220, 0, 0.9)'; ctx.lineWidth = 1.5; ctx.setLineDash([3, 3]); ctx.stroke(); ctx.setLineDash([]) }
+    }
     if (pts) {
       for (const h of edgeHandles(pts)) { ctx.beginPath(); ctx.rect(h.x * W - 5, h.y * H - 5, 10, 10); ctx.fillStyle = 'rgba(255,79,216,0.25)'; ctx.fill(); ctx.strokeStyle = '#ff4fd8'; ctx.lineWidth = 1.5; ctx.stroke() }
       for (const [x, y] of pts) { ctx.beginPath(); ctx.arc(x * W, y * H, 9, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,79,216,0.25)'; ctx.fill(); ctx.strokeStyle = '#ff4fd8'; ctx.lineWidth = 2; ctx.stroke() }
@@ -136,7 +144,7 @@ export default function Corpus() {
     }
     show(foundRef.current, found)
     show(markedRef.current, pts)
-  }, [img, found, live, pts, showLive, frameMax, tick])
+  }, [img, found, live, pts, showLive, frameMax, tick, showTol, tol])
 
   const onPointer = useCallback((e: React.PointerEvent<HTMLCanvasElement>) => {
     const c = canvasRef.current
@@ -220,6 +228,7 @@ export default function Corpus() {
         </select>
         <label className="row" style={{ gap: 6 }}><input type="checkbox" checked={onlyWide} onChange={(e) => { setOnlyWide(e.target.checked); setIdx(0) }} /> only attempts with a wide frame</label>
         <label className="row" style={{ gap: 6 }}><input type="checkbox" checked={showLive} onChange={(e) => setShowLive(e.target.checked)} /> show the found corners (phone and this build)</label>
+        <label className="row" style={{ gap: 6 }} title="Tolerance: a ring of this many frame pixels around each marked corner"><input type="checkbox" checked={showTol} onChange={(e) => setShowTol(e.target.checked)} /> tolerance <input type="range" min={1} max={30} step={1} value={tol} onChange={(e) => { const v = Number(e.target.value); setTol(v); try { localStorage.setItem(TOL_KEY, String(v)) } catch { /* ignore */ } }} style={{ width: 100 }} /> <span className="mono">{tol} px</span></label>
         <label className="row" style={{ gap: 6 }} title="Picture size"><span className="setting__sub">size</span><input type="range" min={240} max={1600} step={10} value={frameMax} onChange={(e) => { const v = Number(e.target.value); setFrameMax(v); try { localStorage.setItem(SIZE_KEY, String(v)) } catch { /* ignore */ } }} style={{ width: 120 }} /></label>
         <span className="setting__sub">{labelled}/{rows.length} verified in this bench · {verifiedAll} verified in all ({Object.keys(labels).length} touched)</span>
       </div>
@@ -237,6 +246,7 @@ export default function Corpus() {
             ) : (
               <div className="card-panel">No wide frame for this attempt (benches before c51bcce kept only the card crop).{cur.file && <div><img src={`${BASE}corpus/${benchId}/${cur.file}`} alt="" style={{ maxHeight: 320, marginTop: 8, borderRadius: 6 }} /></div>}</div>
             )}
+            {live && pts && img && (() => { const d = live.map((p, i) => Math.hypot((p[0] - pts[i][0]) * img.width, (p[1] - pts[i][1]) * img.height)); const inTol = d.filter((v) => v <= tol).length; return <div className="setting__sub">this build's corners are <span className="mono">{d.map((v) => v.toFixed(1)).join(' / ')}</span> px from the marks (tl / tr / br / bl) · <b style={{ color: inTol === 4 ? 'var(--accent)' : 'var(--danger)' }}>{inTol}/4 within {tol} px</b> · frame {img.width}×{img.height}</div> })()}
             <div className="setting__sub">
               <span style={{ color: '#00e676' }}>■</span> found by the phone (build {cur.build ?? bench?.build ?? '?'}) &nbsp; <span style={{ color: '#50c8ff' }}>■</span> this build's locator &nbsp; <span style={{ color: '#ff4fd8' }}>■</span> marked truth: drag a corner, or drag a square on an edge to swing that edge into line (the corners follow). Left and right arrow keys move between cards.
             </div>
