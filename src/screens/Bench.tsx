@@ -185,7 +185,7 @@ export default function Bench() {
         const guide = guideRoi(v)
         const wide = widen(guide)
         const grab = await grabWide(v, cam.current, wide)
-        const loc = locateCard(grab.canvas, wide, guide, track.current, v)
+        const loc = await locateCard(grab.canvas, wide, guide, track.current, v)
         if (loc.moved) { track.current = loc.roi; layout() }
         // The whole wide grab once per card, with the edges the locator chose drawn on:
         // how the card sits in the jig is what the locator is judged on at the desk.

@@ -4,8 +4,10 @@
  */
 import type { CameraHandle } from './camera'
 import type { Roi } from './frameAnalyzer'
+type Pt2 = { x: number; y: number }
 import { captureRoi, grabRegion, cropCanvas, warpCard } from './recognizer'
-import { findCard, type Quad } from './bounds'
+import { findCard, locatorOptions, type Quad } from './bounds'
+import { findCorners, snapQuad } from './corners'
 
 /** Guide region: card aspect 63:88 centred, 74% of the shorter side wide (fractions of the video). */
 export function guideRoi(video: HTMLVideoElement | null): Roi {
@@ -101,12 +103,25 @@ export interface Located {
  * where it is now, in video fractions, and `moved` says it differs from `prev`/the
  * guide by over 1%.
  */
-export function locateCard(frame: HTMLCanvasElement, wide: Roi, guide: Roi, prev: Roi | null, video: HTMLVideoElement, avoid?: HTMLCanvasElement): Located {
+export async function locateCard(frame: HTMLCanvasElement, wide: Roi, guide: Roi, prev: Roi | null, video: HTMLVideoElement, avoid?: HTMLCanvasElement): Promise<Located> {
   const vw = video.videoWidth, vh = video.videoHeight
   const scale = frame.width / (wide.w * vw)
   const toFrame = (r: Roi) => ({ x: (r.x - wide.x) * vw * scale, y: (r.y - wide.y) * vh * scale, w: r.w * vw * scale, h: r.h * vh * scale })
   const guideF = toFrame(guide)
-  const found = findCard(frame, guideF)
+  // The learned detector first (its corners snapped to the picture's edges); the classical
+  // search when the model is unavailable or unsure of a corner.
+  let found = null as ReturnType<typeof findCard>
+  if (locatorOptions.cnn) {
+    const c = await findCorners(frame)
+    if (c && Math.min(...c.conf) >= 0.25) {
+      const quad = snapQuad(frame, c.quad)
+      const xs = [quad.tl.x, quad.tr.x, quad.br.x, quad.bl.x], ys = [quad.tl.y, quad.tr.y, quad.br.y, quad.bl.y]
+      const deg = (a: Pt2, b: Pt2) => (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI
+      const tilt = (deg(quad.tl, quad.tr) + deg(quad.bl, quad.br)) / 2
+      found = { rect: { x: Math.min(...xs), y: Math.min(...ys), w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) }, quad, tilt, skew: Math.abs(deg(quad.tl, quad.tr) - deg(quad.bl, quad.br)) }
+    }
+  }
+  if (!found) found = findCard(frame, guideF)
   const r = found?.rect ?? (prev ? toFrame(prev) : guideF)
   const roi: Roi = found ? { x: wide.x + r.x / scale / vw, y: wide.y + r.y / scale / vh, w: r.w / scale / vw, h: r.h / scale / vh } : (prev ?? guide)
   const cur = prev ?? guide

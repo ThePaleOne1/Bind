@@ -352,10 +352,10 @@ export default function Scan() {
   const grabWideHere = (wide: Roi, avoid?: HTMLCanvasElement) => grabWide(videoRef.current!, cam.current, wide, avoid)
 
   /** Find the card inside a wide grab, remember where it is (the frame follows), and crop it out. */
-  const locate = (frame: HTMLCanvasElement, wide: Roi, avoid?: HTMLCanvasElement): HTMLCanvasElement => {
+  const locate = async (frame: HTMLCanvasElement, wide: Roi, avoid?: HTMLCanvasElement): Promise<HTMLCanvasElement> => {
     const v = videoRef.current!
     const g = roi()
-    const r = locateCard(frame, wide, g, track.current, v, avoid)
+    const r = await locateCard(frame, wide, g, track.current, v, avoid)
     quadRef.current = r.quad ?? null
     layoutQuad()
     if (r.found) {
@@ -380,7 +380,7 @@ export default function Scan() {
       const wide = wideRoi()
       const grab = await grabWideHere(wide)
       still = grab.still
-      let frame = locate(grab.canvas, wide)
+      let frame = await locate(grab.canvas, wide)
       lastFrame.current = frame
       const ja = useSettings.getState().japanese
       rec = await recognize(frame, { debug, prefer, ja })
@@ -393,7 +393,7 @@ export default function Scan() {
         setBlurry(false)
         tries++
         const g = await grabWideHere(wide, grab.canvas)
-        const retaken = locate(g.canvas, wide, frame)
+        const retaken = await locate(g.canvas, wide, frame)
         const again = await recognize(retaken, { debug, prefer, ja })
         if (again.sharpness > rec.sharpness) { rec = again; frame = retaken; lastFrame.current = frame }
       }
@@ -405,7 +405,7 @@ export default function Scan() {
         await new Promise((r) => setTimeout(r, 200))
         tries++
         const g = await grabWideHere(wide)
-        const again = await recognize(locate(g.canvas, wide), { debug, prior: rec, prefer, ja })
+        const again = await recognize(await locate(g.canvas, wide), { debug, prior: rec, prefer, ja })
         rec = again.empty ? rec : again
       }
       const a = analyzer.current

@@ -41,7 +41,7 @@ const ANGLES: number[] = []
 for (let a = -20; a <= 20.01; a += 0.5) ANGLES.push(a)   // a hand-held card twenty degrees off square is still found
 
 /** Search knobs, settable from the desk harness to measure variants against the marked corners. */
-export const locatorOptions = { angleMode: 'centres' as 'centres' | 'all', centres: 3, pool: 4, peak: 0.35, minSupport: 0.5, refine: true }
+export const locatorOptions = { angleMode: 'centres' as 'centres' | 'all', centres: 3, pool: 4, peak: 0.35, minSupport: 0.5, refine: true, cnn: true }
 
 const scratch = document.createElement('canvas')
 const sctx = scratch.getContext('2d', { willReadFrequently: true })!
