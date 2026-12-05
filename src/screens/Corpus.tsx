@@ -30,6 +30,9 @@ const storeLabels = (l: Record<string, Label>) => { try { localStorage.setItem(L
 
 const quadToPts = (q: Quad, w: number, h: number): Pts => [q.tl, q.tr, q.br, q.bl].map((p) => [p.x / w, p.y / h] as [number, number])
 const ptsToQuad = (p: Pts, w: number, h: number): Quad => ({ tl: { x: p[0][0] * w, y: p[0][1] * h }, tr: { x: p[1][0] * w, y: p[1][1] * h }, br: { x: p[2][0] * w, y: p[2][1] * h }, bl: { x: p[3][0] * w, y: p[3][1] * h } })
+// The frame fits the window without scrolling: the title bar, the controls above and the
+// nav below take about 290 px, the rest is for the picture.
+const frameWidth = (img: { width: number; height: number }) => Math.max(240, Math.min(560, window.innerWidth - 48, Math.floor((window.innerHeight - 290) * img.width / img.height)))
 const boxToPts = (b: [number, number, number, number]): Pts => [[b[0], b[1]], [b[0] + b[2], b[1]], [b[0] + b[2], b[1] + b[3]], [b[0], b[1] + b[3]]]
 
 export default function Corpus() {
@@ -100,7 +103,7 @@ export default function Corpus() {
   useEffect(() => {
     const c = canvasRef.current
     if (!c || !img) return
-    const W = Math.min(560, window.innerWidth - 48), S = W / img.width, H = Math.round(img.height * S)
+    const W = frameWidth(img), S = W / img.width, H = Math.round(img.height * S)
     c.width = W; c.height = H
     const ctx = c.getContext('2d')!
     ctx.drawImage(img, 0, 0, W, H)
@@ -207,7 +210,7 @@ export default function Corpus() {
       {cur && (
         <div className="row" style={{ gap: 18, alignItems: 'flex-start', flexWrap: 'wrap' }}>
           <div className="stack" style={{ gap: 8 }}>
-            <div className="row row--between" style={{ width: Math.min(560, window.innerWidth - 48) }}>
+            <div className="row row--between" style={{ width: img ? frameWidth(img) : Math.min(560, window.innerWidth - 48) }}>
               <button className="btn btn--sm" onClick={() => go(-1)} disabled={idx === 0}><ChevronLeft size={16} /></button>
               <b>{idx + 1}/{rows.length} · {cur.card} · attempt {cur.read.i ?? '?'}</b>
               <button className="btn btn--sm" onClick={() => go(1)} disabled={idx >= rows.length - 1}><ChevronRight size={16} /></button>
