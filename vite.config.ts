@@ -32,6 +32,9 @@ export default defineConfig({
       includeAssets: ['icons/*.png', 'favicon.svg'],
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,wasm}'],
+        // onnxruntime's wasm (11 MB) ships in the bundle but is loaded from the CDN; leaving it
+        // in the precache list fails the build on the size limit
+        globIgnores: ['**/ort-*.wasm'],
         maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
         navigateFallback: `${base}index.html`,
         runtimeCaching: [
