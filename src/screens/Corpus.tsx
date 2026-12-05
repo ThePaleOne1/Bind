@@ -113,6 +113,7 @@ export default function Corpus() {
     const W = frameWidth(img, frameMax, c.getBoundingClientRect().top), S = W / img.width, H = Math.round(img.height * S)
     setShownW(W)
     c.width = W; c.height = H
+    c.style.width = `${W}px`; c.style.height = `${H}px`     // a flex column would otherwise stretch the canvas to its width
     const ctx = c.getContext('2d')!
     ctx.drawImage(img, 0, 0, W, H)
     const poly = (p: Pts | null, color: string, dash: number[], width: number) => {
@@ -223,14 +224,14 @@ export default function Corpus() {
 
       {cur && (
         <div className="row" style={{ gap: 18, alignItems: 'flex-start', flexWrap: 'wrap' }}>
-          <div className="stack" style={{ gap: 8 }}>
+          <div className="stack" style={{ gap: 8, flex: '0 0 auto' }}>
             <div className="row row--between" style={{ width: shownW }}>
               <button className="btn btn--sm" onClick={() => go(-1)} disabled={idx === 0}><ChevronLeft size={16} /></button>
               <b>{idx + 1}/{rows.length} · {cur.card} · attempt {cur.read.i ?? '?'}</b>
               <button className="btn btn--sm" onClick={() => go(1)} disabled={idx >= rows.length - 1}><ChevronRight size={16} /></button>
             </div>
             {cur.wide ? (
-              <canvas ref={canvasRef} style={{ borderRadius: 8, touchAction: 'none', cursor: 'crosshair', maxWidth: '100%' }} onPointerDown={onPointer} onPointerMove={onPointer} onPointerUp={onPointer} onPointerCancel={onPointer} />
+              <canvas ref={canvasRef} style={{ borderRadius: 8, touchAction: 'none', cursor: 'crosshair', maxWidth: '100%', alignSelf: 'flex-start', flex: '0 0 auto' }} onPointerDown={onPointer} onPointerMove={onPointer} onPointerUp={onPointer} onPointerCancel={onPointer} />
             ) : (
               <div className="card-panel">No wide frame for this attempt (benches before c51bcce kept only the card crop).{cur.file && <div><img src={`${BASE}corpus/${benchId}/${cur.file}`} alt="" style={{ maxHeight: 320, marginTop: 8, borderRadius: 6 }} /></div>}</div>
             )}
