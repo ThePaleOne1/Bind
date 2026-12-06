@@ -183,6 +183,9 @@ export async function locateQuad(frame: HTMLCanvasElement): Promise<{ quad: Quad
  * (Range 0.8%, step threshold 0.02 and 25 samples per side from 3% in were chosen on the
  * hand-marked frames after the refiner: frames passing 16 → 24 of 99.)
  */
+/** Signed offset of the found step from the marked edge per side (top, right, bottom, left; + = inside), 540-scale px. */
+const SIDE_BIAS = [-0.43, 0.37, 0.98, -0.21]
+
 export function snapQuad(frame: HTMLCanvasElement, quad: Quad, range = 0.008, threshold = 0.02): Quad {
   const w = frame.width, h = frame.height
   const d = frame.getContext('2d', { willReadFrequently: true })!.getImageData(0, 0, w, h).data
@@ -195,7 +198,7 @@ export function snapQuad(frame: HTMLCanvasElement, quad: Quad, range = 0.008, th
   const cw = (Math.hypot(P[1][0] - P[0][0], P[1][1] - P[0][1]) + Math.hypot(P[2][0] - P[3][0], P[2][1] - P[3][1])) / 2
   const cx = P.reduce((a, p) => a + p[0], 0) / 4, cy = P.reduce((a, p) => a + p[1], 0) / 4
   const step = Math.max(0.0015, 0.5 / cw)         // half a pixel
-  type Line = { x: number; y: number; dx: number; dy: number }
+  type Line = { x: number; y: number; dx: number; dy: number; nx: number; ny: number }   // nx, ny: unit normal into the card
   const lines: Line[] = []
   for (let s = 0; s < 4; s++) {
     const a = P[s], b = P[(s + 1) % 4]
@@ -216,7 +219,7 @@ export function snapQuad(frame: HTMLCanvasElement, quad: Quad, range = 0.008, th
       if (bo != null && best >= threshold) pts.push({ x: px + nx * bo * cw, y: py + ny * bo * cw, o: bo })
     }
     const l = Math.hypot(b[0] - a[0], b[1] - a[1])
-    if (pts.length < 4) { lines.push({ x: a[0], y: a[1], dx: (b[0] - a[0]) / l, dy: (b[1] - a[1]) / l }); continue }
+    if (pts.length < 4) { lines.push({ x: a[0], y: a[1], dx: (b[0] - a[0]) / l, dy: (b[1] - a[1]) / l, nx, ny }); continue }
     const os = pts.map((p) => p.o).sort((u, v) => u - v), mo = os[Math.floor(os.length / 2)]
     const u = pts.filter((p) => Math.abs(p.o - mo) <= range * 0.5)
     const uu = u.length >= 4 ? u : pts
@@ -224,8 +227,12 @@ export function snapQuad(frame: HTMLCanvasElement, quad: Quad, range = 0.008, th
     let sxx = 0, sxy = 0, syy = 0
     for (const p of uu) { sxx += (p.x - sx) ** 2; sxy += (p.x - sx) * (p.y - sy); syy += (p.y - sy) ** 2 }
     const ang = 0.5 * Math.atan2(2 * sxy, sxx - syy)
-    lines.push({ x: sx, y: sy, dx: Math.cos(ang), dy: Math.sin(ang) })
+    lines.push({ x: sx, y: sy, dx: Math.cos(ang), dy: Math.sin(ang), nx, ny })
   }
+  // Where the strongest step sits relative to the card's edge as a person marks it differs a
+  // little per side (the bottom edge's step is about a pixel inside the mark, the top's a
+  // little outside): the medians over the hand-marked frames, in pixels of a 540-wide frame.
+  lines.forEach((L, s) => { const k = SIDE_BIAS[s] * w / 540; L.x -= L.nx * k; L.y -= L.ny * k })
   const meet = (L1: Line, L2: Line): Pt | null => {
     const den = L1.dx * L2.dy - L1.dy * L2.dx
     if (Math.abs(den) < 1e-9) return null
