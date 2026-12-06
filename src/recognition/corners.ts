@@ -19,6 +19,10 @@ import { locatorOptions, type Quad, type Pt } from './bounds'
 const IW = 192, IH = 256, OW = 96, OH = 128
 
 const PATCH = 64, PH = 32          // refiner input and heatmap (stride 2)
+// The refiner's input: the 64×64 patch at full resolution and, when CONTEXT is on, the 128×128
+// surroundings at half resolution as three more channels (so it can tell the card's corner from
+// a sleeve's loose end or a holder's rim close by). Must match the model in public/models.
+const CONTEXT = false
 
 let session: any = null
 let loading: Promise<any> | null = null
@@ -112,6 +116,8 @@ export async function refineCorners(frame: HTMLCanvasElement, quad: Quad, passes
   const W = frame.width, H = frame.height
   const pts = [quad.tl, quad.tr, quad.br, quad.bl].map((p) => ({ ...p }))
   const ctx = pscratch.getContext('2d', { willReadFrequently: true })!
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'
+  const channels = CONTEXT ? 6 : 3
   for (let pass = 0; pass < passes; pass++) {
     const which: { c: number; cx: number; cy: number }[] = []
     const inputs: Float32Array[] = []
@@ -119,25 +125,31 @@ export async function refineCorners(frame: HTMLCanvasElement, quad: Quad, passes
       const { x, y } = pts[c]
       if (x < -4 || y < -4 || x > W + 4 || y > H + 4) continue
       const cx = Math.round(x), cy = Math.round(y)
+      const input = new Float32Array(channels * PATCH * PATCH)
       // the patch, black outside the frame; the source rectangle clipped to the frame so the
-      // browser does not stretch a partial crop
-      ctx.fillStyle = '#000'; ctx.fillRect(0, 0, PATCH, PATCH)
-      const x0 = cx - PATCH / 2, y0 = cy - PATCH / 2
-      const sx = Math.max(0, x0), sy = Math.max(0, y0), ex = Math.min(W, x0 + PATCH), ey = Math.min(H, y0 + PATCH)
-      if (ex > sx && ey > sy) ctx.drawImage(frame, sx, sy, ex - sx, ey - sy, sx - x0, sy - y0, ex - sx, ey - sy)
-      const d = ctx.getImageData(0, 0, PATCH, PATCH).data
-      const input = new Float32Array(3 * PATCH * PATCH)
-      for (let y = 0; y < PATCH; y++) for (let x = 0; x < PATCH; x++) {
-        const sxp = FLIPX[c] ? PATCH - 1 - x : x, syp = FLIPY[c] ? PATCH - 1 - y : y
-        const i = (syp * PATCH + sxp) * 4, j = y * PATCH + x
-        input[j] = d[i] / 255; input[PATCH * PATCH + j] = d[i + 1] / 255; input[2 * PATCH * PATCH + j] = d[i + 2] / 255
+      // browser does not stretch a partial crop. `span` frame pixels on a side, drawn into 64.
+      const view = (span: number, chan: number) => {
+        ctx.fillStyle = '#000'; ctx.fillRect(0, 0, PATCH, PATCH)
+        const k = PATCH / span
+        const x0 = cx - span / 2, y0 = cy - span / 2
+        const sx = Math.max(0, x0), sy = Math.max(0, y0), ex = Math.min(W, x0 + span), ey = Math.min(H, y0 + span)
+        if (ex > sx && ey > sy) ctx.drawImage(frame, sx, sy, ex - sx, ey - sy, (sx - x0) * k, (sy - y0) * k, (ex - sx) * k, (ey - sy) * k)
+        const d = ctx.getImageData(0, 0, PATCH, PATCH).data
+        const base = chan * PATCH * PATCH
+        for (let y = 0; y < PATCH; y++) for (let x = 0; x < PATCH; x++) {
+          const sxp = FLIPX[c] ? PATCH - 1 - x : x, syp = FLIPY[c] ? PATCH - 1 - y : y
+          const i = (syp * PATCH + sxp) * 4, j = y * PATCH + x
+          input[base + j] = d[i] / 255; input[base + PATCH * PATCH + j] = d[i + 1] / 255; input[base + 2 * PATCH * PATCH + j] = d[i + 2] / 255
+        }
       }
+      view(PATCH, 0)
+      if (CONTEXT) view(2 * PATCH, 3)
       inputs.push(input); which.push({ c, cx, cy })
     }
     if (!which.length) break
-    const batch = new Float32Array(inputs.length * 3 * PATCH * PATCH)
-    inputs.forEach((v, i) => batch.set(v, i * 3 * PATCH * PATCH))
-    const out = await s.run({ patch: new ort.Tensor('float32', batch, [inputs.length, 3, PATCH, PATCH]) })
+    const batch = new Float32Array(inputs.length * channels * PATCH * PATCH)
+    inputs.forEach((v, i) => batch.set(v, i * channels * PATCH * PATCH))
+    const out = await s.run({ patch: new ort.Tensor('float32', batch, [inputs.length, channels, PATCH, PATCH]) })
     const heat: Float32Array = out.heat.data
     which.forEach(({ c, cx, cy }, i) => {
       const p = peak(heat, i * PH * PH, PH, PH)
