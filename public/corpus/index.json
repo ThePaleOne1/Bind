@@ -1,5 +1,24 @@
 [
  {
+  "id": "cxk1rg",
+  "build": "21f3ee1",
+  "buildTime": "2026-12-06T07:49:11.382Z",
+  "at": "2026-12-12T20:54:14.964Z",
+  "conditions": {
+   "lighting": "overhead",
+   "rig": "jig",
+   "note": "",
+   "endNote": ""
+  },
+  "cards": 20,
+  "attempts": 100,
+  "hits": 36,
+  "wide": 20,
+  "corners": 100,
+  "right": 100,
+  "files": 321
+ },
+ {
   "id": "axi158",
   "build": "3c18120",
   "buildTime": "2026-12-06T01:37:41.456Z",
