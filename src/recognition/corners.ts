@@ -45,7 +45,7 @@ async function load(): Promise<any> {
   if (session) return session
   if (!loading) loading = (async () => {
     const ort = await runtime()
-    session = await ort.InferenceSession.create(`${import.meta.env.BASE_URL}models/corners.onnx`, { executionProviders: ['wasm'] })
+    session = await ort.InferenceSession.create(`${import.meta.env.BASE_URL}models/corners.onnx?v=${__BUILD_ID__}`, { executionProviders: ['wasm'] })
     ;(session as any).__ort = ort
     return session
   })()
@@ -56,7 +56,7 @@ async function loadRefiner(): Promise<any> {
   if (refiner) return refiner
   if (!refLoading) refLoading = (async () => {
     const ort = await runtime()
-    refiner = await ort.InferenceSession.create(`${import.meta.env.BASE_URL}models/refine.onnx`, { executionProviders: ['wasm'] })
+    refiner = await ort.InferenceSession.create(`${import.meta.env.BASE_URL}models/refine.onnx?v=${__BUILD_ID__}`, { executionProviders: ['wasm'] })
     ;(refiner as any).__ort = ort
     return refiner
   })()

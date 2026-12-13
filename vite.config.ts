@@ -58,8 +58,8 @@ export default defineConfig({
             options: { cacheName: 'ocr-engine', expiration: { maxAgeSeconds: 60 * 60 * 24 * 365 } },
           },
           {
-            // the corner detector's weights: a few MB, fetched once per build
-            urlPattern: /\/models\/.*\.onnx$/i,
+            // the corner networks: a few MB; the URL carries the build id so a new build is a new entry
+            urlPattern: /\/models\/.*\.onnx(\?.*)?$/i,
             handler: 'CacheFirst',
             options: { cacheName: 'models', expiration: { maxEntries: 4, maxAgeSeconds: 60 * 60 * 24 * 365 } },
           },
