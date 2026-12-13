@@ -167,12 +167,32 @@ export async function refineCorners(frame: HTMLCanvasElement, quad: Quad, passes
  * then each side snapped to the picture's edge (each stage switchable in locatorOptions).
  * Null when the coarse network is unavailable or unsure of a corner.
  */
+/** Frame height the networks were trained and verified at: the corpus frames are 720 tall. */
+const WORK_H = 720
+const workScratch = typeof document !== 'undefined' ? document.createElement('canvas') : (null as unknown as HTMLCanvasElement)
+
 export async function locateQuad(frame: HTMLCanvasElement): Promise<{ quad: Quad; conf: number[] } | null> {
-  const c = await findCorners(frame)
+  // The refiner reads 64-px patches at the frame's own resolution, so a full-resolution
+  // still (the phone's wide grab) must be brought to the corpus scale first, else each
+  // patch covers a fraction of the card it never saw in training. Results scale back.
+  let work = frame, k = 1
+  if (Math.abs(frame.height - WORK_H) > WORK_H * 0.1) {
+    k = frame.height / WORK_H
+    workScratch.width = Math.round(frame.width / k); workScratch.height = WORK_H
+    const g = workScratch.getContext('2d', { willReadFrequently: true })!
+    g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'
+    g.drawImage(frame, 0, 0, workScratch.width, workScratch.height)
+    work = workScratch
+  }
+  const c = await findCorners(work)
   if (!c || Math.min(...c.conf) < 0.25) return null
   let quad = c.quad
-  if (locatorOptions.cnnRefine) quad = await refineCorners(frame, quad)
-  if (locatorOptions.cnnSnap) quad = snapQuad(frame, quad)
+  if (locatorOptions.cnnRefine) quad = await refineCorners(work, quad)
+  if (locatorOptions.cnnSnap) quad = snapQuad(work, quad)
+  if (k !== 1) {
+    const up = (p: Pt): Pt => ({ x: p.x * k, y: p.y * k })
+    quad = { tl: up(quad.tl), tr: up(quad.tr), br: up(quad.br), bl: up(quad.bl) }
+  }
   return { quad, conf: c.conf }
 }
 
