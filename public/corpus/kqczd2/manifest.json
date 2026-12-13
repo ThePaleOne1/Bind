@@ -1,0 +1,7227 @@
+[
+{
+"card": "Mesprit",
+"number": "079/191",
+"expected": [
+"sv08-079"
+],
+"finish": "normal",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 0,
+"number": "74",
+"total": 904,
+"best": "dp2-14",
+"conf": 0.36,
+"hit": false,
+"sharp": 0.8241064552235099,
+"foil": {
+"ratio": 4.080816082004855,
+"body": 0.04330608502895757,
+"border": 0.006775962066143884,
+"art": 0.027651454970574803,
+"edge": 0.006795870142472158,
+"guess": "reverse",
+"confident": true
+},
+"tilt": 0.3,
+"skew": 3.1,
+"found": true,
+"box": [
+0.088,
+0.122,
+0.854,
+0.831
+],
+"quad": [
+[
+0.088,
+0.135
+],
+[
+0.942,
+0.122
+],
+[
+0.926,
+0.953
+],
+[
+0.099,
+0.934
+]
+],
+"cardPct": 111,
+"ms": 16454.899999976158,
+"still": true
+},
+"ocr": {
+"top": "BASIC yt cf hr he he —— 3 w Mesprit TT, 700",
+"bottom": "TEP Tp Ne es Bh PEENER————— gees A 7 | res ~ 1 r DX 2 + 73 . 5 : Ls o RHETT 070/15 8 - pr > N AMA v \" 4",
+"corner": "74904  A A WET DE"
+},
+"file": "00-mesprit-0.jpg",
+"corner": "00-mesprit-0-corner.jpg",
+"corner-right": "00-mesprit-0-right.jpg",
+"wide": "00-mesprit-0-wide.jpg"
+},
+{
+"card": "Mesprit",
+"number": "079/191",
+"expected": [
+"sv08-079"
+],
+"finish": "normal",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 1,
+"number": "79",
+"total": 191,
+"best": "sv08-079",
+"conf": 1,
+"hit": true,
+"sharp": 0.8763795678695652,
+"foil": {
+"ratio": 1.0603213167908767,
+"body": 0.0653296020982469,
+"border": 0.06593967586316656,
+"art": 0.06991724393999635,
+"edge": 0.028097572384235516,
+"guess": "normal",
+"confident": false
+},
+"tilt": -0.4,
+"skew": 2.9,
+"found": true,
+"box": [
+0.088,
+0.116,
+0.848,
+0.847
+],
+"quad": [
+[
+0.088,
+0.136
+],
+[
+0.936,
+0.116
+],
+[
+0.901,
+0.963
+],
+[
+0.122,
+0.953
+]
+],
+"cardPct": 110,
+"ms": 3058.4000000953674,
+"still": true
+},
+"ocr": {
+"top": "er ‘M esprit TY 7005",
+"bottom": "",
+"corner": "15 079/191 D LLL 5 HYOGONOSUKE S K VED 079/191 2024 P / N"
+},
+"file": "00-mesprit-1.jpg",
+"corner": "00-mesprit-1-corner.jpg",
+"corner-right": "00-mesprit-1-right.jpg"
+},
+{
+"card": "Mesprit",
+"number": "079/191",
+"expected": [
+"sv08-079"
+],
+"finish": "normal",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 2,
+"number": "70",
+"total": 18,
+"best": "swsh10-070",
+"conf": 0.4444285714285714,
+"hit": false,
+"sharp": 0.847047800173016,
+"foil": {
+"ratio": 0.5153545192769171,
+"body": 0.05331673685013986,
+"border": 0.06988796592309174,
+"art": 0.03601707908153651,
+"edge": 0.02648260078629231,
+"guess": "normal",
+"confident": false
+},
+"tilt": 1.1,
+"skew": 2,
+"found": true,
+"box": [
+0.103,
+0.116,
+0.84,
+0.842
+],
+"quad": [
+[
+0.104,
+0.116
+],
+[
+0.943,
+0.117
+],
+[
+0.911,
+0.958
+],
+[
+0.103,
+0.937
+]
+],
+"cardPct": 109,
+"ms": 6279.899999976158,
+"still": true
+},
+"ocr": {
+"top": "jie Mesprit TT, 700",
+"bottom": "APRORT. a- kis ~30 (¥ |r LE J ~~ ¥ PRE————— sd EE ——————————— ne ee nr —— “» | OC ey > ’ NE ae HET 07071 i BE or a Bs ING nIN24 Pork é intendo / Creatures / GAME FREAK bd Se of",
+"corner": "70/7/101 BLL 3 A BR HIETT 070/18"
+},
+"file": "00-mesprit-2.jpg",
+"corner": "00-mesprit-2-corner.jpg",
+"corner-right": "00-mesprit-2-right.jpg"
+},
+{
+"card": "Mesprit",
+"number": "079/191",
+"expected": [
+"sv08-079"
+],
+"finish": "normal",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 3,
+"number": "79",
+"total": 191,
+"best": "sv08-079",
+"conf": 1,
+"hit": true,
+"sharp": 0.8271467461853885,
+"foil": {
+"ratio": 4.849980503918851,
+"body": 0.03896673659837033,
+"border": 0.005721789338222439,
+"art": 0.027750566737909578,
+"edge": 0.07674642436995206,
+"guess": "reverse",
+"confident": true
+},
+"tilt": -0.1,
+"skew": 2.3,
+"found": true,
+"box": [
+0.087,
+0.122,
+0.855,
+0.826
+],
+"quad": [
+[
+0.087,
+0.136
+],
+[
+0.942,
+0.122
+],
+[
+0.927,
+0.948
+],
+[
+0.097,
+0.937
+]
+],
+"cardPct": 111,
+"ms": 4417.599999904633,
+"still": true
+},
+"ocr": {
+"top": "gi Mesprit TF, 700 TTF TF TTT |",
+"bottom": "",
+"corner": "5 079/191 QJ PAE MEE TE SARS 1 4 SY RED 0/1008 A 2024 P / N /"
+},
+"file": "00-mesprit-3.jpg",
+"corner": "00-mesprit-3-corner.jpg",
+"corner-right": "00-mesprit-3-right.jpg"
+},
+{
+"card": "Mesprit",
+"number": "079/191",
+"expected": [
+"sv08-079"
+],
+"finish": "normal",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 4,
+"number": "7",
+"total": 71,
+"best": null,
+"conf": null,
+"hit": false,
+"sharp": 0.8078591452992602,
+"foil": {
+"ratio": 4.922151320507778,
+"body": 0.04241606350026725,
+"border": 0.00589295057881341,
+"art": 0.0290059944731935,
+"edge": 0.006669935112911597,
+"guess": "reverse",
+"confident": true
+},
+"tilt": -0.2,
+"skew": 3.2,
+"found": true,
+"box": [
+0.088,
+0.115,
+0.854,
+0.835
+],
+"quad": [
+[
+0.088,
+0.135
+],
+[
+0.942,
+0.115
+],
+[
+0.926,
+0.95
+],
+[
+0.097,
+0.936
+]
+],
+"cardPct": 111,
+"ms": 5444.700000047684,
+"still": true
+},
+"ocr": {
+"top": "BASIC. TTT — tenis ET pi Mespr CI. 70 @ BE a —",
+"bottom": "Ty | * ad ” ar eat fe es eet —————————— O———— Le RET 07071: of arrow,",
+"corner": "70 77101 0  A HET"
+},
+"file": "00-mesprit-4.jpg",
+"corner": "00-mesprit-4-corner.jpg",
+"corner-right": "00-mesprit-4-right.jpg"
+},
+{
+"card": "Gouging Fire",
+"number": "038/191",
+"expected": [
+"sv08-038"
+],
+"finish": "holo",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 0,
+"number": "38",
+"total": 191,
+"best": "sv08-038",
+"conf": 1,
+"hit": true,
+"sharp": 1.7461917676844874,
+"foil": {
+"ratio": 1.449079815951492,
+"body": 0.05569154526287558,
+"border": 0.012749993525455697,
+"art": 0.018475758271250056,
+"edge": 0.015385497155304925,
+"guess": "normal",
+"confident": false
+},
+"tilt": 0.9,
+"skew": 2,
+"found": true,
+"box": [
+0.053,
+0.136,
+0.909,
+0.854
+],
+"quad": [
+[
+0.073,
+0.136
+],
+[
+0.962,
+0.157
+],
+[
+0.89,
+0.989
+],
+[
+0.053,
+0.99
+]
+],
+"cardPct": 118,
+"ms": 3267.6999999284744,
+"still": true
+},
+"ocr": {
+"top": "fakin Gouging Fire ZED",
+"bottom": "",
+"corner": "038/191 4 SR RET H AKIRA EGAWA MM I HE 038/191"
+},
+"file": "01-gouging-fire-0.jpg",
+"corner": "01-gouging-fire-0-corner.jpg",
+"corner-right": "01-gouging-fire-0-right.jpg",
+"wide": "01-gouging-fire-0-wide.jpg"
+},
+{
+"card": "Gouging Fire",
+"number": "038/191",
+"expected": [
+"sv08-038"
+],
+"finish": "holo",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 1,
+"number": "35",
+"total": 797,
+"best": "sv08-038",
+"conf": 0.8,
+"hit": true,
+"sharp": 1.85826674991303,
+"foil": {
+"ratio": 1.3466591428450154,
+"body": 0.03246912354029949,
+"border": 0.022823831405132385,
+"art": 0.03073592123647472,
+"edge": 0.09460430279163595,
+"guess": "normal",
+"confident": false
+},
+"tilt": -0.3,
+"skew": 0.5,
+"found": true,
+"box": [
+0.002,
+0.154,
+0.887,
+0.845
+],
+"quad": [
+[
+0.002,
+0.154
+],
+[
+0.888,
+0.154
+],
+[
+0.878,
+0.993
+],
+[
+0.017,
+0.999
+]
+],
+"cardPct": 115,
+"ms": 2882.8000000715256,
+"still": true
+},
+"ocr": {
+"top": "",
+"bottom": "",
+"corner": "035/797 1 ZIPLEY LL T M AKIRA EGAWA 0 H EE 038/191"
+},
+"file": "01-gouging-fire-1.jpg",
+"corner": "01-gouging-fire-1-corner.jpg",
+"corner-right": "01-gouging-fire-1-right.jpg"
+},
+{
+"card": "Gouging Fire",
+"number": "038/191",
+"expected": [
+"sv08-038"
+],
+"finish": "holo",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 2,
+"number": "38",
+"total": 191,
+"best": "sv08-038",
+"conf": 1,
+"hit": true,
+"sharp": 0.961889633289792,
+"foil": {
+"ratio": 2.397295472277731,
+"body": 0.032383995039540925,
+"border": 0.012535126056237359,
+"art": 0.03005040093904843,
+"edge": 0.01622681963784309,
+"guess": "reverse",
+"confident": false
+},
+"tilt": 1.3,
+"skew": 0,
+"found": true,
+"box": [
+0.064,
+0.118,
+0.881,
+0.853
+],
+"quad": [
+[
+0.083,
+0.118
+],
+[
+0.945,
+0.132
+],
+[
+0.917,
+0.971
+],
+[
+0.064,
+0.958
+]
+],
+"cardPct": 114,
+"ms": 2581.7000000476837,
+"still": true
+},
+"ocr": {
+"top": "“as Gouging Fire 21306)",
+"bottom": "",
+"corner": "03710318 lL T M AKIRA EGAWA M HN 038/191"
+},
+"file": "01-gouging-fire-2.jpg",
+"corner": "01-gouging-fire-2-corner.jpg",
+"corner-right": "01-gouging-fire-2-right.jpg"
+},
+{
+"card": "Gouging Fire",
+"number": "038/191",
+"expected": [
+"sv08-038"
+],
+"finish": "holo",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 3,
+"number": "38",
+"total": 191,
+"best": "sv08-038",
+"conf": 1,
+"hit": true,
+"sharp": 0.9276834305443024,
+"foil": {
+"ratio": 2.0518354356587496,
+"body": 0.03707540341828405,
+"border": 0.02035939324423798,
+"art": 0.041774124507038844,
+"edge": 0.026455465869792836,
+"guess": "reverse",
+"confident": false
+},
+"tilt": 0.4,
+"skew": 1.5,
+"found": true,
+"box": [
+0.067,
+0.123,
+0.853,
+0.85
+],
+"quad": [
+[
+0.071,
+0.127
+],
+[
+0.92,
+0.123
+],
+[
+0.91,
+0.973
+],
+[
+0.067,
+0.961
+]
+],
+"cardPct": 111,
+"ms": 3414.5,
+"still": true
+},
+"ocr": {
+"top": "a Gouging Fire a 130 & OM) EO, ©",
+"bottom": "",
+"corner": "035538 J gat PT TH AKIRA EGAWA SN 55P 038/191"
+},
+"file": "01-gouging-fire-3.jpg",
+"corner": "01-gouging-fire-3-corner.jpg",
+"corner-right": "01-gouging-fire-3-right.jpg"
+},
+{
+"card": "Gouging Fire",
+"number": "038/191",
+"expected": [
+"sv08-038"
+],
+"finish": "holo",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 4,
+"number": "35",
+"total": 191,
+"best": "sv08-038",
+"conf": 1,
+"hit": true,
+"sharp": 0.9180182865169485,
+"foil": {
+"ratio": 0.9583013054899657,
+"body": 0.036749873247577725,
+"border": 0.015387578873731763,
+"art": 0.014745936923026965,
+"edge": 0.015646623872890345,
+"guess": "normal",
+"confident": false
+},
+"tilt": 1,
+"skew": 1.4,
+"found": true,
+"box": [
+0.068,
+0.12,
+0.877,
+0.853
+],
+"quad": [
+[
+0.073,
+0.12
+],
+[
+0.944,
+0.139
+],
+[
+0.916,
+0.973
+],
+[
+0.068,
+0.97
+]
+],
+"cardPct": 114,
+"ms": 3079.100000023842,
+"still": true
+},
+"ocr": {
+"top": "“i Gouging Fire pr: 1306)",
+"bottom": "",
+"corner": "035/191 ald 512 T M AKIRA EGAWA M HE 038/191"
+},
+"file": "01-gouging-fire-4.jpg",
+"corner": "01-gouging-fire-4-corner.jpg",
+"corner-right": "01-gouging-fire-4-right.jpg"
+},
+{
+"card": "Telepathic Energy",
+"number": "088/088",
+"expected": [
+"me03-088"
+],
+"finish": "holo",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 0,
+"number": "88",
+"total": 88,
+"best": "me03-088",
+"conf": 1,
+"hit": true,
+"sharp": 0.8073813628105279,
+"foil": {
+"ratio": 1.2181056833776838,
+"body": 0.05357253159191039,
+"border": 0.03573614808527526,
+"art": 0.043530405084700324,
+"edge": 0.03770015941614853,
+"guess": "normal",
+"confident": false
+},
+"tilt": 0.9,
+"skew": 0.3,
+"found": true,
+"box": [
+0.098,
+0.125,
+0.843,
+0.823
+],
+"quad": [
+[
+0.098,
+0.125
+],
+[
+0.941,
+0.136
+],
+[
+0.915,
+0.948
+],
+[
+0.108,
+0.94
+]
+],
+"cardPct": 110,
+"ms": 2501.8000000715256,
+"still": true
+},
+"ocr": {
+"top": "Special Energy. nn ENERG Y. Telepathic © Energy ()",
+"bottom": "",
+"corner": "3 088/088 14 YEP 088/088"
+},
+"file": "02-telepathic-energy-0.jpg",
+"corner": "02-telepathic-energy-0-corner.jpg",
+"corner-right": "02-telepathic-energy-0-right.jpg",
+"wide": "02-telepathic-energy-0-wide.jpg"
+},
+{
+"card": "Telepathic Energy",
+"number": "088/088",
+"expected": [
+"me03-088"
+],
+"finish": "holo",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 1,
+"number": "88",
+"total": 88,
+"best": "me03-088",
+"conf": 1,
+"hit": true,
+"sharp": 0.8092003177422992,
+"foil": {
+"ratio": 1.1132410168325135,
+"body": 0.046238637486444606,
+"border": 0.039205976326544274,
+"art": 0.043645700951673604,
+"edge": 0.03906434864250192,
+"guess": "normal",
+"confident": false
+},
+"tilt": 1.4,
+"skew": 0.7,
+"found": true,
+"box": [
+0.094,
+0.119,
+0.851,
+0.829
+],
+"quad": [
+[
+0.094,
+0.119
+],
+[
+0.945,
+0.138
+],
+[
+0.917,
+0.948
+],
+[
+0.097,
+0.937
+]
+],
+"cardPct": 111,
+"ms": 2569.899999976158,
+"still": true
+},
+"ocr": {
+"top": "Special €nerdYs Cnn ENER GY. Telenathic © Energy ©",
+"bottom": "",
+"corner": "088/088 SIE 81 POR 088/088"
+},
+"file": "02-telepathic-energy-1.jpg",
+"corner": "02-telepathic-energy-1-corner.jpg",
+"corner-right": "02-telepathic-energy-1-right.jpg"
+},
+{
+"card": "Telepathic Energy",
+"number": "088/088",
+"expected": [
+"me03-088"
+],
+"finish": "holo",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 2,
+"number": "88",
+"total": 88,
+"best": "me03-088",
+"conf": 1,
+"hit": true,
+"sharp": 0.8707539564852151,
+"foil": {
+"ratio": 1.2287674535504065,
+"body": 0.05563162512182039,
+"border": 0.037683173870983244,
+"art": 0.04630385759914529,
+"edge": 0.03774763865680447,
+"guess": "normal",
+"confident": false
+},
+"tilt": 1.7,
+"skew": 0.3,
+"found": true,
+"box": [
+0.098,
+0.118,
+0.844,
+0.828
+],
+"quad": [
+[
+0.098,
+0.118
+],
+[
+0.942,
+0.137
+],
+[
+0.917,
+0.946
+],
+[
+0.107,
+0.931
+]
+],
+"cardPct": 110,
+"ms": 2539,
+"still": true
+},
+"ocr": {
+"top": "Special energy, ZANT ERG Y. Telenathic © Energy ©",
+"bottom": "",
+"corner": "088/ 088  JETT 088/088"
+},
+"file": "02-telepathic-energy-2.jpg",
+"corner": "02-telepathic-energy-2-corner.jpg",
+"corner-right": "02-telepathic-energy-2-right.jpg"
+},
+{
+"card": "Telepathic Energy",
+"number": "088/088",
+"expected": [
+"me03-088"
+],
+"finish": "holo",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 3,
+"number": "88",
+"total": 88,
+"best": "me03-088",
+"conf": 1,
+"hit": true,
+"sharp": 0.7196328065418157,
+"foil": {
+"ratio": 0.7698253579622295,
+"body": 0.062472165251706596,
+"border": 0.05693304007287575,
+"art": 0.043828497953979535,
+"edge": 0.03527369693834935,
+"guess": "normal",
+"confident": false
+},
+"tilt": 1.1,
+"skew": 1.4,
+"found": true,
+"box": [
+0.097,
+0.118,
+0.843,
+0.835
+],
+"quad": [
+[
+0.097,
+0.118
+],
+[
+0.941,
+0.137
+],
+[
+0.922,
+0.953
+],
+[
+0.12,
+0.949
+]
+],
+"cardPct": 110,
+"ms": 2576.399999976158,
+"still": true
+},
+"ocr": {
+"top": "‘special Energy. mmm ENERGY. Telepathic © Energy ())",
+"bottom": "",
+"corner": "1708 088/088 I 81POR 088/088 W"
+},
+"file": "02-telepathic-energy-3.jpg",
+"corner": "02-telepathic-energy-3-corner.jpg",
+"corner-right": "02-telepathic-energy-3-right.jpg"
+},
+{
+"card": "Telepathic Energy",
+"number": "088/088",
+"expected": [
+"me03-088"
+],
+"finish": "holo",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 4,
+"number": "6",
+"total": 538,
+"best": "sm5-150",
+"conf": 0.216,
+"hit": false,
+"sharp": 0.9199680276492541,
+"foil": {
+"ratio": 0.5774653338708137,
+"body": 0.05641867680394328,
+"border": 0.06368399724968063,
+"art": 0.036775300734014804,
+"edge": 0.04345753291772889,
+"guess": "normal",
+"confident": false
+},
+"tilt": 1.9,
+"skew": 0.5,
+"found": true,
+"box": [
+0.106,
+0.115,
+0.822,
+0.832
+],
+"quad": [
+[
+0.119,
+0.115
+],
+[
+0.928,
+0.137
+],
+[
+0.917,
+0.947
+],
+[
+0.106,
+0.93
+]
+],
+"cardPct": 107,
+"ms": 4303.199999928474,
+"still": true
+},
+"ocr": {
+"top": "T-lanathic ® Fnereov ©",
+"bottom": "sal i fr -65 38 a a RY Nes I ROAR Ue Poet SE SRT aT 5 | ST a - . them onto your Bench. Then, shuffle your deck. ET 0ss/088 & w— ©",
+"corner": ""
+},
+"file": "02-telepathic-energy-4.jpg",
+"corner": "02-telepathic-energy-4-corner.jpg",
+"corner-right": "02-telepathic-energy-4-right.jpg"
+},
+{
+"card": "Poké Ball",
+"number": "080/088",
+"expected": [
+"me03-080"
+],
+"finish": "reverse",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 0,
+"number": "80",
+"total": 88,
+"best": "me03-080",
+"conf": 1,
+"hit": true,
+"sharp": 0.8024004017282881,
+"foil": {
+"ratio": 7.988497460988429,
+"body": 0.04013541448824137,
+"border": 0.005486843681646308,
+"art": 0.043831636819671935,
+"edge": 0.032554722844203667,
+"guess": "reverse",
+"confident": true
+},
+"tilt": 0.1,
+"skew": 1.4,
+"found": true,
+"box": [
+0.102,
+0.132,
+0.843,
+0.831
+],
+"quad": [
+[
+0.102,
+0.139
+],
+[
+0.945,
+0.132
+],
+[
+0.929,
+0.964
+],
+[
+0.122,
+0.956
+]
+],
+"cardPct": 110,
+"ms": 3866.7000000476837,
+"still": true
+},
+"ocr": {
+"top": "Poké Ball |",
+"bottom": "",
+"corner": "1 08070880 1 GlE CIE M PR SI1SRY J BD S 8 OED NE 2026 P / N /"
+},
+"file": "03-pok-ball-0.jpg",
+"corner": "03-pok-ball-0-corner.jpg",
+"corner-right": "03-pok-ball-0-right.jpg",
+"wide": "03-pok-ball-0-wide.jpg"
+},
+{
+"card": "Poké Ball",
+"number": "080/088",
+"expected": [
+"me03-080"
+],
+"finish": "reverse",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 1,
+"number": "80",
+"total": 88,
+"best": "me03-080",
+"conf": 0.9764705882352942,
+"hit": true,
+"sharp": 0.9573038121662677,
+"foil": {
+"ratio": 3.0469625216276435,
+"body": 0.037903237360367714,
+"border": 0.019392355771611327,
+"art": 0.059087781242169235,
+"edge": 0.0956037914669957,
+"guess": "reverse",
+"confident": true
+},
+"tilt": 0,
+"skew": 1.6,
+"found": true,
+"box": [
+0.091,
+0.116,
+0.846,
+0.85
+],
+"quad": [
+[
+0.091,
+0.124
+],
+[
+0.938,
+0.116
+],
+[
+0.923,
+0.966
+],
+[
+0.117,
+0.958
+]
+],
+"cardPct": 110,
+"ms": 2855.2000000476837,
+"still": true
+},
+"ocr": {
+"top": "- Polke Rall",
+"bottom": "",
+"corner": "0807085/ A fI 2 CL 10 VN Y U XB SEES 080/088 2026 P / NI"
+},
+"file": "03-pok-ball-1.jpg",
+"corner": "03-pok-ball-1-corner.jpg",
+"corner-right": "03-pok-ball-1-right.jpg"
+},
+{
+"card": "Poké Ball",
+"number": "080/088",
+"expected": [
+"me03-080"
+],
+"finish": "reverse",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 2,
+"number": "80",
+"total": 88,
+"best": "me03-080",
+"conf": 1,
+"hit": true,
+"sharp": 0.9259830692689373,
+"foil": {
+"ratio": 1.5716416041000616,
+"body": 0.036785316841597554,
+"border": 0.028421983058294728,
+"art": 0.0446691710454431,
+"edge": 0.0919953243131579,
+"guess": "normal",
+"confident": false
+},
+"tilt": 0.1,
+"skew": 1.4,
+"found": true,
+"box": [
+0.098,
+0.127,
+0.857,
+0.838
+],
+"quad": [
+[
+0.098,
+0.134
+],
+[
+0.955,
+0.127
+],
+[
+0.929,
+0.965
+],
+[
+0.115,
+0.957
+]
+],
+"cardPct": 111,
+"ms": 2800.5,
+"still": true
+},
+"ocr": {
+"top": "Poké Ball ]",
+"bottom": "",
+"corner": "410807088  A 9 AN W S 4 080/088/ TTI E 02026 P / N /"
+},
+"file": "03-pok-ball-2.jpg",
+"corner": "03-pok-ball-2-corner.jpg",
+"corner-right": "03-pok-ball-2-right.jpg"
+},
+{
+"card": "Poké Ball",
+"number": "080/088",
+"expected": [
+"me03-080"
+],
+"finish": "reverse",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 3,
+"number": "80",
+"total": 88,
+"best": "me03-080",
+"conf": 0.9,
+"hit": true,
+"sharp": 0.9874551753227863,
+"foil": {
+"ratio": 0.5778183542722122,
+"body": 0.030966618548677546,
+"border": 0.1200493968771624,
+"art": 0.06936674493493362,
+"edge": 0.009019279085149472,
+"guess": "normal",
+"confident": false
+},
+"tilt": 1.9,
+"skew": 1.4,
+"found": true,
+"box": [
+0.114,
+0.107,
+0.824,
+0.86
+],
+"quad": [
+[
+0.114,
+0.107
+],
+[
+0.939,
+0.134
+],
+[
+0.907,
+0.967
+],
+[
+0.123,
+0.955
+]
+],
+"cardPct": 107,
+"ms": 5143.299999952316,
+"still": true
+},
+"ocr": {
+"top": "AL RR Palké Rall",
+"bottom": "~~ / You may play any number of Item cards during ll1us§StudiolBoralinc SEEN Our turn, 080/088 00h oa ll. ©2026 Pokémon / Nintendo / Creatures / GAME FREAK par fa",
+"corner": "0 0 080/088/ 0 HI frie S INN RESP OS L J POR 807 085 S 2 92026 P / N CE A ER"
+},
+"file": "03-pok-ball-3.jpg",
+"corner": "03-pok-ball-3-corner.jpg",
+"corner-right": "03-pok-ball-3-right.jpg"
+},
+{
+"card": "Poké Ball",
+"number": "080/088",
+"expected": [
+"me03-080"
+],
+"finish": "reverse",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 4,
+"number": "80",
+"total": 88,
+"best": "me03-080",
+"conf": 0.9,
+"hit": true,
+"sharp": 0.9971701374056225,
+"foil": {
+"ratio": 6.914919562260821,
+"body": 0.04401561155795601,
+"border": 0.005686705104047974,
+"art": 0.03932310836878979,
+"edge": 0.01369372227237126,
+"guess": "reverse",
+"confident": true
+},
+"tilt": 0.4,
+"skew": 0.7,
+"found": true,
+"box": [
+0.093,
+0.13,
+0.861,
+0.82
+],
+"quad": [
+[
+0.093,
+0.13
+],
+[
+0.954,
+0.13
+],
+[
+0.931,
+0.949
+],
+[
+0.111,
+0.941
+]
+],
+"cardPct": 112,
+"ms": 4491.300000071526,
+"still": true
+},
+"ocr": {
+"top": "Pr Re mil Hem iain TRAINER. — NER : Poke Ball",
+"bottom": "(3 ; EE de it E rai You may play any number of Item cards during i/1us¥StudiolBoralinc SEE your turn. J JPR ¥15507 088 1@) Lg ol Malis ov PY 82026 Pokémon I Nintendo / Creatiiteac / (CAME FREAK x INTE afl",
+"corner": "0807088/0 oh lL a Y 1/5SB 0807088 /F W"
+},
+"file": "03-pok-ball-4.jpg",
+"corner": "03-pok-ball-4-corner.jpg",
+"corner-right": "03-pok-ball-4-right.jpg"
+},
+{
+"card": "Charcadet",
+"number": "032/191",
+"expected": [
+"sv08-032"
+],
+"finish": "reverse",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 0,
+"number": "32",
+"total": 191,
+"best": "sv08-032",
+"conf": 0.8127659574468086,
+"hit": true,
+"sharp": 0.7478242037923665,
+"foil": {
+"ratio": 1.8047489806281864,
+"body": 0.039426682134433844,
+"border": 0.027198858794415234,
+"art": 0.04908711268347088,
+"edge": 0.08003505291931881,
+"guess": "reverse",
+"confident": false
+},
+"tilt": 0.9,
+"skew": 0.2,
+"found": true,
+"box": [
+0.118,
+0.115,
+0.831,
+0.84
+],
+"quad": [
+[
+0.118,
+0.115
+],
+[
+0.949,
+0.123
+],
+[
+0.893,
+0.955
+],
+[
+0.121,
+0.945
+]
+],
+"cardPct": 108,
+"ms": 3171.7999999523163,
+"still": true
+},
+"ocr": {
+"top": "ASIC a am — SAD eng y kb 1c oe Tel - . yt Ts 70% 3 - Cd dt a i",
+"bottom": "",
+"corner": "52 0327191 ve 15K QED 0"
+},
+"file": "04-charcadet-0.jpg",
+"corner": "04-charcadet-0-corner.jpg",
+"corner-right": "04-charcadet-0-right.jpg",
+"wide": "04-charcadet-0-wide.jpg"
+},
+{
+"card": "Charcadet",
+"number": "032/191",
+"expected": [
+"sv08-032"
+],
+"finish": "reverse",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 1,
+"number": "32",
+"total": null,
+"best": null,
+"conf": null,
+"hit": false,
+"sharp": 0.7478494728672314,
+"foil": {
+"ratio": 6.993776627737618,
+"body": 0.0514905673645799,
+"border": 0.005834526582903779,
+"art": 0.040805375649426275,
+"edge": 0.029622357228804387,
+"guess": "reverse",
+"confident": true
+},
+"tilt": 0,
+"skew": 2.5,
+"found": true,
+"box": [
+0.093,
+0.118,
+0.833,
+0.825
+],
+"quad": [
+[
+0.097,
+0.131
+],
+[
+0.926,
+0.118
+],
+[
+0.922,
+0.944
+],
+[
+0.093,
+0.931
+]
+],
+"cardPct": 108,
+"ms": 3603.7000000476837,
+"still": true
+},
+"ocr": {
+"top": "| ——— |",
+"bottom": "4 y ba 4 v id ES —————— Ullus¥Kariyol HL Pu 103797578) |",
+"corner": "7 3  EE I9K RL 032Y79718"
+},
+"file": "04-charcadet-1.jpg",
+"corner": "04-charcadet-1-corner.jpg",
+"corner-right": "04-charcadet-1-right.jpg"
+},
+{
+"card": "Charcadet",
+"number": "032/191",
+"expected": [
+"sv08-032"
+],
+"finish": "reverse",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 2,
+"number": null,
+"total": null,
+"best": null,
+"conf": null,
+"hit": false,
+"sharp": 0.7637505976647985,
+"foil": {
+"ratio": 2.301584059810782,
+"body": 0.04163512245244337,
+"border": 0.028038510318502484,
+"art": 0.06453298840990546,
+"edge": 0.08172230368645467,
+"guess": "reverse",
+"confident": false
+},
+"tilt": 0.9,
+"skew": 0.4,
+"found": true,
+"box": [
+0.117,
+0.114,
+0.826,
+0.849
+],
+"quad": [
+[
+0.118,
+0.114
+],
+[
+0.943,
+0.121
+],
+[
+0.893,
+0.962
+],
+[
+0.117,
+0.952
+]
+],
+"cardPct": 107,
+"ms": 5650.600000023842,
+"still": true
+},
+"ocr": {
+"top": "w far ot rn 4 a, ASIC Rares el F 7 ~ Lo F-% get . ar ac CXL we 0) Ww",
+"bottom": "weaknges & x2 | resstance | alwwer x llus¥Kariyal",
+"corner": "3  CT RPS 2 HP 0329757 VE SRE A 2024 P / N"
+},
+"file": "04-charcadet-2.jpg",
+"corner": "04-charcadet-2-corner.jpg",
+"corner-right": "04-charcadet-2-right.jpg"
+},
+{
+"card": "Charcadet",
+"number": "032/191",
+"expected": [
+"sv08-032"
+],
+"finish": "reverse",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 3,
+"number": null,
+"total": null,
+"best": "sv08-032",
+"conf": 0.33599999999999997,
+"hit": false,
+"sharp": 0.7800230853730971,
+"foil": {
+"ratio": 0.632067986217402,
+"body": 0.0396305738443028,
+"border": 0.09464205343275484,
+"art": 0.059820212124721106,
+"edge": 0.009789151538261893,
+"guess": "normal",
+"confident": false
+},
+"tilt": -0.6,
+"skew": 0.7,
+"found": true,
+"box": [
+0.103,
+0.128,
+0.845,
+0.824
+],
+"quad": [
+[
+0.103,
+0.138
+],
+[
+0.948,
+0.128
+],
+[
+0.917,
+0.949
+],
+[
+0.113,
+0.951
+]
+],
+"cardPct": 110,
+"ms": 5129.299999952316,
+"still": true
+},
+"ocr": {
+"top": "3ASIC 0 ; wy es i pit Charcade I” 70 & (PP GP en",
+"bottom": "EE ———— i ———————— ie 6 XZ | redétance INT et 3 i EE ————————— | 0 ED ayn o | CT ————",
+"corner": "5 0 1532975 10  RLS 1032Y79718 3 IE 02024 P / N/"
+},
+"file": "04-charcadet-3.jpg",
+"corner": "04-charcadet-3-corner.jpg",
+"corner-right": "04-charcadet-3-right.jpg"
+},
+{
+"card": "Charcadet",
+"number": "032/191",
+"expected": [
+"sv08-032"
+],
+"finish": "reverse",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 4,
+"number": "329",
+"total": 970,
+"best": "sv08-032",
+"conf": 0.9846153846153847,
+"hit": true,
+"sharp": 0.7220388460676331,
+"foil": {
+"ratio": 0.7556792228364482,
+"body": 0.043142652717113664,
+"border": 0.11145482130023578,
+"art": 0.08422409274153739,
+"edge": 0.006984506141168172,
+"guess": "normal",
+"confident": false
+},
+"tilt": 0,
+"skew": 2.1,
+"found": true,
+"box": [
+0.109,
+0.119,
+0.811,
+0.844
+],
+"quad": [
+[
+0.109,
+0.129
+],
+[
+0.919,
+0.119
+],
+[
+0.908,
+0.963
+],
+[
+0.119,
+0.952
+]
+],
+"cardPct": 105,
+"ms": 3051.399999976158,
+"still": true
+},
+"ocr": {
+"top": "“harcac Ci 70 @",
+"bottom": "",
+"corner": "3 2 5 532979708 0 de 5K MM L UH SP 0327191 2024 P / N /"
+},
+"file": "04-charcadet-4.jpg",
+"corner": "04-charcadet-4-corner.jpg",
+"corner-right": "04-charcadet-4-right.jpg"
+},
+{
+"card": "Koraidon",
+"number": "116/191",
+"expected": [
+"sv08-116"
+],
+"finish": "reverse",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 0,
+"number": null,
+"total": null,
+"best": null,
+"conf": null,
+"hit": false,
+"sharp": 1.9791956246047535,
+"foil": {
+"ratio": 0.6190796715311864,
+"body": 0.10654066273998208,
+"border": 0.07039577702647182,
+"art": 0.04358059451873081,
+"edge": 0.005934200821300662,
+"guess": "normal",
+"confident": false
+},
+"tilt": 0.4,
+"skew": 1.8,
+"found": true,
+"box": [
+0.087,
+0.111,
+0.831,
+0.833
+],
+"quad": [
+[
+0.087,
+0.116
+],
+[
+0.917,
+0.111
+],
+[
+0.899,
+0.944
+],
+[
+0.118,
+0.931
+]
+],
+"cardPct": 108,
+"ms": 5262.799999952316,
+"still": true
+},
+"ocr": {
+"top": "PP oret - jaca idon BERR 13063",
+"bottom": "———————— a - Ear | co Tom QO Thhils seems to be he Winged [ng mentioned | (lm, Cyto (xd in am eld expedition journal Runs sido 0 ED 90 © Tov spb the vnc) wo Bs (ore (is: NE. 2007< fokemon / Nintendo / Creatures | GAME FREAKS",
+"corner": "1//YRYFS OED 9"
+},
+"file": "05-koraidon-0.jpg",
+"corner": "05-koraidon-0-corner.jpg",
+"corner-right": "05-koraidon-0-right.jpg",
+"wide": "05-koraidon-0-wide.jpg"
+},
+{
+"card": "Koraidon",
+"number": "116/191",
+"expected": [
+"sv08-116"
+],
+"finish": "reverse",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 1,
+"number": null,
+"total": null,
+"best": "sv08.5-142",
+"conf": 0.23999999999999996,
+"hit": false,
+"sharp": 2.027374765080966,
+"foil": {
+"ratio": 1.2114994881420396,
+"body": 0.07221750356883089,
+"border": 0.07173065886374744,
+"art": 0.08690165649752127,
+"edge": 0.09768374625863213,
+"guess": "normal",
+"confident": false
+},
+"tilt": -0.1,
+"skew": 0.6,
+"found": true,
+"box": [
+0.086,
+0.111,
+0.832,
+0.834
+],
+"quad": [
+[
+0.086,
+0.115
+],
+[
+0.918,
+0.111
+],
+[
+0.899,
+0.945
+],
+[
+0.117,
+0.944
+]
+],
+"cardPct": 108,
+"ms": 5292.800000071526,
+"still": true
+},
+"ocr": {
+"top": "pl — fora ido 1 30/6",
+"bottom": "wes (©) 837) [resistance ~~ wn 00 en This seems to be te Wingsd [ngmentionsd : OE [fanloldlexpeditionjotuna Bw asa dion ED om0 © eve Sp 0s nda A iki i. ©2024 Pokémon / Nintendo / Creatures / GAME FREAK g A :",
+"corner": "20 9  8 OED O PH 2024 P / N"
+},
+"file": "05-koraidon-1.jpg",
+"corner": "05-koraidon-1-corner.jpg",
+"corner-right": "05-koraidon-1-right.jpg"
+},
+{
+"card": "Koraidon",
+"number": "116/191",
+"expected": [
+"sv08-116"
+],
+"finish": "reverse",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 2,
+"number": null,
+"total": null,
+"best": null,
+"conf": null,
+"hit": false,
+"sharp": 1.7444533993983948,
+"foil": {
+"ratio": 1.0553868808157245,
+"body": 0.0722034468080617,
+"border": 0.07664865481476059,
+"art": 0.08089398472367135,
+"edge": 0.0967725220797985,
+"guess": "normal",
+"confident": false
+},
+"tilt": -0.3,
+"skew": 1,
+"found": true,
+"box": [
+0.086,
+0.109,
+0.829,
+0.836
+],
+"quad": [
+[
+0.086,
+0.117
+],
+[
+0.916,
+0.109
+],
+[
+0.907,
+0.946
+],
+[
+0.12,
+0.943
+]
+],
+"cardPct": 108,
+"ms": 4674,
+"still": true
+},
+"ocr": {
+"top": "",
+"bottom": "A ——————————————————————————————————————— ne | wm (©) 237) [vesistance) A retreat [xX] parr rd CL (Ms, Ci7eta (re fim em eld) expedition foveal. yrs | 07167419186) lhe split the lofi ts crs (Rises 3 chara ©2024 Pokémon / Nintendo / Creatures / GAME FREAK a :",
+"corner": "2 90  P B TH 0 ED 9 GF FIN 2024 P / N"
+},
+"file": "05-koraidon-2.jpg",
+"corner": "05-koraidon-2-corner.jpg",
+"corner-right": "05-koraidon-2-right.jpg"
+},
+{
+"card": "Koraidon",
+"number": "116/191",
+"expected": [
+"sv08-116"
+],
+"finish": "reverse",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 3,
+"number": "930",
+"total": null,
+"best": "sv01-124",
+"conf": 0.9,
+"hit": false,
+"sharp": 1.9529991202784993,
+"foil": {
+"ratio": 0.6126888123250049,
+"body": 0.10127116223925706,
+"border": 0.07064865577746131,
+"art": 0.04328564100065087,
+"edge": 0.00653260150987527,
+"guess": "normal",
+"confident": false
+},
+"tilt": 0.4,
+"skew": 2.1,
+"found": true,
+"box": [
+0.087,
+0.11,
+0.83,
+0.834
+],
+"quad": [
+[
+0.087,
+0.117
+],
+[
+0.917,
+0.11
+],
+[
+0.902,
+0.945
+],
+[
+0.113,
+0.93
+]
+],
+"cardPct": 108,
+"ms": 5350,
+"still": true
+},
+"ocr": {
+"top": "Koraidon 30/E",
+"bottom": "Tihiis Seems to be the Wingsd Mngmsntensd (Mle, Cyto (ero lex peditionfouinaldiiwassa dio 0 01674191883 eve split the nd wi RS BETS TNE EE .. .. .. Nintendo/ Creatures [GAME REARENES",
+"corner": "11/9  T 11/YRYFU OED 930 O"
+},
+"file": "05-koraidon-3.jpg",
+"corner": "05-koraidon-3-corner.jpg",
+"corner-right": "05-koraidon-3-right.jpg"
+},
+{
+"card": "Koraidon",
+"number": "116/191",
+"expected": [
+"sv08-116"
+],
+"finish": "reverse",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 4,
+"number": "1",
+"total": 15,
+"best": "2024sv-1",
+"conf": 0.45,
+"hit": false,
+"sharp": 1.8970460190108915,
+"foil": {
+"ratio": 1.435481435592929,
+"body": 0.09186105499973934,
+"border": 0.030791276646938495,
+"art": 0.0442003060048863,
+"edge": 0.006539526301733668,
+"guess": "normal",
+"confident": false
+},
+"tilt": 0.8,
+"skew": 2.1,
+"found": true,
+"box": [
+0.087,
+0.112,
+0.83,
+0.83
+],
+"quad": [
+[
+0.087,
+0.114
+],
+[
+0.917,
+0.112
+],
+[
+0.91,
+0.942
+],
+[
+0.113,
+0.923
+]
+],
+"cardPct": 108,
+"ms": 4908.299999952316,
+"still": true
+},
+"ocr": {
+"top": "er TEE DE TE WA HE 77 Tay A ar 4 mn SEE Ta —",
+"bottom": "———————— A ————————————— This seems (to be the Wingsd [Mngmeniensd (Mes Getto (0 ppb Hts, 0 ED goa7m0 © pv pho rnd MS DATS",
+"corner": "1/15 /  E 4 LL TERE T I B DED 9 O"
+},
+"file": "05-koraidon-4.jpg",
+"corner": "05-koraidon-4-corner.jpg",
+"corner-right": "05-koraidon-4-right.jpg"
+},
+{
+"card": "Luxio",
+"number": "027/088",
+"expected": [
+"me03-027"
+],
+"finish": "reverse",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 0,
+"number": "0",
+"total": 551,
+"best": "swsh12.5-041",
+"conf": 0.36,
+"hit": false,
+"sharp": 1.1832245054208583,
+"foil": {
+"ratio": 1.0822768368855782,
+"body": 0.04461404922375489,
+"border": 0.04617742536607002,
+"art": 0.049976757860710125,
+"edge": 0.058414364065671215,
+"guess": "normal",
+"confident": false
+},
+"tilt": -0.7,
+"skew": 1.1,
+"found": true,
+"box": [
+0.118,
+0.106,
+0.822,
+0.819
+],
+"quad": [
+[
+0.118,
+0.108
+],
+[
+0.94,
+0.106
+],
+[
+0.926,
+0.913
+],
+[
+0.151,
+0.925
+]
+],
+"cardPct": 107,
+"ms": 4191.600000023842,
+"still": true
+},
+"ocr": {
+"top": "se Luxio io Zt x ©)",
+"bottom": "——————————————————————— op ————————————T rr SHE x JJ PORedfD277 085] | | |",
+"corner": "0277055 Ree JJ POR 0277 0551"
+},
+"file": "06-luxio-0.jpg",
+"corner": "06-luxio-0-corner.jpg",
+"corner-right": "06-luxio-0-right.jpg",
+"wide": "06-luxio-0-wide.jpg"
+},
+{
+"card": "Luxio",
+"number": "027/088",
+"expected": [
+"me03-027"
+],
+"finish": "reverse",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 1,
+"number": "5",
+"total": 518,
+"best": "me03-026",
+"conf": 0.30857142857142855,
+"hit": false,
+"sharp": 1.141067417024581,
+"foil": {
+"ratio": 1.3134856153820202,
+"body": 0.050198867238818015,
+"border": 0.036513165861038595,
+"art": 0.04795951813053205,
+"edge": 0.006871189674288813,
+"guess": "normal",
+"confident": false
+},
+"tilt": -1.9,
+"skew": 1.2,
+"found": true,
+"box": [
+0.094,
+0.107,
+0.823,
+0.82
+],
+"quad": [
+[
+0.094,
+0.132
+],
+[
+0.916,
+0.107
+],
+[
+0.917,
+0.914
+],
+[
+0.142,
+0.926
+]
+],
+"cardPct": 107,
+"ms": 5551.299999952316,
+"still": true
+},
+"ocr": {
+"top": "STAGE J 1 ps in Rg. 4£ E. DA O/ves from Shin ——— ~",
+"bottom": "————————————— ———————————————— i i 5 EE i —— ae ce —————— | = | TR) gt x J JPORf0277 05514, | |",
+"corner": "04/0277 088 oa 8 CEERI POR 5277 05518"
+},
+"file": "06-luxio-1.jpg",
+"corner": "06-luxio-1-corner.jpg",
+"corner-right": "06-luxio-1-right.jpg"
+},
+{
+"card": "Luxio",
+"number": "027/088",
+"expected": [
+"me03-027"
+],
+"finish": "reverse",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 2,
+"number": "27",
+"total": 88,
+"best": "me03-027",
+"conf": 0.6,
+"hit": true,
+"sharp": 1.2975585479361644,
+"foil": {
+"ratio": 1.854833157642039,
+"body": 0.03899018679717337,
+"border": 0.03379077506439381,
+"art": 0.06267625001186145,
+"edge": 0.006987373840471002,
+"guess": "reverse",
+"confident": false
+},
+"tilt": -0.2,
+"skew": 0.7,
+"found": true,
+"box": [
+0.119,
+0.11,
+0.821,
+0.818
+],
+"quad": [
+[
+0.119,
+0.11
+],
+[
+0.939,
+0.112
+],
+[
+0.919,
+0.923
+],
+[
+0.136,
+0.928
+]
+],
+"cardPct": 107,
+"ms": 4088.8000000715256,
+"still": true
+},
+"ocr": {
+"top": "ye : (1 * | - : Tn []",
+"bottom": "Xv ——————————— \\ . ——— ror odf5277 0551 SAG |",
+"corner": "A J POR 04 027/088L9Y ZT I 22026 PK / N"
+},
+"file": "06-luxio-2.jpg",
+"corner": "06-luxio-2-corner.jpg",
+"corner-right": "06-luxio-2-right.jpg"
+},
+{
+"card": "Luxio",
+"number": "027/088",
+"expected": [
+"me03-027"
+],
+"finish": "reverse",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 3,
+"number": "0",
+"total": 551,
+"best": "me03-027",
+"conf": 1,
+"hit": true,
+"sharp": 1.140121557931232,
+"foil": {
+"ratio": 0.6571538756879398,
+"body": 0.03405433360110746,
+"border": 0.07093673024435898,
+"art": 0.0466163472087104,
+"edge": 0.01742789640382708,
+"guess": "normal",
+"confident": false
+},
+"tilt": -1.6,
+"skew": 1.1,
+"found": true,
+"box": [
+0.116,
+0.099,
+0.814,
+0.831
+],
+"quad": [
+[
+0.116,
+0.11
+],
+[
+0.931,
+0.099
+],
+[
+0.929,
+0.909
+],
+[
+0.137,
+0.93
+]
+],
+"cardPct": 106,
+"ms": 2694.0999999046326,
+"still": true
+},
+"ocr": {
+"top": "ges Luxio w90 4 : 3 MR TNC A A wvolvec from Shiny Na BN ores cam :",
+"bottom": "",
+"corner": "0271088 2 Cod J POR 045277 0551"
+},
+"file": "06-luxio-3.jpg",
+"corner": "06-luxio-3-corner.jpg",
+"corner-right": "06-luxio-3-right.jpg"
+},
+{
+"card": "Luxio",
+"number": "027/088",
+"expected": [
+"me03-027"
+],
+"finish": "reverse",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 4,
+"number": "27",
+"total": 88,
+"best": "me03-027",
+"conf": 1,
+"hit": true,
+"sharp": 1.2897565669013142,
+"foil": {
+"ratio": 1.21516447689669,
+"body": 0.04499133176872025,
+"border": 0.04323138350878963,
+"art": 0.05253324152697854,
+"edge": 0.0059105368566676475,
+"guess": "normal",
+"confident": false
+},
+"tilt": -2,
+"skew": 0.3,
+"found": true,
+"box": [
+0.096,
+0.118,
+0.835,
+0.825
+],
+"quad": [
+[
+0.096,
+0.137
+],
+[
+0.93,
+0.118
+],
+[
+0.91,
+0.923
+],
+[
+0.152,
+0.943
+]
+],
+"cardPct": 109,
+"ms": 3538.6999999284744,
+"still": true
+},
+"ocr": {
+"top": "sTAGE ] ‘Luxio a . 90 4 7S ns mn 90.44",
+"bottom": "",
+"corner": "0 127705514 5 25T4 PREOTRE E IS A N 3 21 B J 027708819 92026 P / N EE"
+},
+"file": "06-luxio-4.jpg",
+"corner": "06-luxio-4-corner.jpg",
+"corner-right": "06-luxio-4-right.jpg"
+},
+{
+"card": "Clefairy",
+"number": "094/088",
+"expected": [
+"me03-094"
+],
+"finish": "holo",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 0,
+"number": null,
+"total": null,
+"best": "sv04.5-078",
+"conf": 0.23999999999999996,
+"hit": false,
+"sharp": 1.5809998175123483,
+"foil": {
+"ratio": 10.464564034983281,
+"body": 0.07816034256671195,
+"border": 0.005399856048126241,
+"art": 0.05650713939530881,
+"edge": 0.010084433151460423,
+"guess": "reverse",
+"confident": true
+},
+"tilt": 1.4,
+"skew": 1.7,
+"found": true,
+"box": [
+0.101,
+0.119,
+0.852,
+0.812
+],
+"quad": [
+[
+0.101,
+0.119
+],
+[
+0.953,
+0.125
+],
+[
+0.892,
+0.93
+],
+[
+0.104,
+0.908
+]
+],
+"cardPct": 111,
+"ms": 5860.400000095367,
+"still": true
+},
+"ocr": {
+"top": "JP Cli ny, 2.50) STs ey Hl ai 2",
+"bottom": "RRs waetuso §) 37) WSiscanc IRA A (x) MA Fhoiiia ©2026 Pokémon / Nintendo / Creatures / GAME FREAK PN ,",
+"corner": "7 0  AGRE RE 1 M B T POR T W 2026 P / N"
+},
+"file": "07-clefairy-0.jpg",
+"corner": "07-clefairy-0-corner.jpg",
+"corner-right": "07-clefairy-0-right.jpg",
+"wide": "07-clefairy-0-wide.jpg"
+},
+{
+"card": "Clefairy",
+"number": "094/088",
+"expected": [
+"me03-094"
+],
+"finish": "holo",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 1,
+"number": null,
+"total": null,
+"best": "base1-5",
+"conf": 0.36,
+"hit": false,
+"sharp": 1.7512165125517989,
+"foil": {
+"ratio": 0.9534522287141708,
+"body": 0.09607991867274393,
+"border": 0.04973927577725423,
+"art": 0.04742402334445182,
+"edge": 0.03447551055632813,
+"guess": "normal",
+"confident": false
+},
+"tilt": 0.3,
+"skew": 0.3,
+"found": true,
+"box": [
+0.117,
+0.103,
+0.812,
+0.817
+],
+"quad": [
+[
+0.117,
+0.103
+],
+[
+0.929,
+0.107
+],
+[
+0.898,
+0.92
+],
+[
+0.117,
+0.918
+]
+],
+"cardPct": 106,
+"ms": 4894.700000047684,
+"still": true
+},
+"ocr": {
+"top": "$= Clefairy «9% 7070 NY J a y nw w/0©,",
+"bottom": "- Z a - nN Al wets §) 27) [7 eSistance) ne A on © TH | Ms, Geo (Fadl “The moonlight then it stores tn he wings ons back 8 Pore or appercntly gives tthe abit fost in mids | ;",
+"corner": "2  POR GA EPPER R 58 2026 P / N / C"
+},
+"file": "07-clefairy-1.jpg",
+"corner": "07-clefairy-1-corner.jpg",
+"corner-right": "07-clefairy-1-right.jpg"
+},
+{
+"card": "Clefairy",
+"number": "094/088",
+"expected": [
+"me03-094"
+],
+"finish": "holo",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 2,
+"number": null,
+"total": null,
+"best": "hgss1-17",
+"conf": 0.26999999999999996,
+"hit": false,
+"sharp": 1.6739678283535888,
+"foil": {
+"ratio": 0.6632202780466734,
+"body": 0.10073874263414023,
+"border": 0.0674774267134922,
+"art": 0.04475239770679632,
+"edge": 0.033315659089669956,
+"guess": "normal",
+"confident": false
+},
+"tilt": 0.3,
+"skew": 0.3,
+"found": true,
+"box": [
+0.119,
+0.103,
+0.809,
+0.816
+],
+"quad": [
+[
+0.119,
+0.103
+],
+[
+0.928,
+0.107
+],
+[
+0.897,
+0.919
+],
+[
+0.127,
+0.918
+]
+],
+"cardPct": 105,
+"ms": 5353.199999928474,
+"still": true
+},
+"ocr": {
+"top": "5 Clef: iy a. 40D,",
+"bottom": "pcakness $37) resistance | \\ ; retreat] \\ » . Tm Gmodhndy © Ths oonlightedhnt Rotors ta de wigs ons back | 8 Pore cor apparently ges the ability to Hoa in midair '",
+"corner": "4 8  CT POR 7 LN 7 E 02026 P / N / C"
+},
+"file": "07-clefairy-2.jpg",
+"corner": "07-clefairy-2-corner.jpg",
+"corner-right": "07-clefairy-2-right.jpg"
+},
+{
+"card": "Clefairy",
+"number": "094/088",
+"expected": [
+"me03-094"
+],
+"finish": "holo",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 3,
+"number": null,
+"total": null,
+"best": "base1-5",
+"conf": 0.36,
+"hit": false,
+"sharp": 1.5251969149740823,
+"foil": {
+"ratio": 1.4461172291007838,
+"body": 0.07492183647837711,
+"border": 0.032806038667584754,
+"art": 0.047441377735740836,
+"edge": 0.005434871648178392,
+"guess": "normal",
+"confident": false
+},
+"tilt": 0.9,
+"skew": 0.6,
+"found": true,
+"box": [
+0.103,
+0.102,
+0.826,
+0.818
+],
+"quad": [
+[
+0.107,
+0.102
+],
+[
+0.929,
+0.107
+],
+[
+0.898,
+0.92
+],
+[
+0.103,
+0.908
+]
+],
+"cardPct": 107,
+"ms": 5392.300000071526,
+"still": true
+},
+"ocr": {
+"top": "im Clefairy Ti %%_70'0 \\Y J 4d J \"ny 0 ©",
+"bottom": "Blt a w_» 1 | N\\ | > 4 wets §) 27) | mefEmm re - %) TY Ea os Goldy“ Themoonlightthng stores in ths wings omils bucks 0 Pre corms epprrently gives Rthe ability to Host in mids. |",
+"corner": "5  0 PR E"
+},
+"file": "07-clefairy-3.jpg",
+"corner": "07-clefairy-3-corner.jpg",
+"corner-right": "07-clefairy-3-right.jpg"
+},
+{
+"card": "Clefairy",
+"number": "094/088",
+"expected": [
+"me03-094"
+],
+"finish": "holo",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 4,
+"number": "94",
+"total": 88,
+"best": "me03-094",
+"conf": 1,
+"hit": true,
+"sharp": 1.49740272006571,
+"foil": {
+"ratio": 0.5290033182180172,
+"body": 0.10651754395988186,
+"border": 0.09078057311252886,
+"art": 0.048023224406261084,
+"edge": 0.005194393243071995,
+"guess": "normal",
+"confident": false
+},
+"tilt": 1,
+"skew": 1,
+"found": true,
+"box": [
+0.108,
+0.102,
+0.822,
+0.837
+],
+"quad": [
+[
+0.122,
+0.102
+],
+[
+0.93,
+0.107
+],
+[
+0.889,
+0.939
+],
+[
+0.108,
+0.924
+]
+],
+"cardPct": 107,
+"ms": 3245.100000023842,
+"still": true
+},
+"ocr": {
+"top": "f= Clefairy 7 #7070 ‘Sy yf WR DAA",
+"bottom": "",
+"corner": "094708838 0 ars 5 POR N EPP AL N0947088 2026 P / N"
+},
+"file": "07-clefairy-4.jpg",
+"corner": "07-clefairy-4-corner.jpg",
+"corner-right": "07-clefairy-4-right.jpg"
+},
+{
+"card": "Mega Scrafty ex (JP)",
+"number": "110/193",
+"expected": [
+"ja:M2a-110"
+],
+"finish": "holo",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 0,
+"number": "3",
+"total": 202,
+"best": null,
+"conf": null,
+"hit": false,
+"sharp": 1.4075772540340021,
+"foil": {
+"ratio": 0.9131838567462728,
+"body": 0.049651711140416374,
+"border": 0.05996205814102756,
+"art": 0.0547563835116678,
+"edge": 0.09472102557425732,
+"guess": "normal",
+"confident": false
+},
+"tilt": 1.5,
+"skew": 0.3,
+"found": true,
+"box": [
+0.094,
+0.104,
+0.838,
+0.831
+],
+"quad": [
+[
+0.105,
+0.104
+],
+[
+0.932,
+0.122
+],
+[
+0.93,
+0.935
+],
+[
+0.094,
+0.921
+]
+],
+"cardPct": 109,
+"ms": 6465,
+"still": true
+},
+"ocr": {
+"top": "Ce ET RR (SC % ad, Thi 4 5 MANZEIER #2330 Or J lw? V0 MRL oman cost LUNA ITIL ETE",
+"bottom": "Xo | phaddinis 2 CREE d - - opiu oS . A - y paris BE nr ren NAL Sg a SN : BRET. LL XHIITHCX N= go NC RII oon Grophicsi og hess | RYE8)7707,193)RR VPN SRALLT TN FAN. | Rv cL Sai x $a —— MAA § § B",
+"corner": "0 1 4  I SA F SC RE RR 3202 EX EEN 4 1 LL AW A CL"
+},
+"file": "08-mega-scrafty-ex-jp-0.jpg",
+"corner": "08-mega-scrafty-ex-jp-0-corner.jpg",
+"corner-right": "08-mega-scrafty-ex-jp-0-right.jpg",
+"wide": "08-mega-scrafty-ex-jp-0-wide.jpg"
+},
+{
+"card": "Mega Scrafty ex (JP)",
+"number": "110/193",
+"expected": [
+"ja:M2a-110"
+],
+"finish": "holo",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 1,
+"number": null,
+"total": null,
+"best": null,
+"conf": null,
+"hit": false,
+"sharp": 0.9393523141569492,
+"foil": {
+"ratio": 0.909202362841186,
+"body": 0.04279307436490703,
+"border": 0.04813011524880251,
+"art": 0.04376001450802984,
+"edge": 0.08273374896287797,
+"guess": "normal",
+"confident": false
+},
+"tilt": 0.3,
+"skew": 1.3,
+"found": true,
+"box": [
+0.097,
+0.104,
+0.836,
+0.833
+],
+"quad": [
+[
+0.131,
+0.108
+],
+[
+0.917,
+0.104
+],
+[
+0.933,
+0.937
+],
+[
+0.097,
+0.927
+]
+],
+"cardPct": 109,
+"ms": 5711.5,
+"still": true
+},
+"ocr": {
+"top": "aan JBANZES BR #93307)",
+"bottom": "wm (7) \"An a FTO ok Lg - : ee m————— _ » y - Bans Te ne 2 xf x “ XBIITHCX =I dk PERSE iii ¥500n Graphics : dodobiedoiotnidodides. : 9 {M20 J 7107193) RR EE [ Fs BR .. 2 baaich ha re FR \" Wage ” | . \\ ) wi PIR. SLY. OEY MR £¥ Pas 8. y NDR -",
+"corner": "4  0 TE AX GELIIE MEA 8 EI"
+},
+"file": "08-mega-scrafty-ex-jp-1.jpg",
+"corner": "08-mega-scrafty-ex-jp-1-corner.jpg",
+"corner-right": "08-mega-scrafty-ex-jp-1-right.jpg"
+},
+{
+"card": "Mega Scrafty ex (JP)",
+"number": "110/193",
+"expected": [
+"ja:M2a-110"
+],
+"finish": "holo",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 2,
+"number": "7",
+"total": 707,
+"best": null,
+"conf": null,
+"hit": false,
+"sharp": 1.32328738955603,
+"foil": {
+"ratio": 0.8698916778856146,
+"body": 0.04796588917407628,
+"border": 0.06169962389955666,
+"art": 0.053671989358896714,
+"edge": 0.08356458999045796,
+"guess": "normal",
+"confident": false
+},
+"tilt": 1,
+"skew": 0.8,
+"found": true,
+"box": [
+0.097,
+0.104,
+0.827,
+0.825
+],
+"quad": [
+[
+0.103,
+0.104
+],
+[
+0.907,
+0.111
+],
+[
+0.924,
+0.93
+],
+[
+0.097,
+0.915
+]
+],
+"cardPct": 108,
+"ms": 6544.400000095367,
+"still": true
+},
+"ocr": {
+"top": "iy AN RRNA NO. LE 30™ in SAUAARRA / 3",
+"bottom": "¢ X _— ee a -——e e~ E andi I's $Y aso de 2” TELAT T+ ’ a pd STE A pr prvi : SERS A - aud % Ee XBT HCX II 7 Sma J k Sm ger SY, E23) 7707,193)RR 2 18X03 :",
+"corner": "1  WS XIE TP SC LL RR PRL RS Y 4 VR"
+},
+"file": "08-mega-scrafty-ex-jp-2.jpg",
+"corner": "08-mega-scrafty-ex-jp-2-corner.jpg",
+"corner-right": "08-mega-scrafty-ex-jp-2-right.jpg"
+},
+{
+"card": "Mega Scrafty ex (JP)",
+"number": "110/193",
+"expected": [
+"ja:M2a-110"
+],
+"finish": "holo",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 3,
+"number": null,
+"total": null,
+"best": "base2-55",
+"conf": 0.22153846153846155,
+"hit": false,
+"sharp": 1.3083069267422704,
+"foil": {
+"ratio": 0.8128965838231507,
+"body": 0.04849814185125982,
+"border": 0.06604006529986214,
+"art": 0.053683743477715734,
+"edge": 0.08880511158413901,
+"guess": "normal",
+"confident": false
+},
+"tilt": 1.5,
+"skew": 2.2,
+"found": true,
+"box": [
+0.094,
+0.105,
+0.838,
+0.845
+],
+"quad": [
+[
+0.105,
+0.105
+],
+[
+0.908,
+0.109
+],
+[
+0.932,
+0.95
+],
+[
+0.094,
+0.922
+]
+],
+"cardPct": 109,
+"ms": 7409.700000047684,
+"still": true
+},
+"ocr": {
+"top": "Nip\" Ue q ——— 4,330 TI SHANKEIEY #33",
+"bottom": "ET GRR. £5 a. - ne Po , ) g Rr . prema. — - g He A XHYTIHCKX II Se \\ B fl110 95000) Graphics et | FIETTE) 7707193 ne A [TROLL oe. Bvt e I» apa’ \" get . a as : aa Soon dha i onde - sor -",
+"corner": "5  ECR BY SB PEE SS F SL GD 4 5 793RR A A Y 3 3 4 SF A LH Y SEB"
+},
+"file": "08-mega-scrafty-ex-jp-3.jpg",
+"corner": "08-mega-scrafty-ex-jp-3-corner.jpg",
+"corner-right": "08-mega-scrafty-ex-jp-3-right.jpg"
+},
+{
+"card": "Mega Scrafty ex (JP)",
+"number": "110/193",
+"expected": [
+"ja:M2a-110"
+],
+"finish": "holo",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 4,
+"number": "204",
+"total": null,
+"best": null,
+"conf": null,
+"hit": false,
+"sharp": 0.9788986386803976,
+"foil": {
+"ratio": 0.7345830858281748,
+"body": 0.045599676785545204,
+"border": 0.06205571609483668,
+"art": 0.04558507942222226,
+"edge": 0.05853715282313221,
+"guess": "normal",
+"confident": false
+},
+"tilt": 1.5,
+"skew": 2.4,
+"found": true,
+"box": [
+0.094,
+0.103,
+0.827,
+0.849
+],
+"quad": [
+[
+0.127,
+0.103
+],
+[
+0.916,
+0.106
+],
+[
+0.922,
+0.952
+],
+[
+0.094,
+0.925
+]
+],
+"cardPct": 108,
+"ms": 6867.300000071526,
+"still": true
+},
+"ocr": {
+"top": "pag IRI Oy LL in, XMARIAFIEE 7 »3307)",
+"bottom": "Ll a ; nH : La I< : Ld - . min r=\" _ SES d 4 ET xpzrex Nad eurnma— o [ids 5ban) Graphics Orn ream py - YY) 7707,193)RR) RLLDEXD CR 2 nN ¢ oo A cr op 8 RO as { wile TTR Crea i 2 ak —— or",
+"corner": "4  4 JC C L RE RC 2 NEE RR E SY SD 5 PPR 204"
+},
+"file": "08-mega-scrafty-ex-jp-4.jpg",
+"corner": "08-mega-scrafty-ex-jp-4-corner.jpg",
+"corner-right": "08-mega-scrafty-ex-jp-4-right.jpg"
+},
+{
+"card": "Mega Manectric ex (JP)",
+"number": "077/063",
+"expected": [
+"ja:M1S-077",
+"ja:M1L-077"
+],
+"finish": "holo",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 0,
+"number": null,
+"total": null,
+"best": null,
+"conf": null,
+"hit": false,
+"sharp": 1.9588589934928695,
+"foil": {
+"ratio": 0.5082673440475716,
+"body": 0.14125002906969944,
+"border": 0.10098835000937076,
+"art": 0.051329080439009425,
+"edge": 0.08911278491754801,
+"guess": "normal",
+"confident": false
+},
+"tilt": 0.7,
+"skew": 0.3,
+"found": true,
+"box": [
+0.1,
+0.115,
+0.819,
+0.81
+],
+"quad": [
+[
+0.1,
+0.115
+],
+[
+0.919,
+0.12
+],
+[
+0.88,
+0.925
+],
+[
+0.1,
+0.917
+]
+],
+"cardPct": 106,
+"ms": 6120.399999976158,
+"still": true
+},
+"ocr": {
+"top": "SVREREICRID NE I TA (Ea » CL y | < ; / . R i , So 7 LN Ara ¢ C4 : 3 ! J i 330 Ly a diR EA << oy J 3 ‘ p= \\ 4 LB ) \\ § ff Fé ‘HP. - - (/ ¥ CRE Ne Sod coo { WL hime er E58 \\ ) = -y =y - < \\ = {}r \" <3! HRY . * . I BL rx 2d RIT SER Ne La Eo og Yr oat 31 4 CM ES py [RW 1",
+"bottom": "*2. WW LC XHIINOX NU oA S lus¥5banlGraphics . ba...",
+"corner": "5 777063155  C P FT 4"
+},
+"file": "09-mega-manectric-ex-jp-0.jpg",
+"corner": "09-mega-manectric-ex-jp-0-corner.jpg",
+"corner-right": "09-mega-manectric-ex-jp-0-right.jpg",
+"wide": "09-mega-manectric-ex-jp-0-wide.jpg"
+},
+{
+"card": "Mega Manectric ex (JP)",
+"number": "077/063",
+"expected": [
+"ja:M1S-077",
+"ja:M1L-077"
+],
+"finish": "holo",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 1,
+"number": "77",
+"total": 63,
+"best": "ja:M1S-077",
+"conf": 0.45,
+"hit": false,
+"sharp": 1.9314172028767933,
+"foil": {
+"ratio": 0.6114080004489489,
+"body": 0.09886247515404491,
+"border": 0.08416381323074311,
+"art": 0.05145842875756744,
+"edge": 0.08429289566697937,
+"guess": "normal",
+"confident": false
+},
+"tilt": 1.3,
+"skew": 1.1,
+"found": true,
+"box": [
+0.098,
+0.108,
+0.827,
+0.822
+],
+"quad": [
+[
+0.098,
+0.108
+],
+[
+0.925,
+0.115
+],
+[
+0.913,
+0.93
+],
+[
+0.103,
+0.911
+]
+],
+"cardPct": 107,
+"ms": 5780,
+"still": true
+},
+"ocr": {
+"top": "ARTCC, ERE Yn oy EE I RAE A ER a 5 RR RUA WRC GYRE yO GRY CNR Tb Rel rm TL Re 0) A A ‘a |p () . p ] A LIE «a y 5 { . { LA = 5 = 7 GS J 1] ¢ / a 3 J 0 4 aR \\ 71 { ¢ vb @NG i 0 HP / 5 2 \\ Ce x > Hor 4 { Besmpiirmw ld = , VERIO ARO ‘i 7 : SFY Sy of DVS, TN rr Al gf L “22M L PH . A a at a",
+"bottom": "5, Wh HIIReX I~ od : M08 6777063158 «5 1 8X ba gLk Es kan cnalies",
+"corner": "/95 3077/063 8 TE IRL 2 D TO"
+},
+"file": "09-mega-manectric-ex-jp-1.jpg",
+"corner": "09-mega-manectric-ex-jp-1-corner.jpg",
+"corner-right": "09-mega-manectric-ex-jp-1-right.jpg"
+},
+{
+"card": "Mega Manectric ex (JP)",
+"number": "077/063",
+"expected": [
+"ja:M1S-077",
+"ja:M1L-077"
+],
+"finish": "holo",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 2,
+"number": "10",
+"total": 801,
+"best": "ex16-2",
+"conf": 0.216,
+"hit": false,
+"sharp": 1.8312731602104932,
+"foil": {
+"ratio": 0.5566143784590623,
+"body": 0.13576397518672106,
+"border": 0.08745620859326826,
+"art": 0.048679383188528116,
+"edge": 0.07690618743117442,
+"guess": "normal",
+"confident": false
+},
+"tilt": -0.6,
+"skew": 2.6,
+"found": true,
+"box": [
+0.096,
+0.108,
+0.823,
+0.816
+],
+"quad": [
+[
+0.096,
+0.108
+],
+[
+0.918,
+0.115
+],
+[
+0.888,
+0.906
+],
+[
+0.115,
+0.924
+]
+],
+"cardPct": 107,
+"ms": 7549.799999952316,
+"still": true
+},
+"ocr": {
+"top": "OTR a RE Ly ATARI EEE RO LU ARSE fe, ARE a 1 Rn REP pt - 5 Bt at pet. (at: JUTE pont Rd TE / Mati § ‘ SE Ci aN CN 330, . , A . A \\ / [ 0, HP. I 4 Ba _VASEW H £ TG ak eel 1 . \\§ day me 5 Ty AATTIAyZe gery . ~<a J Gd Lf J) IR fe sons SRNL Jota | ~ 2PTITMAS rT Iw rY'r",
+"bottom": "hr , _ XBIIBex—/u a NIIus8BbanlGraphics = a Bm PT———",
+"corner": "5 0 108 01  OO SRL BD TTT"
+},
+"file": "09-mega-manectric-ex-jp-2.jpg",
+"corner": "09-mega-manectric-ex-jp-2-corner.jpg",
+"corner-right": "09-mega-manectric-ex-jp-2-right.jpg"
+},
+{
+"card": "Mega Manectric ex (JP)",
+"number": "077/063",
+"expected": [
+"ja:M1S-077",
+"ja:M1L-077"
+],
+"finish": "holo",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 3,
+"number": null,
+"total": null,
+"best": "sm2-126",
+"conf": 0.23999999999999996,
+"hit": false,
+"sharp": 1.8394457789600398,
+"foil": {
+"ratio": 0.5582124891974938,
+"body": 0.1277005096537277,
+"border": 0.08945404148770328,
+"art": 0.04993436316762673,
+"edge": 0.08506176774098023,
+"guess": "normal",
+"confident": false
+},
+"tilt": 0.6,
+"skew": 1.4,
+"found": true,
+"box": [
+0.094,
+0.114,
+0.827,
+0.802
+],
+"quad": [
+[
+0.094,
+0.116
+],
+[
+0.921,
+0.114
+],
+[
+0.883,
+0.917
+],
+[
+0.102,
+0.904
+]
+],
+"cardPct": 108,
+"ms": 7822.5,
+"still": true
+},
+"ocr": {
+"top": "WALA YYy 8% A VVRUBRR RY a ag PARRY rw Tg tT LO AL. Vall ak I ea TN ai PARP ME a ’ Hy k - Y f . : a » v a po Soy « 71. Ay f A ; ot &f ) \\ .- 1 . : | ul P A > / : Carl) AS Pll LAO 9 V 2 i \\_ 2 o v [4 \"Wi % ; vids nt \\ C i rs 7, IN Te A er PE 7 3) 2 Cat clgi gh I, ’ J ad £2 LR SA {oir NH Joiahy | Sy ~ ITAL Tre Tae rym",
+"bottom": "Ba On2 Goo. pa | \"EI bmp A AHLIBCXI=IU go Se — lm (Graphics ll",
+"corner": "1  XY D5 TT"
+},
+"file": "09-mega-manectric-ex-jp-3.jpg",
+"corner": "09-mega-manectric-ex-jp-3-corner.jpg",
+"corner-right": "09-mega-manectric-ex-jp-3-right.jpg"
+},
+{
+"card": "Mega Manectric ex (JP)",
+"number": "077/063",
+"expected": [
+"ja:M1S-077",
+"ja:M1L-077"
+],
+"finish": "holo",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 4,
+"number": "3",
+"total": 57,
+"best": "swsh9-130",
+"conf": 0.8,
+"hit": false,
+"sharp": 1.8841012984402492,
+"foil": {
+"ratio": 0.5966015245707877,
+"body": 0.12324034781486348,
+"border": 0.0854102333160636,
+"art": 0.05095587541031023,
+"edge": 0.07342887101626272,
+"guess": "normal",
+"confident": false
+},
+"tilt": 1.2,
+"skew": 0.7,
+"found": true,
+"box": [
+0.099,
+0.106,
+0.82,
+0.814
+],
+"quad": [
+[
+0.099,
+0.106
+],
+[
+0.92,
+0.115
+],
+[
+0.887,
+0.92
+],
+[
+0.101,
+0.904
+]
+],
+"cardPct": 107,
+"ms": 7549,
+"still": true
+},
+"ocr": {
+"top": "WAY uh NN er by OT RR TS AE, FARR ai / WAN LL SER iH AE TRA uA : R $ i Ky r we / 9 - 1 go! } J / Lr / / Sa NN NON ew 330, 4. ro N of SA 4d. lg rad / / 7 Rede 1 ALLEN 1 / A RG Be NG PTA Oy yy 7 STARS SRE",
+"bottom": "he 4 o hE Le Ox | ssa pos TE Fo ; - CC ABYIHX I~ 5 illusY5banlGraphics ed” | OH 5777003 EZ eX ROLES SRL",
+"corner": "3 0 5 7  13077706 154"
+},
+"file": "09-mega-manectric-ex-jp-4.jpg",
+"corner": "09-mega-manectric-ex-jp-4-corner.jpg",
+"corner-right": "09-mega-manectric-ex-jp-4-right.jpg"
+},
+{
+"card": "Rust Syndicate Grunt",
+"number": "081/84 · ME05",
+"expected": [
+"me05-081"
+],
+"finish": "normal",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 0,
+"number": "81",
+"total": 84,
+"best": "me05-081",
+"conf": 1,
+"hit": true,
+"sharp": 0.7746334835117483,
+"foil": {
+"ratio": 5.866625885060915,
+"body": 0.02660649038522825,
+"border": 0.0053374360756217884,
+"art": 0.031312740641100734,
+"edge": 0.005500810068472778,
+"guess": "reverse",
+"confident": true
+},
+"tilt": 1.3,
+"skew": 1,
+"found": true,
+"box": [
+0.088,
+0.126,
+0.836,
+0.812
+],
+"quad": [
+[
+0.088,
+0.126
+],
+[
+0.924,
+0.134
+],
+[
+0.873,
+0.938
+],
+[
+0.088,
+0.921
+]
+],
+"cardPct": 109,
+"ms": 4313.300000071526,
+"still": true
+},
+"ocr": {
+"top": "Supporter - Rust Syndicate Grunt |",
+"bottom": "",
+"corner": "0 081/084 2 LE EELEN H T 0 PL 081/084 RQ 2026 P / N"
+},
+"file": "10-rust-syndicate-grunt-0.jpg",
+"corner": "10-rust-syndicate-grunt-0-corner.jpg",
+"corner-right": "10-rust-syndicate-grunt-0-right.jpg",
+"wide": "10-rust-syndicate-grunt-0-wide.jpg"
+},
+{
+"card": "Rust Syndicate Grunt",
+"number": "081/84 · ME05",
+"expected": [
+"me05-081"
+],
+"finish": "normal",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 1,
+"number": "81",
+"total": 84,
+"best": "me05-081",
+"conf": 1,
+"hit": true,
+"sharp": 0.7831844069238066,
+"foil": {
+"ratio": 2.5303722188461535,
+"body": 0.03174684469380079,
+"border": 0.017665846965183175,
+"art": 0.04470116838308714,
+"edge": 0.005533227757309735,
+"guess": "reverse",
+"confident": false
+},
+"tilt": 1.3,
+"skew": 0.9,
+"found": true,
+"box": [
+0.089,
+0.125,
+0.814,
+0.811
+],
+"quad": [
+[
+0.089,
+0.125
+],
+[
+0.903,
+0.133
+],
+[
+0.869,
+0.937
+],
+[
+0.089,
+0.92
+]
+],
+"cardPct": 106,
+"ms": 4348.5,
+"still": true
+},
+"ocr": {
+"top": "AEE TRAINER - Rust Syndicate Grunt",
+"bottom": "",
+"corner": "2 0 081/084 2 EICLEN Oe M T 1 PL 081/084 EG 2026 P / N"
+},
+"file": "10-rust-syndicate-grunt-1.jpg",
+"corner": "10-rust-syndicate-grunt-1-corner.jpg",
+"corner-right": "10-rust-syndicate-grunt-1-right.jpg"
+},
+{
+"card": "Rust Syndicate Grunt",
+"number": "081/84 · ME05",
+"expected": [
+"me05-081"
+],
+"finish": "normal",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 2,
+"number": "81",
+"total": 84,
+"best": "me05-081",
+"conf": 1,
+"hit": true,
+"sharp": 0.6166751251097576,
+"foil": {
+"ratio": 1.5560329780994355,
+"body": 0.028553241642665442,
+"border": 0.021841363979507162,
+"art": 0.03398588263878627,
+"edge": 0.03247054530758431,
+"guess": "normal",
+"confident": false
+},
+"tilt": 0.6,
+"skew": 2.5,
+"found": true,
+"box": [
+0.084,
+0.118,
+0.808,
+0.819
+],
+"quad": [
+[
+0.089,
+0.125
+],
+[
+0.892,
+0.118
+],
+[
+0.852,
+0.937
+],
+[
+0.084,
+0.92
+]
+],
+"cardPct": 105,
+"ms": 3952,
+"still": true
+},
+"ocr": {
+"top": "JP ET ——— HST R—— - SUD hm ——T | AINEF - Rust Syndicate Grunt",
+"bottom": "",
+"corner": "081/084 CIrieLit OJ T 081/084 I 2026 P / N"
+},
+"file": "10-rust-syndicate-grunt-2.jpg",
+"corner": "10-rust-syndicate-grunt-2-corner.jpg",
+"corner-right": "10-rust-syndicate-grunt-2-right.jpg"
+},
+{
+"card": "Rust Syndicate Grunt",
+"number": "081/84 · ME05",
+"expected": [
+"me05-081"
+],
+"finish": "normal",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 3,
+"number": "81",
+"total": 84,
+"best": "me05-081",
+"conf": 1,
+"hit": true,
+"sharp": 0.8387928926432402,
+"foil": {
+"ratio": 4.404530735002763,
+"body": 0.03167231538017108,
+"border": 0.009902522254893135,
+"art": 0.04361596362572567,
+"edge": 0.00545186595060782,
+"guess": "reverse",
+"confident": true
+},
+"tilt": 1.3,
+"skew": 1,
+"found": true,
+"box": [
+0.089,
+0.125,
+0.832,
+0.812
+],
+"quad": [
+[
+0.089,
+0.125
+],
+[
+0.921,
+0.133
+],
+[
+0.86,
+0.937
+],
+[
+0.093,
+0.919
+]
+],
+"cardPct": 108,
+"ms": 4672.400000095367,
+"still": true
+},
+"ocr": {
+"top": "SUDD. CT Rust Syndicate Grunt |",
+"bottom": "",
+"corner": "081/084 LOREM M T G LE 081/084 2026 P / N CT"
+},
+"file": "10-rust-syndicate-grunt-3.jpg",
+"corner": "10-rust-syndicate-grunt-3-corner.jpg",
+"corner-right": "10-rust-syndicate-grunt-3-right.jpg"
+},
+{
+"card": "Rust Syndicate Grunt",
+"number": "081/84 · ME05",
+"expected": [
+"me05-081"
+],
+"finish": "normal",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 4,
+"number": "81",
+"total": 84,
+"best": "me05-081",
+"conf": 1,
+"hit": true,
+"sharp": 0.7045094875232888,
+"foil": {
+"ratio": 1.1795132831806772,
+"body": 0.029334486672185894,
+"border": 0.03020500408145329,
+"art": 0.035627203532600724,
+"edge": 0.02705081817470439,
+"guess": "normal",
+"confident": false
+},
+"tilt": 1,
+"skew": 2.1,
+"found": true,
+"box": [
+0.085,
+0.114,
+0.807,
+0.823
+],
+"quad": [
+[
+0.09,
+0.115
+],
+[
+0.892,
+0.114
+],
+[
+0.859,
+0.937
+],
+[
+0.085,
+0.917
+]
+],
+"cardPct": 105,
+"ms": 3852.100000023842,
+"still": true
+},
+"ocr": {
+"top": "Pr a— A CER \" Rust Syndicate Grunt",
+"bottom": "",
+"corner": "0 081/084 CH ELIE OU H T O VEX 081/084 CC 2026 P / N"
+},
+"file": "10-rust-syndicate-grunt-4.jpg",
+"corner": "10-rust-syndicate-grunt-4-corner.jpg",
+"corner-right": "10-rust-syndicate-grunt-4-right.jpg"
+},
+{
+"card": "Deoxys",
+"number": "GG12/70 · SWSH12.5GG",
+"expected": [
+"swsh12.5gg-GG12"
+],
+"finish": "holo",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 0,
+"number": null,
+"total": null,
+"best": "pop4-2",
+"conf": 0.36,
+"hit": false,
+"sharp": 1.080638440329697,
+"foil": {
+"ratio": 4.532059649547801,
+"body": 0.0731565246456062,
+"border": 0.018740139255252024,
+"art": 0.08493142894563448,
+"edge": 0.0584994641807481,
+"guess": "reverse",
+"confident": true
+},
+"tilt": -0.1,
+"skew": 0.3,
+"found": true,
+"box": [
+0.095,
+0.117,
+0.822,
+0.803
+],
+"quad": [
+[
+0.095,
+0.117
+],
+[
+0.917,
+0.118
+],
+[
+0.888,
+0.918
+],
+[
+0.116,
+0.921
+]
+],
+"cardPct": 107,
+"ms": 6098,
+"still": true
+},
+"ocr": {
+"top": "BASIC Deoxys! 3 of- in120 (©)",
+"bottom": "- a or 2 ‘a Bae, BN ) CT TR ET rar i—— oo 7 Ta \" V 111): %5. 0 vg _ \"DRAfrom aspace beemes % @ samen « RAST WER ANOS Are SRD. ©2023 Pokémon / Nintendo AMAME CORLC A",
+"corner": "3  OQ WE DRAY E R WM GGI12/GG70R 2023 P / N"
+},
+"file": "11-deoxys-0.jpg",
+"corner": "11-deoxys-0-corner.jpg",
+"corner-right": "11-deoxys-0-right.jpg",
+"wide": "11-deoxys-0-wide.jpg"
+},
+{
+"card": "Deoxys",
+"number": "GG12/70 · SWSH12.5GG",
+"expected": [
+"swsh12.5gg-GG12"
+],
+"finish": "holo",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 1,
+"number": "6",
+"total": 612,
+"best": "ex8-16",
+"conf": 0.36,
+"hit": false,
+"sharp": 1.0768870353829958,
+"foil": {
+"ratio": 0.92527060673537,
+"body": 0.08262109732778498,
+"border": 0.0818924788525063,
+"art": 0.07577270359492197,
+"edge": 0.02286860419172724,
+"guess": "normal",
+"confident": false
+},
+"tilt": 1,
+"skew": 1.4,
+"found": true,
+"box": [
+0.094,
+0.116,
+0.826,
+0.803
+],
+"quad": [
+[
+0.094,
+0.116
+],
+[
+0.92,
+0.118
+],
+[
+0.883,
+0.919
+],
+[
+0.095,
+0.903
+]
+],
+"cardPct": 107,
+"ms": 5631.600000023842,
+"still": true
+},
+"ocr": {
+"top": "2 on Deoxys 21% : 8 20®",
+"bottom": ". - a & p » : | = TT —— of 4 . | @ weakness ) x y. § resistance (7 -30 retreat xX) po Ie o J Bs [h, B57 . . DhAfromaspacelintsimutatedandibecamel & G IL Sa RokémonBitappeashivhe relat rora ses een 6612/6 G70]",
+"corner": "0  PT YB 5"
+},
+"file": "11-deoxys-1.jpg",
+"corner": "11-deoxys-1-corner.jpg",
+"corner-right": "11-deoxys-1-right.jpg"
+},
+{
+"card": "Deoxys",
+"number": "GG12/70 · SWSH12.5GG",
+"expected": [
+"swsh12.5gg-GG12"
+],
+"finish": "holo",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 2,
+"number": "58",
+"total": 777,
+"best": "pop4-2",
+"conf": 0.32,
+"hit": false,
+"sharp": 1.0924712830265426,
+"foil": {
+"ratio": 1.8154291407671121,
+"body": 0.07247663730636089,
+"border": 0.04517857531923352,
+"art": 0.08201850217287837,
+"edge": 0.04185687708092714,
+"guess": "reverse",
+"confident": false
+},
+"tilt": 1.5,
+"skew": 0.4,
+"found": true,
+"box": [
+0.091,
+0.115,
+0.847,
+0.803
+],
+"quad": [
+[
+0.094,
+0.115
+],
+[
+0.938,
+0.129
+],
+[
+0.902,
+0.919
+],
+[
+0.091,
+0.902
+]
+],
+"cardPct": 110,
+"ms": 6141.700000047684,
+"still": true
+},
+"ocr": {
+"top": "A — . i Aig | 5 1D) eoxys 1 4 E50) . 5 AR ak Gg: 9 Ed — Sa ar",
+"bottom": "x ww « i . iL ~ > 5 a weakness @ X79 gf resistance & -30 retreat XK) Mh, B27 . DNAfrom apace becamen % 8 saree « a",
+"corner": "5 8777  MT 8237 NY B"
+},
+"file": "11-deoxys-2.jpg",
+"corner": "11-deoxys-2-corner.jpg",
+"corner-right": "11-deoxys-2-right.jpg"
+},
+{
+"card": "Deoxys",
+"number": "GG12/70 · SWSH12.5GG",
+"expected": [
+"swsh12.5gg-GG12"
+],
+"finish": "holo",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 3,
+"number": "82",
+"total": 578,
+"best": null,
+"conf": null,
+"hit": false,
+"sharp": 1.0532376890099049,
+"foil": {
+"ratio": 5.187546894477816,
+"body": 0.06961642634652444,
+"border": 0.01504843101489307,
+"art": 0.07806444157807219,
+"edge": 0.070755152274728,
+"guess": "reverse",
+"confident": true
+},
+"tilt": 0.2,
+"skew": 0.1,
+"found": true,
+"box": [
+0.096,
+0.115,
+0.823,
+0.805
+],
+"quad": [
+[
+0.096,
+0.115
+],
+[
+0.919,
+0.117
+],
+[
+0.9,
+0.921
+],
+[
+0.115,
+0.919
+]
+],
+"cardPct": 107,
+"ms": 6450.899999976158,
+"still": true
+},
+"ocr": {
+"top": "Se=5d Deoxys IT WREIN20 ©)",
+"bottom": "> ’ 5\", a ve 4 . @ weakness ) x 2 f resistance & -30 Erar—— - _> Ve 5 eames IA yd & 8 sarvean + L Rokemon¥it Wher Azer are Sus, ©2023 Pokémon / Nintende FRR PE",
+"corner": "8257 8  TE 4 L M8 DNA M POK ENC G12766700 2023 P / N"
+},
+"file": "11-deoxys-3.jpg",
+"corner": "11-deoxys-3-corner.jpg",
+"corner-right": "11-deoxys-3-right.jpg"
+},
+{
+"card": "Deoxys",
+"number": "GG12/70 · SWSH12.5GG",
+"expected": [
+"swsh12.5gg-GG12"
+],
+"finish": "holo",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 4,
+"number": null,
+"total": null,
+"best": null,
+"conf": null,
+"hit": false,
+"sharp": 1.0301101315540537,
+"foil": {
+"ratio": 3.208512261135813,
+"body": 0.07563368272198162,
+"border": 0.02270150432919406,
+"art": 0.07283805498644688,
+"edge": 0.025058266231107677,
+"guess": "reverse",
+"confident": true
+},
+"tilt": 0.7,
+"skew": 1.1,
+"found": true,
+"box": [
+0.093,
+0.116,
+0.832,
+0.807
+],
+"quad": [
+[
+0.093,
+0.116
+],
+[
+0.925,
+0.118
+],
+[
+0.903,
+0.924
+],
+[
+0.095,
+0.911
+]
+],
+"cardPct": 108,
+"ms": 5216.100000023842,
+"still": true
+},
+"ocr": {
+"top": "FECT | ob 0c)",
+"bottom": ". = ad Ld ’ 7 Sei me ’ \" @ weakness « x 2 f resistance & -30 ad <4 ; p Ti - f hw, Bz7 = DNAYfrom aspacelintisimutate da naibecam eg Ei RokemonWite pea iSIvh e relat ro rash ol CC bh 8 sarvean « i",
+"corner": "13  E EK P"
+},
+"file": "11-deoxys-4.jpg",
+"corner": "11-deoxys-4-corner.jpg",
+"corner-right": "11-deoxys-4-right.jpg"
+},
+{
+"card": "Mimikyu",
+"number": "080/196 · SWSH11",
+"expected": [
+"swsh11-080"
+],
+"finish": "normal",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 0,
+"number": null,
+"total": null,
+"best": "sv04.5-037",
+"conf": 0.36,
+"hit": false,
+"sharp": 0.6404471456779245,
+"foil": {
+"ratio": 9.052760073506375,
+"body": 0.08023396201116037,
+"border": 0.005093459593397831,
+"art": 0.0461098676431299,
+"edge": 0.00526117600289918,
+"guess": "reverse",
+"confident": true
+},
+"tilt": 1.4,
+"skew": 3.3,
+"found": true,
+"box": [
+0.091,
+0.131,
+0.827,
+0.809
+],
+"quad": [
+[
+0.098,
+0.133
+],
+[
+0.919,
+0.131
+],
+[
+0.879,
+0.94
+],
+[
+0.091,
+0.91
+]
+],
+"cardPct": 108,
+"ms": 4506.700000047684,
+"still": true
+},
+"ocr": {
+"top": "= Mimikyu TT 709) RE TT mm\"",
+"bottom": "weakness @ x2 resistance @ -30 off reer do — 82",
+"corner": ""
+},
+"file": "12-mimikyu-0.jpg",
+"corner": "12-mimikyu-0-corner.jpg",
+"corner-right": "12-mimikyu-0-right.jpg",
+"wide": "12-mimikyu-0-wide.jpg"
+},
+{
+"card": "Mimikyu",
+"number": "080/196 · SWSH11",
+"expected": [
+"swsh11-080"
+],
+"finish": "normal",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 1,
+"number": null,
+"total": null,
+"best": "svp-075",
+"conf": 0.36,
+"hit": false,
+"sharp": 0.6741646932172638,
+"foil": {
+"ratio": 11.131957077050254,
+"body": 0.08099224602771896,
+"border": 0.005523990661703783,
+"art": 0.061492826940112946,
+"edge": 0.005816265415017334,
+"guess": "reverse",
+"confident": true
+},
+"tilt": 0.8,
+"skew": 3.7,
+"found": true,
+"box": [
+0.088,
+0.13,
+0.825,
+0.811
+],
+"quad": [
+[
+0.099,
+0.141
+],
+[
+0.913,
+0.13
+],
+[
+0.872,
+0.941
+],
+[
+0.088,
+0.915
+]
+],
+"cardPct": 107,
+"ms": 6130.400000095367,
+"still": true
+},
+"ocr": {
+"top": "BASIC TH any —— \\ = Mimikyu ei id w/0@® CNY TTT EET EEE aera |",
+"bottom": "weakness %} X79 1 resistance () -30 retreat XK - ay ge ” § 6 neo 52022 Pokémon / Nintendo / Creatures / GAME FREAK",
+"corner": "/10  0 52022 P / NI"
+},
+"file": "12-mimikyu-1.jpg",
+"corner": "12-mimikyu-1-corner.jpg",
+"corner-right": "12-mimikyu-1-right.jpg"
+},
+{
+"card": "Mimikyu",
+"number": "080/196 · SWSH11",
+"expected": [
+"swsh11-080"
+],
+"finish": "normal",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 2,
+"number": "1",
+"total": 196,
+"best": "xy8-1",
+"conf": 0.5071428571428571,
+"hit": false,
+"sharp": 0.6835718870579442,
+"foil": {
+"ratio": 9.134862537633618,
+"body": 0.0777896394194249,
+"border": 0.005575000691939936,
+"art": 0.050926864968083616,
+"edge": 0.006080984456661819,
+"guess": "reverse",
+"confident": true
+},
+"tilt": 0.9,
+"skew": 3.3,
+"found": true,
+"box": [
+0.086,
+0.128,
+0.83,
+0.812
+],
+"quad": [
+[
+0.098,
+0.136
+],
+[
+0.916,
+0.128
+],
+[
+0.881,
+0.941
+],
+[
+0.086,
+0.915
+]
+],
+"cardPct": 108,
+"ms": 4563.700000047684,
+"still": true
+},
+"ocr": {
+"top": "- — > para n ———— \\| ge’ Mimiky ws w70® ERNE J al ——",
+"bottom": "@ weakness (*) Xx 1 resistance () -30 retreat XK) “R I. le: &; , 1 In less §2 2022 Pokémon / Nintendo / Creatures / GAME FREAK",
+"corner": "1/196 8 Te ig EY 2 196 J 5 / NI"
+},
+"file": "12-mimikyu-2.jpg",
+"corner": "12-mimikyu-2-corner.jpg",
+"corner-right": "12-mimikyu-2-right.jpg"
+},
+{
+"card": "Mimikyu",
+"number": "080/196 · SWSH11",
+"expected": [
+"swsh11-080"
+],
+"finish": "normal",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 3,
+"number": null,
+"total": null,
+"best": "sv04.5-037",
+"conf": 0.23999999999999996,
+"hit": false,
+"sharp": 0.6722923892685331,
+"foil": {
+"ratio": 6.635443244358256,
+"body": 0.08022486536623069,
+"border": 0.005649667690290627,
+"art": 0.03748804930840805,
+"edge": 0.0056370486269086,
+"guess": "reverse",
+"confident": true
+},
+"tilt": 2,
+"skew": 2.9,
+"found": true,
+"box": [
+0.091,
+0.14,
+0.828,
+0.805
+],
+"quad": [
+[
+0.098,
+0.14
+],
+[
+0.919,
+0.145
+],
+[
+0.88,
+0.944
+],
+[
+0.091,
+0.911
+]
+],
+"cardPct": 108,
+"ms": 5109.5,
+"still": true
+},
+"ocr": {
+"top": "jd Mimilyu SEE. 70 0 BAT im 9a 4 sal",
+"bottom": "Petre @ x21 rownce © -30 fe reve Hd € - 1, ~ lace (= 2037 Pakémon / Nintendo / Creatures / GAME FREAK",
+"corner": "5  2A"
+},
+"file": "12-mimikyu-3.jpg",
+"corner": "12-mimikyu-3-corner.jpg",
+"corner-right": "12-mimikyu-3-right.jpg"
+},
+{
+"card": "Mimikyu",
+"number": "080/196 · SWSH11",
+"expected": [
+"swsh11-080"
+],
+"finish": "normal",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 4,
+"number": "7",
+"total": 72,
+"best": "svp-075",
+"conf": 0.36,
+"hit": false,
+"sharp": 0.6798217489892967,
+"foil": {
+"ratio": 8.998805723835128,
+"body": 0.08158446937189326,
+"border": 0.005734389418567887,
+"art": 0.051602656322508295,
+"edge": 0.0064446017360997,
+"guess": "reverse",
+"confident": true
+},
+"tilt": 1.9,
+"skew": 3.3,
+"found": true,
+"box": [
+0.091,
+0.128,
+0.822,
+0.818
+],
+"quad": [
+[
+0.093,
+0.128
+],
+[
+0.913,
+0.13
+],
+[
+0.869,
+0.946
+],
+[
+0.091,
+0.911
+]
+],
+"cardPct": 107,
+"ms": 4728.400000095367,
+"still": true
+},
+"ocr": {
+"top": "ge) Mimikyu com w70®",
+"bottom": "[E vetoes @ x2. reisance @ -30 oft re Kd bla 1 i TE oly fe K 1 K | vi £0 neo ~7072 Pok on / Nintendo / Creatures / GAME FREAK",
+"corner": ""
+},
+"file": "12-mimikyu-4.jpg",
+"corner": "12-mimikyu-4-corner.jpg",
+"corner-right": "12-mimikyu-4-right.jpg"
+},
+{
+"card": "Onix",
+"number": "68/163 · SWSH5",
+"expected": [
+"swsh5-68"
+],
+"finish": "reverse",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 0,
+"number": null,
+"total": null,
+"best": null,
+"conf": null,
+"hit": false,
+"sharp": 0.4375037868408984,
+"foil": {
+"ratio": 0.4152423927820117,
+"body": 0.050773997955870495,
+"border": 0.07121318659959573,
+"art": 0.029570734001248024,
+"edge": 0.018394948043038317,
+"guess": "normal",
+"confident": false
+},
+"tilt": 1.1,
+"skew": 1.6,
+"found": true,
+"box": [
+0.115,
+0.138,
+0.847,
+0.829
+],
+"quad": [
+[
+0.115,
+0.138
+],
+[
+0.962,
+0.141
+],
+[
+0.914,
+0.967
+],
+[
+0.116,
+0.948
+]
+],
+"cardPct": 110,
+"ms": 5893.5,
+"still": true
+},
+"ocr": {
+"top": "CL EASIC A Onix. Wow 0D . TRS pes ~ 1",
+"bottom": "> @ weakness @ x2 § resistance retreat MC XW Y 4! pe ©2021 Pokémon / Nintendo / Creatures / GAME FREAK",
+"corner": "1  8 NQ A 02021 P / N"
+},
+"file": "13-onix-0.jpg",
+"corner": "13-onix-0-corner.jpg",
+"corner-right": "13-onix-0-right.jpg",
+"wide": "13-onix-0-wide.jpg"
+},
+{
+"card": "Onix",
+"number": "68/163 · SWSH5",
+"expected": [
+"swsh5-68"
+],
+"finish": "reverse",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 1,
+"number": null,
+"total": null,
+"best": "si1-3",
+"conf": 0.36,
+"hit": false,
+"sharp": 0.5421525787364544,
+"foil": {
+"ratio": 1.758779542025964,
+"body": 0.07665792447697664,
+"border": 0.03217720568591211,
+"art": 0.05659261107994375,
+"edge": 0.02146611386719964,
+"guess": "reverse",
+"confident": false
+},
+"tilt": 1.4,
+"skew": 0.9,
+"found": true,
+"box": [
+0.111,
+0.136,
+0.87,
+0.83
+],
+"quad": [
+[
+0.111,
+0.136
+],
+[
+0.981,
+0.146
+],
+[
+0.924,
+0.965
+],
+[
+0.138,
+0.947
+]
+],
+"cardPct": 113,
+"ms": 5411.5,
+"still": true
+},
+"ocr": {
+"top": "f BAS / : c/ Onix -— - ; 3 TARE ep. FR | ug ’ (@ > ry",
+"bottom": "weakness @ p 4 2 § resistance retreat OX) Xx) ; A dy g ER \\1/ 6 id “ PR % nd 8 ©2021 Pokémon / Nintendo / Creatures / GAME FREAK",
+"corner": "0  BE V 4 PE LAE F 02021 P / N"
+},
+"file": "13-onix-1.jpg",
+"corner": "13-onix-1-corner.jpg",
+"corner-right": "13-onix-1-right.jpg"
+},
+{
+"card": "Onix",
+"number": "68/163 · SWSH5",
+"expected": [
+"swsh5-68"
+],
+"finish": "reverse",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 2,
+"number": null,
+"total": null,
+"best": "dp5-12",
+"conf": 0.26999999999999996,
+"hit": false,
+"sharp": 0.5442535274492197,
+"foil": {
+"ratio": 1.4115534057106343,
+"body": 0.060109085607474674,
+"border": 0.05103482154718682,
+"art": 0.07203837616476601,
+"edge": 0.03392700008971414,
+"guess": "normal",
+"confident": false
+},
+"tilt": 1.9,
+"skew": 0.1,
+"found": true,
+"box": [
+0.13,
+0.133,
+0.839,
+0.833
+],
+"quad": [
+[
+0.136,
+0.133
+],
+[
+0.969,
+0.153
+],
+[
+0.914,
+0.966
+],
+[
+0.13,
+0.946
+]
+],
+"cardPct": 109,
+"ms": 5935.5,
+"still": true
+},
+"ocr": {
+"top": "= = IONE il [VE",
+"bottom": "@ weakness (@ X79 ¢ resistance retreat 4) 4) Xx) Xx) - Rk\" } ‘ - L's [8 WW 6 J nian nhs ©2021 Pokémon / Nintendo / Creatures / GAME FREAK",
+"corner": "7 0  8 TW IJ 2021 P / N"
+},
+"file": "13-onix-2.jpg",
+"corner": "13-onix-2-corner.jpg",
+"corner-right": "13-onix-2-right.jpg"
+},
+{
+"card": "Onix",
+"number": "68/163 · SWSH5",
+"expected": [
+"swsh5-68"
+],
+"finish": "reverse",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 3,
+"number": null,
+"total": null,
+"best": null,
+"conf": null,
+"hit": false,
+"sharp": 0.42607768929150913,
+"foil": {
+"ratio": 5.355925338664493,
+"body": 0.05975181380569094,
+"border": 0.006045790022459873,
+"art": 0.03238079997353781,
+"edge": 0.033589104113895804,
+"guess": "reverse",
+"confident": true
+},
+"tilt": 1.6,
+"skew": 1.5,
+"found": true,
+"box": [
+0.112,
+0.137,
+0.871,
+0.832
+],
+"quad": [
+[
+0.115,
+0.137
+],
+[
+0.983,
+0.146
+],
+[
+0.925,
+0.968
+],
+[
+0.112,
+0.944
+]
+],
+"cardPct": 113,
+"ms": 5980.899999976158,
+"still": true
+},
+"ocr": {
+"top": "| BASIC # \"n inl : sdk \\ >. ng : - | ; a; 10% > -",
+"bottom": "| @ weakness ls ) x2 § resistance retreat XK XK 5 IN Hh -) Ye . mn -- ©2021 Pokémon / Nintendo / Creatures / GAME FREAK",
+"corner": "7 6  EE A W HM A NW 4 3 2021 P / N"
+},
+"file": "13-onix-3.jpg",
+"corner": "13-onix-3-corner.jpg",
+"corner-right": "13-onix-3-right.jpg"
+},
+{
+"card": "Onix",
+"number": "68/163 · SWSH5",
+"expected": [
+"swsh5-68"
+],
+"finish": "reverse",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 4,
+"number": null,
+"total": null,
+"best": null,
+"conf": null,
+"hit": false,
+"sharp": 0.5595252244962161,
+"foil": {
+"ratio": 3.6543322612251754,
+"body": 0.0643286216604948,
+"border": 0.01181085278923226,
+"art": 0.043160780380272795,
+"edge": 0.011878277682074969,
+"guess": "reverse",
+"confident": true
+},
+"tilt": 1.3,
+"skew": 1.4,
+"found": true,
+"box": [
+0.115,
+0.139,
+0.866,
+0.827
+],
+"quad": [
+[
+0.115,
+0.139
+],
+[
+0.981,
+0.146
+],
+[
+0.923,
+0.966
+],
+[
+0.117,
+0.946
+]
+],
+"cardPct": 113,
+"ms": 4910.200000047684,
+"still": true
+},
+"ocr": {
+"top": ", BASIC On 1X FTA 0D 3.45",
+"bottom": "@ weakness r: } x2 § resistance retreat ¥) XK) of . : # Naty IM 1 i ne \\ I 6 24 I rd & 8 4 \\ ©2021 Pokémon / Nintendo / Creatures / GAME FREAK",
+"corner": "9  W N A 2021 P / N"
+},
+"file": "13-onix-4.jpg",
+"corner": "13-onix-4-corner.jpg",
+"corner-right": "13-onix-4-right.jpg"
+},
+{
+"card": "Onix",
+"number": "138/264 · SWSH8",
+"expected": [
+"swsh8-138"
+],
+"finish": "normal",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 0,
+"number": "202",
+"total": null,
+"best": null,
+"conf": null,
+"hit": false,
+"sharp": 0.496226833407728,
+"foil": {
+"ratio": 4.7937652137334945,
+"body": 0.043933223192833534,
+"border": 0.004942986988787434,
+"art": 0.023695519078786476,
+"edge": 0.011826976665610663,
+"guess": "reverse",
+"confident": true
+},
+"tilt": 1.4,
+"skew": 1.3,
+"found": true,
+"box": [
+0.126,
+0.132,
+0.843,
+0.825
+],
+"quad": [
+[
+0.128,
+0.132
+],
+[
+0.968,
+0.139
+],
+[
+0.912,
+0.957
+],
+[
+0.126,
+0.937
+]
+],
+"cardPct": 110,
+"ms": 5713.200000047684,
+"still": true
+},
+"ocr": {
+"top": "22sec) Onix »110 8)",
+"bottom": "weakness Ir: ] x 2 { resistance retreat MX XX ¥ XX ey gabe > 2 Se To aa \\ BE 2 { : GY t) in 4 wu Ry a ©2021 Pokemon / Nintendo / Creatures GAME FREAN",
+"corner": "H KEHCHIRO ITO I X SQUE 202 P / N IRE"
+},
+"file": "14-onix-0.jpg",
+"corner": "14-onix-0-corner.jpg",
+"corner-right": "14-onix-0-right.jpg",
+"wide": "14-onix-0-wide.jpg"
+},
+{
+"card": "Onix",
+"number": "138/264 · SWSH8",
+"expected": [
+"swsh8-138"
+],
+"finish": "normal",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 1,
+"number": null,
+"total": null,
+"best": "si1-3",
+"conf": 0.36,
+"hit": false,
+"sharp": 0.5573656933193093,
+"foil": {
+"ratio": 5.682946628267222,
+"body": 0.04445686200265009,
+"border": 0.005208693980052674,
+"art": 0.029600729891616117,
+"edge": 0.013197095749146025,
+"guess": "reverse",
+"confident": true
+},
+"tilt": 0.8,
+"skew": 2.5,
+"found": true,
+"box": [
+0.126,
+0.138,
+0.841,
+0.818
+],
+"quad": [
+[
+0.128,
+0.143
+],
+[
+0.967,
+0.138
+],
+[
+0.912,
+0.956
+],
+[
+0.126,
+0.936
+]
+],
+"cardPct": 109,
+"ms": 5817.699999928474,
+"still": true
+},
+"ocr": {
+"top": "$az <) Onix »w110 9",
+"bottom": "weakness @ x 2_Loniiaiet oft us BRRA__g 6 EE ©2021 Pokemon / Nintendo / Creatures / GAME FREAK",
+"corner": "5  KEICHIRO ITO I GC S 2021 P / N PCRS CR"
+},
+"file": "14-onix-1.jpg",
+"corner": "14-onix-1-corner.jpg",
+"corner-right": "14-onix-1-right.jpg"
+},
+{
+"card": "Onix",
+"number": "138/264 · SWSH8",
+"expected": [
+"swsh8-138"
+],
+"finish": "normal",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 2,
+"number": null,
+"total": null,
+"best": null,
+"conf": null,
+"hit": false,
+"sharp": 0.6580546500525678,
+"foil": {
+"ratio": 4.684634234828093,
+"body": 0.046678303032751466,
+"border": 0.005288643278464395,
+"art": 0.02477535935808779,
+"edge": 0.013455935732459182,
+"guess": "reverse",
+"confident": true
+},
+"tilt": 1.3,
+"skew": 1.5,
+"found": true,
+"box": [
+0.125,
+0.134,
+0.843,
+0.822
+],
+"quad": [
+[
+0.129,
+0.134
+],
+[
+0.968,
+0.14
+],
+[
+0.911,
+0.956
+],
+[
+0.125,
+0.936
+]
+],
+"cardPct": 110,
+"ms": 6400.199999928474,
+"still": true
+},
+"ocr": {
+"top": "A ° : : oT PESFONIR #110 8) al ENS WN be Ae",
+"bottom": "weakness @ x2 { resistance retreat MX XK XX A La § oy rrp J - ] . wid WR, OC 0g Tin | ind GY G - - sp hag TE oy a] « eo ©2021 Pokemon / Nintendo / Creatures / GAME FREAK",
+"corner": "8  M KENCHIRO ITO I 3G SQI 2021 P / NI CL RNR"
+},
+"file": "14-onix-2.jpg",
+"corner": "14-onix-2-corner.jpg",
+"corner-right": "14-onix-2-right.jpg"
+},
+{
+"card": "Onix",
+"number": "138/264 · SWSH8",
+"expected": [
+"swsh8-138"
+],
+"finish": "normal",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 3,
+"number": null,
+"total": null,
+"best": "si1-3",
+"conf": 0.36,
+"hit": false,
+"sharp": 0.6597245735063995,
+"foil": {
+"ratio": 2.4717456478371624,
+"body": 0.04331497917348662,
+"border": 0.011020656903359122,
+"art": 0.02724026073718449,
+"edge": 0.030692285435577577,
+"guess": "reverse",
+"confident": false
+},
+"tilt": 1.2,
+"skew": 1.6,
+"found": true,
+"box": [
+0.114,
+0.135,
+0.853,
+0.821
+],
+"quad": [
+[
+0.114,
+0.135
+],
+[
+0.967,
+0.139
+],
+[
+0.912,
+0.956
+],
+[
+0.125,
+0.936
+]
+],
+"cardPct": 111,
+"ms": 6055.899999976158,
+"still": true
+},
+"ocr": {
+"top": "AE—— : dra sin p— 222) Onix » 1105) A LC a WL. A",
+"bottom": "weakness @ x2 { resistance retreat XX COR . > 3 ur SNS ’ G : . oR ag wr ey Fra ill a ©2021 Pokemon / Nintendo / Creatures / GAME FREAK",
+"corner": "8  M KEHCHIRO ITO I X SQU 02021 P / N CRN SBE RRS"
+},
+"file": "14-onix-3.jpg",
+"corner": "14-onix-3-corner.jpg",
+"corner-right": "14-onix-3-right.jpg"
+},
+{
+"card": "Onix",
+"number": "138/264 · SWSH8",
+"expected": [
+"swsh8-138"
+],
+"finish": "normal",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 4,
+"number": "2",
+"total": 648,
+"best": null,
+"conf": null,
+"hit": false,
+"sharp": 0.872252811290531,
+"foil": {
+"ratio": 1.9702527702555774,
+"body": 0.05676061982151005,
+"border": 0.029106435204912403,
+"art": 0.05734703459474313,
+"edge": 0.0055960714543605485,
+"guess": "reverse",
+"confident": false
+},
+"tilt": 1.7,
+"skew": 0.5,
+"found": true,
+"box": [
+0.134,
+0.125,
+0.833,
+0.829
+],
+"quad": [
+[
+0.149,
+0.125
+],
+[
+0.966,
+0.14
+],
+[
+0.908,
+0.955
+],
+[
+0.134,
+0.935
+]
+],
+"cardPct": 108,
+"ms": 7247.100000023842,
+"still": true
+},
+"ocr": {
+"top": "sasic) Onix w110 4 [TT ame. aay us oosmesunEEEEEEEEEESS WS 0 a]",
+"bottom": "lus. KEHCHIRO TC RE oe ly bores through the ground at 50 Ge a nd ©2021 Pokémon / Nintendo / Creatures / GAME FREAK",
+"corner": "1 4 1 3 0 38/2648 Ef 29 oe is ae M KEWCHIRO ITO I X SQ 02021 P / N REE RE"
+},
+"file": "14-onix-4.jpg",
+"corner": "14-onix-4-corner.jpg",
+"corner-right": "14-onix-4-right.jpg"
+},
+{
+"card": "Onix",
+"number": "103/236 · SM11",
+"expected": [
+"sm11-103"
+],
+"finish": "normal",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 0,
+"number": "103",
+"total": 236,
+"best": "sm11-103",
+"conf": 0.98,
+"hit": true,
+"sharp": 0.8782436874357177,
+"foil": {
+"ratio": 7.746193551353738,
+"body": 0.052080189393970376,
+"border": 0.005328651757817005,
+"art": 0.04127676788381184,
+"edge": 0.0067688425306376195,
+"guess": "reverse",
+"confident": true
+},
+"tilt": 1.8,
+"skew": 1.3,
+"found": true,
+"box": [
+0.105,
+0.149,
+0.849,
+0.817
+],
+"quad": [
+[
+0.105,
+0.149
+],
+[
+0.954,
+0.176
+],
+[
+0.913,
+0.966
+],
+[
+0.115,
+0.954
+]
+],
+"cardPct": 110,
+"ms": 3366.2000000476837,
+"still": true
+},
+"ocr": {
+"top": "pps Onix ad ¥ i 4 Salis w110 -",
+"bottom": "",
+"corner": "103/236  BY 8 M H A B 9 3/236 N"
+},
+"file": "15-onix-0.jpg",
+"corner": "15-onix-0-corner.jpg",
+"corner-right": "15-onix-0-right.jpg",
+"wide": "15-onix-0-wide.jpg"
+},
+{
+"card": "Onix",
+"number": "103/236 · SM11",
+"expected": [
+"sm11-103"
+],
+"finish": "normal",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 1,
+"number": "103",
+"total": 23,
+"best": "sm11-103",
+"conf": 0.7999999999999999,
+"hit": true,
+"sharp": 0.8836494823137837,
+"foil": {
+"ratio": 9.10594233462216,
+"body": 0.05055849326162856,
+"border": 0.005020315772115735,
+"art": 0.04571470592248001,
+"edge": 0.007726871530991268,
+"guess": "reverse",
+"confident": true
+},
+"tilt": 1.1,
+"skew": 0.8,
+"found": true,
+"box": [
+0.104,
+0.149,
+0.849,
+0.817
+],
+"quad": [
+[
+0.104,
+0.149
+],
+[
+0.953,
+0.156
+],
+[
+0.914,
+0.966
+],
+[
+0.11,
+0.951
+]
+],
+"cardPct": 110,
+"ms": 3950.600000023842,
+"still": true
+},
+"ocr": {
+"top": "sasic | Qnix a Po pe. Coil or 110 »",
+"bottom": "retreat XXX) Xx TP, i oo oA, Gite ha. i ae pr le Pr a, a hof foal yy",
+"corner": "103/23 w M H A B S103/ L"
+},
+"file": "15-onix-1.jpg",
+"corner": "15-onix-1-corner.jpg",
+"corner-right": "15-onix-1-right.jpg"
+},
+{
+"card": "Onix",
+"number": "103/236 · SM11",
+"expected": [
+"sm11-103"
+],
+"finish": "normal",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 2,
+"number": "103",
+"total": 236,
+"best": "sm11-103",
+"conf": 1,
+"hit": true,
+"sharp": 0.844175363665844,
+"foil": {
+"ratio": 8.674947145921156,
+"body": 0.06076120460013402,
+"border": 0.008076801047515946,
+"art": 0.07006582219532145,
+"edge": 0.04410336046527423,
+"guess": "reverse",
+"confident": true
+},
+"tilt": 1.3,
+"skew": 1.9,
+"found": true,
+"box": [
+0.104,
+0.147,
+0.817,
+0.831
+],
+"quad": [
+[
+0.104,
+0.147
+],
+[
+0.921,
+0.151
+],
+[
+0.891,
+0.978
+],
+[
+0.109,
+0.956
+]
+],
+"cardPct": 106,
+"ms": 3982.5,
+"still": true
+},
+"ocr": {
+"top": "se Onix 0 a110® fe Lo PT TY E———————— |",
+"bottom": "",
+"corner": "103/236 By nn M H A B G 32368 V"
+},
+"file": "15-onix-2.jpg",
+"corner": "15-onix-2-corner.jpg",
+"corner-right": "15-onix-2-right.jpg"
+},
+{
+"card": "Onix",
+"number": "103/236 · SM11",
+"expected": [
+"sm11-103"
+],
+"finish": "normal",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 3,
+"number": "103",
+"total": 236,
+"best": "sm11-103",
+"conf": 1,
+"hit": true,
+"sharp": 0.8824528804784924,
+"foil": {
+"ratio": 9.45894030017958,
+"body": 0.05190112781079399,
+"border": 0.005001730756979882,
+"art": 0.04731107262784472,
+"edge": 0.008416599663094451,
+"guess": "reverse",
+"confident": true
+},
+"tilt": 1.3,
+"skew": 0.6,
+"found": true,
+"box": [
+0.104,
+0.154,
+0.85,
+0.812
+],
+"quad": [
+[
+0.104,
+0.154
+],
+[
+0.954,
+0.164
+],
+[
+0.905,
+0.966
+],
+[
+0.108,
+0.949
+]
+],
+"cardPct": 110,
+"ms": 3218.8000000715256,
+"still": true
+},
+"ocr": {
+"top": "BASIC | Onix Le ~ FOC iad) 11 0 » im a",
+"bottom": "",
+"corner": "103/236 No nl M H A B"
+},
+"file": "15-onix-3.jpg",
+"corner": "15-onix-3-corner.jpg",
+"corner-right": "15-onix-3-right.jpg"
+},
+{
+"card": "Onix",
+"number": "103/236 · SM11",
+"expected": [
+"sm11-103"
+],
+"finish": "normal",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 4,
+"number": "103",
+"total": 236,
+"best": "sm11-103",
+"conf": 0.9636363636363636,
+"hit": true,
+"sharp": 0.8799759458120116,
+"foil": {
+"ratio": 2.6220780316374173,
+"body": 0.05321497616322718,
+"border": 0.024976821568364508,
+"art": 0.0654911751345362,
+"edge": 0.00549487373104247,
+"guess": "reverse",
+"confident": false
+},
+"tilt": 0.7,
+"skew": 1.9,
+"found": true,
+"box": [
+0.108,
+0.156,
+0.824,
+0.809
+],
+"quad": [
+[
+0.109,
+0.159
+],
+[
+0.932,
+0.156
+],
+[
+0.914,
+0.965
+],
+[
+0.108,
+0.948
+]
+],
+"cardPct": 107,
+"ms": 3871.399999976158,
+"still": true
+},
+"ocr": {
+"top": "samc] Onix ix LTT — Onix al",
+"bottom": "",
+"corner": "103/236 ij nl H A S 103/236 LL"
+},
+"file": "15-onix-4.jpg",
+"corner": "15-onix-4-corner.jpg",
+"corner-right": "15-onix-4-right.jpg"
+},
+{
+"card": "Meowstic",
+"number": "034/88 · POR",
+"expected": [
+"me03-034"
+],
+"finish": "reverse",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 0,
+"number": "0",
+"total": 347,
+"best": "me03-034",
+"conf": 0.9,
+"hit": true,
+"sharp": 0.7317079319399292,
+"foil": {
+"ratio": 6.312408306716887,
+"body": 0.06131188434115484,
+"border": 0.007938773410267391,
+"art": 0.05011277922011503,
+"edge": 0.010860595617154361,
+"guess": "reverse",
+"confident": true
+},
+"tilt": 0.4,
+"skew": 2.4,
+"found": true,
+"box": [
+0.09,
+0.144,
+0.84,
+0.815
+],
+"quad": [
+[
+0.09,
+0.152
+],
+[
+0.931,
+0.144
+],
+[
+0.897,
+0.959
+],
+[
+0.116,
+0.943
+]
+],
+"cardPct": 109,
+"ms": 8893.599999904633,
+"still": true
+},
+"ocr": {
+"top": ": Pac # po “eg STAGE : CN > eowSsti« 100 © Zo imme Y",
+"bottom": "ET ———————————— i110 s9Kannnu] \\ (POR of 0347 088L¥, i",
+"corner": "0  I//9K EEO EE 2026 PK / ND"
+},
+"file": "16-meowstic-0.jpg",
+"corner": "16-meowstic-0-corner.jpg",
+"corner-right": "16-meowstic-0-right.jpg",
+"wide": "16-meowstic-0-wide.jpg"
+},
+{
+"card": "Meowstic",
+"number": "034/88 · POR",
+"expected": [
+"me03-034"
+],
+"finish": "reverse",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 1,
+"number": "34",
+"total": 88,
+"best": "me03-034",
+"conf": 1,
+"hit": true,
+"sharp": 0.8348311773837735,
+"foil": {
+"ratio": 9.326202014496051,
+"body": 0.07029769517243804,
+"border": 0.005498095937653255,
+"art": 0.05127635340963434,
+"edge": 0.004884807142530565,
+"guess": "reverse",
+"confident": true
+},
+"tilt": 0,
+"skew": 2.6,
+"found": true,
+"box": [
+0.092,
+0.152,
+0.83,
+0.804
+],
+"quad": [
+[
+0.092,
+0.166
+],
+[
+0.922,
+0.152
+],
+[
+0.903,
+0.956
+],
+[
+0.122,
+0.943
+]
+],
+"cardPct": 108,
+"ms": 8479.300000071526,
+"still": true
+},
+"ocr": {
+"top": "STAGE] PE pe, or eowstic unl 2100 © » - on - ) aig v \"AR NSY ‘AERA : / \\",
+"bottom": "—————— C | &) — £ | A 5 : 0347088 }%) BAR Be mien Creatures GAME FREAK ; ©2026 Pokémon / Nintendo / Creatures / GAME FREAK % re ye : g",
+"corner": "3  /1/SK EEO"
+},
+"file": "16-meowstic-1.jpg",
+"corner": "16-meowstic-1-corner.jpg",
+"corner-right": "16-meowstic-1-right.jpg"
+},
+{
+"card": "Meowstic",
+"number": "034/88 · POR",
+"expected": [
+"me03-034"
+],
+"finish": "reverse",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 2,
+"number": "85",
+"total": 133,
+"best": "me03-034",
+"conf": 1,
+"hit": true,
+"sharp": 0.6915563097562474,
+"foil": {
+"ratio": 8.987147141936568,
+"body": 0.05263785826689499,
+"border": 0.0047272884694642275,
+"art": 0.04248483705745512,
+"edge": 0.06577091285007097,
+"guess": "reverse",
+"confident": true
+},
+"tilt": 0.2,
+"skew": 0.8,
+"found": true,
+"box": [
+0.101,
+0.143,
+0.823,
+0.821
+],
+"quad": [
+[
+0.101,
+0.145
+],
+[
+0.923,
+0.143
+],
+[
+0.903,
+0.963
+],
+[
+0.12,
+0.958
+]
+],
+"cardPct": 107,
+"ms": 6721.699999928474,
+"still": true
+},
+"ocr": {
+"top": ": eowSstic (] LJ 2)",
+"bottom": "RRC RRA RRERRRRRRIRETCART= RTT - Cl | &) paul xe ES B bof mrm 2 sels) (1 ay lillus¥Kannny] BT Hb —~— \\S : 3 J 03470881&2 : 82026 Pokémon / Nintendo / Creatures / GAME FREAK",
+"corner": "0347 0851 33  BC FRI TEE C F 0347 0881 82026 P / NIN"
+},
+"file": "16-meowstic-2.jpg",
+"corner": "16-meowstic-2-corner.jpg",
+"corner-right": "16-meowstic-2-right.jpg"
+},
+{
+"card": "Meowstic",
+"number": "034/88 · POR",
+"expected": [
+"me03-034"
+],
+"finish": "reverse",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 3,
+"number": "3",
+"total": 55,
+"best": null,
+"conf": null,
+"hit": false,
+"sharp": 0.6695425770145385,
+"foil": {
+"ratio": 2.379789339091904,
+"body": 0.05982947828832671,
+"border": 0.023693532249356282,
+"art": 0.0563856154524483,
+"edge": 0.006125209832442964,
+"guess": "reverse",
+"confident": false
+},
+"tilt": 0.3,
+"skew": 1.1,
+"found": true,
+"box": [
+0.111,
+0.143,
+0.819,
+0.822
+],
+"quad": [
+[
+0.111,
+0.145
+],
+[
+0.931,
+0.143
+],
+[
+0.898,
+0.965
+],
+[
+0.132,
+0.957
+]
+],
+"cardPct": 106,
+"ms": 5376.100000023842,
+"still": true
+},
+"ocr": {
+"top": "ig owe 2.1000",
+"bottom": "0) I £) pe 2 x a |] 2 5¢ 9 ] K A | llusYKannnuj el phan Ff rnal ' 034708819] ©2026 Pokémon / Nintendo / Creatures / GAME FREAK",
+"corner": "00034705516  TIRSANEREIR ER ME I/YK RA PELE A J0 J QPOR F327 0881 82026 P / NI"
+},
+"file": "16-meowstic-3.jpg",
+"corner": "16-meowstic-3-corner.jpg",
+"corner-right": "16-meowstic-3-right.jpg"
+},
+{
+"card": "Meowstic",
+"number": "034/88 · POR",
+"expected": [
+"me03-034"
+],
+"finish": "reverse",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 4,
+"number": "34",
+"total": 88,
+"best": "me03-034",
+"conf": 1,
+"hit": true,
+"sharp": 0.8347954037585815,
+"foil": {
+"ratio": 10.75288872268959,
+"body": 0.06883671258508715,
+"border": 0.005134401268587537,
+"art": 0.05520964549875805,
+"edge": 0.005948302079978091,
+"guess": "reverse",
+"confident": true
+},
+"tilt": -1.3,
+"skew": 0.2,
+"found": true,
+"box": [
+0.093,
+0.153,
+0.837,
+0.803
+],
+"quad": [
+[
+0.093,
+0.166
+],
+[
+0.93,
+0.153
+],
+[
+0.922,
+0.942
+],
+[
+0.125,
+0.956
+]
+],
+"cardPct": 109,
+"ms": 3899.5,
+"still": true
+},
+"ocr": {
+"top": "pe owstic uid 20100 © RY ——— sd 1 |",
+"bottom": "",
+"corner": "// 0327 085  I19K POR 03470881"
+},
+"file": "16-meowstic-4.jpg",
+"corner": "16-meowstic-4-corner.jpg",
+"corner-right": "16-meowstic-4-right.jpg"
+},
+{
+"card": "Meowstic (JP)",
+"number": "033/80 · M3",
+"expected": [
+"ja:M3-033"
+],
+"finish": "normal",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 0,
+"number": "33",
+"total": 80,
+"best": "ja:M3-033",
+"conf": 0.45,
+"hit": false,
+"sharp": 0.8008198635815811,
+"foil": {
+"ratio": 1.0669601342672694,
+"body": 0.0602488734585206,
+"border": 0.07073822722325541,
+"art": 0.07547486841595322,
+"edge": 0.0057205099464279815,
+"guess": "normal",
+"confident": false
+},
+"tilt": 1.7,
+"skew": 1.8,
+"found": true,
+"box": [
+0.155,
+0.141,
+0.812,
+0.797
+],
+"quad": [
+[
+0.167,
+0.141
+],
+[
+0.968,
+0.149
+],
+[
+0.907,
+0.938
+],
+[
+0.155,
+0.914
+]
+],
+"cardPct": 106,
+"ms": 5451.5,
+"still": true
+},
+"ocr": {
+"top": "= —vA=0A | 7100®",
+"bottom": "A x2 | mun 5-30 ed Cus x 4 pe . FR soa Bs PIE i ‘ A : - Epa. L Sita J IN 033/0 14 $a 4 ©2026 Pokémon/Nintendo/Creatures/ GAME FREAK",
+"corner": "4 033/080 LIE 29 K IEW 033/080 UM 82026 P/N CL EE ER"
+},
+"file": "17-meowstic-jp-0.jpg",
+"corner": "17-meowstic-jp-0-corner.jpg",
+"corner-right": "17-meowstic-jp-0-right.jpg",
+"wide": "17-meowstic-jp-0-wide.jpg"
+},
+{
+"card": "Meowstic (JP)",
+"number": "033/80 · M3",
+"expected": [
+"ja:M3-033"
+],
+"finish": "normal",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 1,
+"number": "33",
+"total": 80,
+"best": "ja:M3-033",
+"conf": 0.45,
+"hit": false,
+"sharp": 0.8782956215080101,
+"foil": {
+"ratio": 5.7442193369013745,
+"body": 0.059468004480630415,
+"border": 0.0061619335486885534,
+"art": 0.0353954978430781,
+"edge": 0.005891915725983689,
+"guess": "reverse",
+"confident": true
+},
+"tilt": 1.3,
+"skew": 3.1,
+"found": true,
+"box": [
+0.145,
+0.135,
+0.818,
+0.795
+],
+"quad": [
+[
+0.154,
+0.137
+],
+[
+0.963,
+0.135
+],
+[
+0.914,
+0.93
+],
+[
+0.145,
+0.902
+]
+],
+"cardPct": 106,
+"ms": 7400.600000023842,
+"still": true
+},
+"ocr": {
+"top": "",
+"bottom": ". - - —— — “a re | An ( a £™ FE —— E ————— a, Kc . f Es oe — A — . of * YN) 033/¢ rd a ey HN ©2026 Pokémon/Nintendo/Creatures/ GAME FREAK.",
+"corner": "1 033/080 0 Ll LE BE A TT TT I F JA J K I CW 033/080 02026 P/NN"
+},
+"file": "17-meowstic-jp-1.jpg",
+"corner": "17-meowstic-jp-1-corner.jpg",
+"corner-right": "17-meowstic-jp-1-right.jpg"
+},
+{
+"card": "Meowstic (JP)",
+"number": "033/80 · M3",
+"expected": [
+"ja:M3-033"
+],
+"finish": "normal",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 2,
+"number": "33",
+"total": 80,
+"best": "ja:M3-033",
+"conf": 1,
+"hit": true,
+"sharp": 0.7629172243196174,
+"foil": {
+"ratio": 1.2851080501023435,
+"body": 0.056363212513756575,
+"border": 0.03246953902710242,
+"art": 0.04172686598684154,
+"edge": 0.025381235124970914,
+"guess": "normal",
+"confident": false
+},
+"tilt": 1.5,
+"skew": 1.8,
+"found": true,
+"box": [
+0.137,
+0.122,
+0.805,
+0.815
+],
+"quad": [
+[
+0.164,
+0.122
+],
+[
+0.942,
+0.127
+],
+[
+0.908,
+0.937
+],
+[
+0.137,
+0.914
+]
+],
+"cardPct": 105,
+"ms": 5279.299999952316,
+"still": true
+},
+"ocr": {
+"top": "ses. ceil Tn",
+"bottom": "ete e — bo te — — ME - aad 2 - | A nw . re ] Eman ( a $e * ee os Ap i ~~ . dh Red M3 | D{ Tvs . Bb YA “2 ©2026 Pokemon/Nintendo/Creatures/ GAME FREAK. ae 3 os",
+"corner": "033/080  K ICR 033/080 A 02026 P/N"
+},
+"file": "17-meowstic-jp-2.jpg",
+"corner": "17-meowstic-jp-2-corner.jpg",
+"corner-right": "17-meowstic-jp-2-right.jpg"
+},
+{
+"card": "Meowstic (JP)",
+"number": "033/80 · M3",
+"expected": [
+"ja:M3-033"
+],
+"finish": "normal",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 3,
+"number": null,
+"total": null,
+"best": null,
+"conf": null,
+"hit": false,
+"sharp": 0.8267350290139869,
+"foil": {
+"ratio": 0.6483886803489578,
+"body": 0.06484232794689243,
+"border": 0.11311369318680117,
+"art": 0.07334163825478691,
+"edge": 0.01356797190838992,
+"guess": "normal",
+"confident": false
+},
+"tilt": 0.4,
+"skew": 1.1,
+"found": true,
+"box": [
+0.16,
+0.139,
+0.799,
+0.785
+],
+"quad": [
+[
+0.168,
+0.141
+],
+[
+0.959,
+0.139
+],
+[
+0.91,
+0.924
+],
+[
+0.16,
+0.915
+]
+],
+"cardPct": 104,
+"ms": 7523.900000095367,
+"still": true
+},
+"ocr": {
+"top": "= Zv2=5Z207.100®",
+"bottom": "ER TE Ca + rena - . RE —————————————————— re | \" in ( Bo Le \\ y Ce cyl — op. pS . (n3 ge yr RE ©2026 Pokémon/Nintendo/Creatures/ GAME FREAK. POT a",
+"corner": "0330808 4 So Hew ip ql 5 02026 P/N REL SE SR PN"
+},
+"file": "17-meowstic-jp-3.jpg",
+"corner": "17-meowstic-jp-3-corner.jpg",
+"corner-right": "17-meowstic-jp-3-right.jpg"
+},
+{
+"card": "Meowstic (JP)",
+"number": "033/80 · M3",
+"expected": [
+"ja:M3-033"
+],
+"finish": "normal",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 4,
+"number": "33",
+"total": 80,
+"best": "ja:M3-033",
+"conf": 1,
+"hit": true,
+"sharp": 0.7522293580236181,
+"foil": {
+"ratio": 0.6647997296074158,
+"body": 0.05241656871959404,
+"border": 0.10057588817690245,
+"art": 0.06686282326503044,
+"edge": 0.01247924459725025,
+"guess": "normal",
+"confident": false
+},
+"tilt": 1.5,
+"skew": 1.8,
+"found": true,
+"box": [
+0.143,
+0.122,
+0.798,
+0.806
+],
+"quad": [
+[
+0.178,
+0.122
+],
+[
+0.942,
+0.127
+],
+[
+0.918,
+0.928
+],
+[
+0.143,
+0.905
+]
+],
+"cardPct": 104,
+"ms": 6643.900000095367,
+"still": true
+},
+"ocr": {
+"top": "CrA=IZ 0.1008 ales | . ~ CT e————ip i. Siittity |",
+"bottom": "— » MIR igh p gh D LE ~~ £3 PP ———————————————— RRR EE, g : SW . ed i » | m3 | ) SPA go i ANC ©2026 Pokémon/Nintendo/Creatures/ GAME FREAK.",
+"corner": "033/080 0 5 L mE I 8 J TN 03/0 C 02026 P/N"
+},
+"file": "17-meowstic-jp-4.jpg",
+"corner": "17-meowstic-jp-4-corner.jpg",
+"corner-right": "17-meowstic-jp-4-right.jpg"
+},
+{
+"card": "Water Energy",
+"number": "003/16 · MEE",
+"expected": [
+"mee-003"
+],
+"finish": "normal",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 0,
+"number": "20",
+"total": 285,
+"best": null,
+"conf": null,
+"hit": false,
+"sharp": 0.3549557122773203,
+"foil": {
+"ratio": 1.967937058960816,
+"body": 0.04970403824249953,
+"border": 0.0056440626922759475,
+"art": 0.011107160135227993,
+"edge": 0.005641863490498772,
+"guess": "reverse",
+"confident": false
+},
+"tilt": 1.5,
+"skew": 1.4,
+"found": true,
+"box": [
+0.11,
+0.119,
+0.821,
+0.8
+],
+"quad": [
+[
+0.11,
+0.119
+],
+[
+0.931,
+0.128
+],
+[
+0.889,
+0.919
+],
+[
+0.125,
+0.898
+]
+],
+"cardPct": 107,
+"ms": 6253.599999904633,
+"still": true
+},
+"ocr": {
+"top": "PI—— EE a 'Racic & Enerov «",
+"bottom": "as - | . S [mT WR ccc . MO 1 / Nintendo / Cre atures / GA",
+"corner": "020285 / EE LL LJ A J PC IRA LJ"
+},
+"file": "18-water-energy-0.jpg",
+"corner": "18-water-energy-0-corner.jpg",
+"corner-right": "18-water-energy-0-right.jpg",
+"wide": "18-water-energy-0-wide.jpg"
+},
+{
+"card": "Water Energy",
+"number": "003/16 · MEE",
+"expected": [
+"mee-003"
+],
+"finish": "normal",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 1,
+"number": null,
+"total": null,
+"best": null,
+"conf": null,
+"hit": false,
+"sharp": 0.3474240279458258,
+"foil": {
+"ratio": 0.233141493818534,
+"body": 0.02921206895669479,
+"border": 0.044807619967564286,
+"art": 0.010446515453691109,
+"edge": 0.006104074110851582,
+"guess": "normal",
+"confident": true
+},
+"tilt": 2.7,
+"skew": 0.9,
+"found": true,
+"box": [
+0.113,
+0.118,
+0.8,
+0.807
+],
+"quad": [
+[
+0.113,
+0.118
+],
+[
+0.913,
+0.141
+],
+[
+0.881,
+0.925
+],
+[
+0.12,
+0.894
+]
+],
+"cardPct": 104,
+"ms": 6542.299999952316,
+"still": true
+},
+"ocr": {
+"top": "ra— Len ENERGY. \"Racic & Energy LS",
+"bottom": "| ra ~~ » — en ee MEE ev ) Nintendo / Creatures | GAM",
+"corner": "BR MEE I BE P / N"
+},
+"file": "18-water-energy-1.jpg",
+"corner": "18-water-energy-1-corner.jpg",
+"corner-right": "18-water-energy-1-right.jpg"
+},
+{
+"card": "Water Energy",
+"number": "003/16 · MEE",
+"expected": [
+"mee-003"
+],
+"finish": "normal",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 2,
+"number": null,
+"total": null,
+"best": null,
+"conf": null,
+"hit": false,
+"sharp": 0.35401339351469,
+"foil": {
+"ratio": 0.3245211369857648,
+"body": 0.03015452790036165,
+"border": 0.032562320192679364,
+"art": 0.010567161171822836,
+"edge": 0.04250502380688128,
+"guess": "normal",
+"confident": false
+},
+"tilt": 1.5,
+"skew": 3.1,
+"found": true,
+"box": [
+0.112,
+0.119,
+0.793,
+0.805
+],
+"quad": [
+[
+0.112,
+0.119
+],
+[
+0.906,
+0.119
+],
+[
+0.874,
+0.924
+],
+[
+0.123,
+0.895
+]
+],
+"cardPct": 103,
+"ms": 5157.100000023842,
+"still": true
+},
+"ocr": {
+"top": "\"RA cir && Fnevov -",
+"bottom": "» MEE ex Wo >",
+"corner": "77  J MEE"
+},
+"file": "18-water-energy-2.jpg",
+"corner": "18-water-energy-2-corner.jpg",
+"corner-right": "18-water-energy-2-right.jpg"
+},
+{
+"card": "Water Energy",
+"number": "003/16 · MEE",
+"expected": [
+"mee-003"
+],
+"finish": "normal",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 3,
+"number": null,
+"total": null,
+"best": null,
+"conf": null,
+"hit": false,
+"sharp": 0.3425324942746602,
+"foil": {
+"ratio": 0.19036839042589052,
+"body": 0.029234845446132054,
+"border": 0.05543579250755899,
+"art": 0.010553222591647647,
+"edge": 0.005632347809019906,
+"guess": "normal",
+"confident": true
+},
+"tilt": 1.9,
+"skew": 0.4,
+"found": true,
+"box": [
+0.113,
+0.12,
+0.8,
+0.805
+],
+"quad": [
+[
+0.113,
+0.12
+],
+[
+0.913,
+0.141
+],
+[
+0.878,
+0.925
+],
+[
+0.126,
+0.909
+]
+],
+"cardPct": 104,
+"ms": 4784.199999928474,
+"still": true
+},
+"ocr": {
+"top": "Basic & Energy LY",
+"bottom": "| | y - MEE en IIR rr < okémo / Ninte do / Creatures / GA AE | A Do sciatic : i SE -",
+"corner": "X C 02025 P / N"
+},
+"file": "18-water-energy-3.jpg",
+"corner": "18-water-energy-3-corner.jpg",
+"corner-right": "18-water-energy-3-right.jpg"
+},
+{
+"card": "Water Energy",
+"number": "003/16 · MEE",
+"expected": [
+"mee-003"
+],
+"finish": "normal",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 4,
+"number": null,
+"total": null,
+"best": null,
+"conf": null,
+"hit": false,
+"sharp": 0.3394841334804278,
+"foil": {
+"ratio": 0.1958869552026189,
+"body": 0.0301696724316256,
+"border": 0.053802825186692604,
+"art": 0.010539271607119989,
+"edge": 0.00578021177406361,
+"guess": "normal",
+"confident": true
+},
+"tilt": 2.2,
+"skew": 0.1,
+"found": true,
+"box": [
+0.112,
+0.119,
+0.794,
+0.8
+],
+"quad": [
+[
+0.112,
+0.119
+],
+[
+0.906,
+0.141
+],
+[
+0.884,
+0.919
+],
+[
+0.123,
+0.897
+]
+],
+"cardPct": 103,
+"ms": 7301.300000071526,
+"still": true
+},
+"ocr": {
+"top": "Pr— Len ENERGY Racic € Energy LS",
+"bottom": "—_— po. ». wn S MEE en . nO TN Coy pe Ly A f |",
+"corner": "2028 /  TO TT I LC LL EE / N RRC 7 MON /NNN"
+},
+"file": "18-water-energy-4.jpg",
+"corner": "18-water-energy-4-corner.jpg",
+"corner-right": "18-water-energy-4-right.jpg"
+},
+{
+"card": "Spearow (JP)",
+"number": "034/48 · PMCG2",
+"expected": [
+"ja:PMCG2-034"
+],
+"finish": "normal",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 0,
+"number": "21",
+"total": null,
+"best": null,
+"conf": null,
+"hit": false,
+"sharp": 1.036881222002082,
+"foil": {
+"ratio": 0.9379412580161928,
+"body": 0.011632715748948178,
+"border": 0.011807428240806831,
+"art": 0.01107467409811828,
+"edge": 0.008911541520898379,
+"guess": "normal",
+"confident": false
+},
+"tilt": 1.3,
+"skew": 0.7,
+"found": true,
+"box": [
+0.117,
+0.116,
+0.781,
+0.787
+],
+"quad": [
+[
+0.134,
+0.116
+],
+[
+0.898,
+0.125
+],
+[
+0.872,
+0.903
+],
+[
+0.117,
+0.887
+]
+],
+"cardPct": 102,
+"ms": 7439.100000023842,
+"still": true
+},
+"ocr": {
+"top": "F —AAX wiz HP50 x)",
+"bottom": "| Blo. FEEL 2 BR FOLDER LESS & TSO, B EMH 9x-Y -30 Tus Mirs uni Afita No. 021 LJ EE 5 RENE Te RT BE aE",
+"corner": "9  8 ERN I TT NET"
+},
+"file": "19-spearow-jp-0.jpg",
+"corner": "19-spearow-jp-0-corner.jpg",
+"corner-right": "19-spearow-jp-0-right.jpg",
+"wide": "19-spearow-jp-0-wide.jpg"
+},
+{
+"card": "Spearow (JP)",
+"number": "034/48 · PMCG2",
+"expected": [
+"ja:PMCG2-034"
+],
+"finish": "normal",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 1,
+"number": null,
+"total": null,
+"best": null,
+"conf": null,
+"hit": false,
+"sharp": 1.0189010597050145,
+"foil": {
+"ratio": 1.173925431379149,
+"body": 0.011040743972041737,
+"border": 0.00886893429221583,
+"art": 0.010411467514862795,
+"edge": 0.019514937577816915,
+"guess": "normal",
+"confident": false
+},
+"tilt": 0.7,
+"skew": 1.8,
+"found": true,
+"box": [
+0.112,
+0.131,
+0.8,
+0.77
+],
+"quad": [
+[
+0.122,
+0.133
+],
+[
+0.912,
+0.131
+],
+[
+0.87,
+0.902
+],
+[
+0.112,
+0.886
+]
+],
+"cardPct": 104,
+"ms": 6614.300000071526,
+"still": true
+},
+"ocr": {
+"top": ", py 9 § wa HP50 AY",
+"bottom": "Heo BW/llaZ2 ia LD) 7 5 1, AOLDALERES & ] TChl, BP ERAN yxy 30 Hus Mirsuhip Astro No.021",
+"corner": "/  B EHLH IY A RR"
+},
+"file": "19-spearow-jp-1.jpg",
+"corner": "19-spearow-jp-1-corner.jpg",
+"corner-right": "19-spearow-jp-1-right.jpg"
+},
+{
+"card": "Spearow (JP)",
+"number": "034/48 · PMCG2",
+"expected": [
+"ja:PMCG2-034"
+],
+"finish": "normal",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 2,
+"number": "21",
+"total": null,
+"best": null,
+"conf": null,
+"hit": false,
+"sharp": 0.9775536555688834,
+"foil": {
+"ratio": 0.8613789600644698,
+"body": 0.010727094747723211,
+"border": 0.012523930937833912,
+"art": 0.010787850607150614,
+"edge": 0.012295780139119798,
+"guess": "normal",
+"confident": false
+},
+"tilt": 1.5,
+"skew": 0.2,
+"found": true,
+"box": [
+0.114,
+0.113,
+0.797,
+0.788
+],
+"quad": [
+[
+0.141,
+0.113
+],
+[
+0.91,
+0.127
+],
+[
+0.87,
+0.901
+],
+[
+0.114,
+0.886
+]
+],
+"cardPct": 104,
+"ms": 5427.100000023842,
+"still": true
+},
+"ocr": {
+"top": "y, guy wn HP50 A",
+"bottom": "Bd. #FHEEDIELD 7) 5 1%, AOLDA LEED & TTDOLY B EHH sx-v 30 Hus. Mitsuhiro Arita No O21 o",
+"corner": "7  BW ERAN Y HIU3 MS A"
+},
+"file": "19-spearow-jp-2.jpg",
+"corner": "19-spearow-jp-2-corner.jpg",
+"corner-right": "19-spearow-jp-2-right.jpg"
+},
+{
+"card": "Spearow (JP)",
+"number": "034/48 · PMCG2",
+"expected": [
+"ja:PMCG2-034"
+],
+"finish": "normal",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 3,
+"number": "21",
+"total": null,
+"best": null,
+"conf": null,
+"hit": false,
+"sharp": 0.9375101774112455,
+"foil": {
+"ratio": 1.1493232714047017,
+"body": 0.010488431632296506,
+"border": 0.00861460278639042,
+"art": 0.009900963456306297,
+"edge": 0.01564606271318122,
+"guess": "normal",
+"confident": false
+},
+"tilt": 1.1,
+"skew": 0.9,
+"found": true,
+"box": [
+0.114,
+0.126,
+0.797,
+0.776
+],
+"quad": [
+[
+0.124,
+0.126
+],
+[
+0.911,
+0.132
+],
+[
+0.871,
+0.903
+],
+[
+0.114,
+0.888
+]
+],
+"cardPct": 104,
+"ms": 7281.399999976158,
+"still": true
+},
+"ocr": {
+"top": "y, july & § 4 wi HP50 9",
+"bottom": "Hee W/ lla 2a LV) 7 BR AOLDALEFES & \\ TChl\\, § EHH xv -30 Mus Mirsonio Arita No. 021 L Se Lee EE",
+"corner": "8  B EHRH TC RE"
+},
+"file": "19-spearow-jp-3.jpg",
+"corner": "19-spearow-jp-3-corner.jpg",
+"corner-right": "19-spearow-jp-3-right.jpg"
+},
+{
+"card": "Spearow (JP)",
+"number": "034/48 · PMCG2",
+"expected": [
+"ja:PMCG2-034"
+],
+"finish": "normal",
+"lang": "en",
+"conditions": {
+"lighting": "overhead",
+"rig": "jig",
+"note": "",
+"endNote": ""
+},
+"build": "5c826c3",
+"read": {
+"i": 4,
+"number": "21",
+"total": null,
+"best": null,
+"conf": null,
+"hit": false,
+"sharp": 0.9695617296069452,
+"foil": {
+"ratio": 1.0123751414065174,
+"body": 0.010570891213261336,
+"border": 0.009869849755057327,
+"art": 0.009991990541437243,
+"edge": 0.013586252374692315,
+"guess": "normal",
+"confident": false
+},
+"tilt": 0.8,
+"skew": 1.7,
+"found": true,
+"box": [
+0.111,
+0.126,
+0.799,
+0.776
+],
+"quad": [
+[
+0.122,
+0.127
+],
+[
+0.91,
+0.126
+],
+[
+0.871,
+0.902
+],
+[
+0.111,
+0.887
+]
+],
+"cardPct": 104,
+"ms": 5215.600000023842,
+"still": true
+},
+"ocr": {
+"top": "AAAX wn HP50 #9",
+"bottom": "Bo. BIE 2XELVD ol, 5 FOLD LESS & TChl\\, Bg EH Ix-y -30 Hus Misuhiro Ana No 021 [)",
+"corner": "3  BE EE A"
+},
+"file": "19-spearow-jp-4.jpg",
+"corner": "19-spearow-jp-4-corner.jpg",
+"corner-right": "19-spearow-jp-4-right.jpg"
+}
+]
