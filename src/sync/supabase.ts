@@ -3,6 +3,7 @@ import { create } from 'zustand'
 import { db, getMeta, setMeta } from '../data/db'
 import { useSettings } from '../store/settings'
 import type { Artist, BinderPage, OwnedCard } from '../data/types'
+import type { BenchCard } from '../data/bench'
 
 let client: SupabaseClient | null = null
 let clientKey = ''
@@ -36,8 +37,10 @@ export async function initAuth() {
   if (!sb) { useAuth.setState({ ready: true }); return }
   const { data } = await sb.auth.getSession()
   useAuth.getState().setSession(data.session)
+  restoreDeck(data.session)
   sb.auth.onAuthStateChange((_e, session) => {
     useAuth.getState().setSession(session)
+    restoreDeck(session)
     if (session) void startSync()
   })
   if (data.session) void startSync()
@@ -54,6 +57,17 @@ export async function signIn(email: string, password: string) {
   }
 }
 export async function signOut() { await supabase()?.auth.signOut() }
+
+/** The bench deck lives in local storage; a copy in the account's user metadata survives a cleared browser. */
+export async function backupDeck(cards: BenchCard[] | null) {
+  const sb = supabase()
+  if (!sb || !useAuth.getState().session) return
+  try { await sb.auth.updateUser({ data: { benchCards: cards } }) } catch { /* next edit tries again */ }
+}
+function restoreDeck(session: Session | null) {
+  const cards = session?.user.user_metadata?.benchCards as BenchCard[] | undefined
+  if (Array.isArray(cards) && cards.length && useSettings.getState().benchCards == null) useSettings.getState().set({ benchCards: cards })
+}
 
 // ---------- sync ----------
 

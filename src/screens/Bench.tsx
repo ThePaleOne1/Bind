@@ -14,7 +14,8 @@ import { finishesOf, FINISH_LABEL } from '../data/finish'
 import type { Finish } from '../data/types'
 import { useSettings } from '../store/settings'
 import { getMeta, setMeta, db } from '../data/db'
-import { sendCompanion, companionConnected } from '../sync/companion'
+import { sendCompanion, companionPeers, onCompanion } from '../sync/companion'
+import { backupDeck } from '../sync/supabase'
 import { baseReport, logEvent } from '../utils/perfLog'
 import { BUILD } from '../pwa'
 import { Segmented, Sheet, toast } from '../components/ui'
@@ -133,6 +134,9 @@ export default function Bench() {
     setMeta(DRAFT_KEY, d).catch(() => {})
   }
   const clearDraft = () => { db.meta.delete(DRAFT_KEY).catch(() => {}) }
+  // The Desk says when it has saved the file; only then is the run safe to drop here.
+  useEffect(() => onCompanion((m) => { if (m.type === 'report-ack' && m.report?.id === sessionId.current) { clearDraft(); setSentNote(null); toast('The Desk has saved this bench') } }), [])
+  const saveDeck = (next: BenchCard[]) => { setSettings({ benchCards: next }); void backupDeck(next) }
 
   useEffect(() => {
     let alive = true
@@ -260,7 +264,7 @@ export default function Bench() {
     try {
       const text = report()
       const images = crops.current
-      if (!companionConnected()) {
+      if (companionPeers() === 0) {
         const file = new File([JSON.stringify({ ...text, cropImages: images })], `bind-bench-${sessionId.current}.json`, { type: 'application/json' })
         const n = navigator as any
         let how = ''
@@ -285,16 +289,15 @@ export default function Bench() {
         setSentNote(`Sending crops ${k + 1}/${images.length}`)
         await new Promise((r) => setTimeout(r, 200))
       }
-      setSentNote(null)
-      if (ok) clearDraft()
-      toast(ok ? `Sent to Desk: ${runs.length} cards, ${sent}/${images.length} crops` : 'Could not reach the Desk: the run is kept here')
+      setSentNote(ok ? 'Waiting for the Desk to confirm' : null)
+      toast(ok ? `Sent to Desk: ${runs.length} cards, ${sent}/${images.length} crops. The run stays here until the Desk confirms.` : 'Could not reach the Desk: the run is kept here')
     } finally { setSending(false) }
   }
 
   // ---- deck editing ----
   const removeCard = (i: number) => {
     const next = deck.filter((_, k) => k !== i)
-    setSettings({ benchCards: next })
+    saveDeck(next)
     setRuns((l) => l.filter((r) => r.index !== i).map((r) => (r.index > i ? { ...r, index: r.index - 1 } : r)))
     if (idx >= next.length) setIdx(Math.max(0, next.length - 1))
   }
@@ -308,12 +311,12 @@ export default function Bench() {
   }
   const addPending = () => {
     if (!pending) return
-    setSettings({ benchCards: [...deck, { name: pending.name, number: pending.number, expected: [pending.id], finish: pending.finish, ...(pending.lang ? { lang: pending.lang } : {}) }] })
+    saveDeck([...deck, { name: pending.name, number: pending.number, expected: [pending.id], finish: pending.finish, ...(pending.lang ? { lang: pending.lang } : {}) }])
     setPending(null)
   }
   const addUnlisted = () => {
     if (!unlisted || !unlisted.name.trim()) return
-    setSettings({ benchCards: [...deck, { name: `${unlisted.name.trim()}${unlisted.ja ? ' (JP)' : ''}`, number: unlisted.number.trim() || '—', expected: [], finish: unlisted.finish, note: 'not in the catalogue', ...(unlisted.ja ? { lang: 'ja' as const } : {}) }] })
+    saveDeck([...deck, { name: `${unlisted.name.trim()}${unlisted.ja ? ' (JP)' : ''}`, number: unlisted.number.trim() || '—', expected: [], finish: unlisted.finish, note: 'not in the catalogue', ...(unlisted.ja ? { lang: 'ja' as const } : {}) }])
     setUnlisted(null)
   }
   const resetDeck = () => { setSettings({ benchCards: null }); setRuns([]); setIdx(0); clearDraft() }
@@ -379,7 +382,7 @@ export default function Bench() {
         ) : (
           <button className="scan__go" onClick={scan} disabled={busy || !!camError || !card} aria-label="Scan this card"><Camera size={18} strokeWidth={3} /><span>{busy ? `Reading ${progress}/${BENCH_ATTEMPTS}` : `Scan ×${BENCH_ATTEMPTS}`}</span></button>
         )}
-        <button className="btn btn--sm" style={{ background: 'rgba(7,20,17,.8)', color: 'var(--text)' }} onClick={send} disabled={sending || done === 0}>{companionConnected() ? <Send size={14} /> : <Share2 size={14} />} {sending ? 'Sending' : 'Send to Desk'}</button>
+        <button className="btn btn--sm" style={{ background: 'rgba(7,20,17,.8)', color: 'var(--text)' }} onClick={send} disabled={sending || done === 0}>{companionPeers() > 0 ? <Send size={14} /> : <Share2 size={14} />} {sending ? 'Sending' : 'Send to Desk'}</button>
       </div>
 
       {/* Deck editor */}

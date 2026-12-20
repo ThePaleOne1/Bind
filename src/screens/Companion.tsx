@@ -7,7 +7,7 @@ import { db } from '../data/db'
 import type { CardRecord, ScanEvent } from '../data/types'
 import { getCard, tcgplayerUrl } from '../api/tcgdex'
 import { useSettings } from '../store/settings'
-import { onCompanion, companionConnected, type CompanionMessage } from '../sync/companion'
+import { onCompanion, onCompanionState, companionConnected, companionPeers, sendCompanion, type CompanionMessage } from '../sync/companion'
 import { useAuth } from '../sync/supabase'
 import { artofpkmUrl } from '../utils/links'
 import { fmtAud } from '../utils/price'
@@ -25,6 +25,8 @@ export default function Companion() {
   const [live, setLive] = useState<ScanEvent[]>([])
   const [hero, setHero] = useState<{ ev: ScanEvent; card: CardRecord | null } | null>(null)
   const [blocked, setBlocked] = useState<string | null>(null)
+  const [link, setLink] = useState({ joined: false, peers: 0 })
+  useEffect(() => { const up = () => setLink({ joined: companionConnected(), peers: companionPeers() }); up(); return onCompanionState(up) }, [session])
   const recent = useLiveQuery(() => db.scans.orderBy('at').reverse().limit(40).toArray(), [])
   const openedRef = useRef<Set<string>>(new Set())
   // Diagnostic reports from the phone: text and images arrive as two messages; saved
@@ -42,6 +44,7 @@ export default function Companion() {
     a.click()
     setTimeout(() => URL.revokeObjectURL(a.href), 10000)
     p.saved = true
+    void sendCompanion({ type: 'report-ack', report: { id } })   // the phone keeps its copy until it hears this
   }
   const handleReport = (m: CompanionMessage) => {
     const r = m.report
@@ -98,7 +101,7 @@ export default function Companion() {
 
   const items = live.length ? live : (recent ?? [])
   const heroEv = hero?.ev ?? items[0]
-  const connected = !!session && companionConnected()
+  const connected = !!session && link.joined && link.peers > 0
 
   return (
     <div className="screen">
@@ -106,7 +109,7 @@ export default function Companion() {
         <div className="row" style={{ gap: 8 }}>
           <button className="btn btn--sm btn--ghost" onClick={() => nav('/corpus')} title="Bench corpus: mark where the card's corners really are"><Layers size={14} /> Corpus</button>
           <span className={`chip ${connected ? 'chip--collecting' : 'chip--outline'}`} style={{ height: 32 }}>
-            {connected ? <Wifi size={14} /> : <WifiOff size={14} />} {connected ? 'Linked' : session ? 'Linking' : 'Local'}
+            {connected ? <Wifi size={14} /> : <WifiOff size={14} />} {connected ? 'Linked' : session ? (link.joined ? 'No phone yet' : 'Linking') : 'Local'}
           </span>
         </div>
       }>
