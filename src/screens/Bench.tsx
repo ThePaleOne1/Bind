@@ -147,7 +147,8 @@ export default function Bench() {
     getMeta<Draft>(DRAFT_KEY).then((m) => {
       const d = m?.value
       if (!alive || !d || !d.runs.some((r) => r.attempts.length)) return
-      if (d.deckNames.join('|') !== deck.map((c) => c.name).join('|')) { clearDraft(); return }
+      // A run from a different deck is kept, not dropped: put the deck back to pick it up.
+      if (d.deckNames.join('|') !== deck.map((c) => c.name).join('|')) { toast(`An unsent run of ${d.runs.filter((r) => r.attempts.length).length} cards is saved from a different deck; restore that deck to continue it`); return }
       sessionId.current = d.id
       crops.current = d.crops
       setRuns(d.runs); setIdx(Math.min(d.idx, deck.length - 1))
