@@ -122,12 +122,12 @@ export function Sheet({ open, onClose, children }: { open: boolean; onClose: () 
     <AnimatePresence>
       {open && (
         <>
-          <motion.div className="sheet-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
+          <motion.div className="sheet-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1, pointerEvents: 'auto' }} exit={{ opacity: 0, pointerEvents: 'none' }} onClick={onClose} />
           <motion.div
             className="sheet"
             initial={{ y: desktop ? 24 : '100%', opacity: desktop ? 0 : 0.6, scale: desktop ? 0.98 : 1 }}
             animate={{ y: 0, opacity: 1, scale: 1 }}
-            exit={{ y: desktop ? 24 : '100%', opacity: desktop ? 0 : 0.6 }}
+            exit={{ y: desktop ? 24 : '100%', opacity: desktop ? 0 : 0.6, pointerEvents: 'none' }}
             transition={{ type: 'spring', stiffness: 420, damping: 40 }}
             drag={desktop ? false : 'y'}
             dragConstraints={{ top: 0, bottom: 0 }}
