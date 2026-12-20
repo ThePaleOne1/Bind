@@ -23,16 +23,11 @@ export const imageUrl = (base: string | null | undefined, q: 'low' | 'high' = 'l
 
 let indexCache: { entries: IndexEntry[]; sets: Record<string, SetInfo> } | null = null
 
-export async function loadIndex(force = false) {
-  if (indexCache && !force) return indexCache
-  const stored = await getMeta<{ entries: IndexEntry[]; sets: Record<string, SetInfo> }>(INDEX_KEY)
-  if (stored && !force && Date.now() - stored.at < INDEX_TTL) {
-    indexCache = stored.value
-    void fillSetCodes(indexCache)
-    return indexCache
-  }
+/** The catalogue from the API; every request gives up after `timeoutMs` so a stalled API rejects instead of hanging. */
+async function fetchIndex(timeoutMs: number): Promise<{ entries: IndexEntry[]; sets: Record<string, SetInfo> }> {
+  const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), timeoutMs); const signal = ctl.signal
   try {
-    const [cardsRes, setsRes] = await Promise.all([fetch(`${API}/cards`), fetch(`${API}/sets`)])
+    const [cardsRes, setsRes] = await Promise.all([fetch(`${API}/cards`, { signal }), fetch(`${API}/sets`, { signal })])
     const cards: any[] = await cardsRes.json()
     const setsArr: any[] = await setsRes.json()
     const sets: Record<string, SetInfo> = {}
@@ -49,7 +44,7 @@ export async function loadIndex(force = false) {
     // tells a Japanese card from the English card with the same number. Without the
     // Japanese catalogue the app can only ever land on the English look-alike.
     try {
-      const [jc, js] = await Promise.all([fetch(`${API_JA}/cards`), fetch(`${API_JA}/sets`)])
+      const [jc, js] = await Promise.all([fetch(`${API_JA}/cards`, { signal }), fetch(`${API_JA}/sets`, { signal })])
       const jcards: any[] = await jc.json()
       const jsets: any[] = await js.json()
       for (const s of jsets) {
@@ -60,7 +55,29 @@ export async function loadIndex(force = false) {
         entries.push({ id: `ja:${c.id}`, n: normNumber(c.localId), name: c.name, set: setId, total: sets[setId]?.total ?? 0, img: c.image ?? null, lang: 'ja' })
       }
     } catch { /* the English catalogue alone is still useful */ }
-    indexCache = { entries, sets }
+    return { entries, sets }
+  } finally { clearTimeout(timer) }
+}
+
+let refreshing: Promise<void> | null = null
+/** Refresh a stale stored catalogue without holding anyone up; one refresh at a time. */
+function refreshIndex() {
+  refreshing ??= fetchIndex(120_000).then(async (idx) => { indexCache = idx; await setMeta(INDEX_KEY, idx); void fillSetCodes(idx) }).catch(() => undefined).finally(() => { refreshing = null })
+}
+
+export async function loadIndex(force = false) {
+  if (indexCache && !force) return indexCache
+  const stored = await getMeta<{ entries: IndexEntry[]; sets: Record<string, SetInfo> }>(INDEX_KEY)
+  if (stored && !force) {
+    // Any stored catalogue is good enough to start with: a stale one refreshes in the
+    // background (the API can take minutes), a fresh one is simply used.
+    indexCache = stored.value
+    void fillSetCodes(indexCache)
+    if (Date.now() - stored.at >= INDEX_TTL) refreshIndex()
+    return indexCache
+  }
+  try {
+    indexCache = await fetchIndex(90_000)
     await setMeta(INDEX_KEY, indexCache)
     void fillSetCodes(indexCache)
     return indexCache
