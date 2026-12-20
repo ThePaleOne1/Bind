@@ -5,7 +5,7 @@ import { db } from '../data/db'
 import { indexStatus, loadIndex } from '../api/tcgdex'
 import { useSettings } from '../store/settings'
 import { exportJson, importJson } from '../store/collection'
-import { signIn, signUp, signOut, supabase, syncNow, useAuth } from '../sync/supabase'
+import { signIn, signUp, signOut, setPassword, supabase, syncNow, useAuth } from '../sync/supabase'
 import { Stepper, Switch, Title, TitleBar, toast } from '../components/ui'
 import { useNavigate } from 'react-router-dom'
 import { fmtAud } from '../utils/price'
@@ -67,6 +67,7 @@ export default function Settings() {
   const [busy, setBusy] = useState(false)
   const [email, setEmail] = useState('')
   const [pw, setPw] = useState('')
+  const [newPw, setNewPw] = useState('')
   const [showKeys, setShowKeys] = useState(false)
   const counts = useLiveQuery(async () => ({
     owned: (await db.owned.filter((o) => !o.deleted).toArray()).reduce((n, o) => n + o.qty, 0),
@@ -94,6 +95,11 @@ export default function Settings() {
   const doSignIn = async () => {
     setBusy(true)
     try { await signIn(email.trim(), pw); toast('Signed in') } catch (e: any) { toast(e.message ?? 'Sign-in failed') } finally { setBusy(false) }
+  }
+  const doSetPassword = async () => {
+    if (!window.confirm(`Set a new password for ${auth.session?.user.email}? Sign in with it on the other device.`)) return
+    setBusy(true)
+    try { await setPassword(newPw); setNewPw(''); toast('Password changed') } catch (e: any) { toast(e.message ?? 'Could not change the password') } finally { setBusy(false) }
   }
   const doSignUp = async () => {
     if (!window.confirm(`Create a new account for ${email.trim()}? Use Sign in if you already have one.`)) return
@@ -178,6 +184,10 @@ export default function Settings() {
                   <button className="iconbtn" onClick={() => syncNow()} disabled={auth.syncing}><RefreshCw size={18} className={auth.syncing ? 'spin' : ''} /></button>
                   <button className="iconbtn iconbtn--ghost" onClick={() => signOut()}><LogOut size={18} /></button>
                 </div>
+              </div>
+              <div className="setting" style={{ flexDirection: 'column', alignItems: 'stretch' }}>
+                <input className="input" placeholder="New password (for signing in elsewhere)" type="password" autoComplete="new-password" value={newPw} onChange={(e) => setNewPw(e.target.value)} />
+                <button className="btn btn--ghost" onClick={doSetPassword} disabled={busy || newPw.length < 6}>Set a new password</button>
               </div>
             </>
           )}

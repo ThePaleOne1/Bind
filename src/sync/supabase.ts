@@ -63,6 +63,13 @@ export async function signUp(email: string, password: string) {
   if (error) throw error
 }
 export async function signOut() { await supabase()?.auth.signOut() }
+/** A signed-in device can set a new password without the old one (for the other device). */
+export async function setPassword(password: string) {
+  const sb = supabase()
+  if (!sb) throw new Error('Supabase not configured')
+  const { error } = await sb.auth.updateUser({ password })
+  if (error) throw error
+}
 
 /** The bench deck lives in local storage; a copy in the account's user metadata survives a cleared browser. */
 export async function backupDeck(cards: BenchCard[] | null) {
