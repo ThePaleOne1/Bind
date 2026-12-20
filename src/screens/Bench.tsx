@@ -135,7 +135,7 @@ export default function Bench() {
   }
   const clearDraft = () => { db.meta.delete(DRAFT_KEY).catch(() => {}) }
   // The Desk says when it has saved the file; only then is the run safe to drop here.
-  useEffect(() => onCompanion((m) => { if (m.type === 'report-ack' && m.report?.id === sessionId.current) { clearDraft(); setSentNote(null); toast('The Desk has saved this bench') } }), [])
+  useEffect(() => onCompanion((m) => { if (m.type === 'report-ack' && m.report?.id === sessionId.current) { clearDraft(); setSentNote(null); setRuns([]); crops.current = []; setIdx(0); sessionId.current = Math.random().toString(36).slice(2, 8); toast('The Desk has saved this bench; ready for the next one') } }), [])
   const saveDeck = (next: BenchCard[]) => { setSettings({ benchCards: next }); void backupDeck(next) }
 
   useEffect(() => {
