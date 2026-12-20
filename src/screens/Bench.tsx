@@ -137,6 +137,10 @@ export default function Bench() {
   // The Desk says when it has saved the file; only then is the run safe to drop here.
   useEffect(() => onCompanion((m) => { if (m.type === 'report-ack' && m.report?.id === sessionId.current) { clearDraft(); setSentNote(null); setRuns([]); crops.current = []; setIdx(0); sessionId.current = Math.random().toString(36).slice(2, 8); toast('The Desk has saved this bench; ready for the next one') } }), [])
   const saveDeck = (next: BenchCard[]) => { setSettings({ benchCards: next }); void backupDeck(next) }
+  // Sheets are opened one after another, never over one another: two backdrops crossing
+  // left a dead one over the screen. Every edit returns to the deck list.
+  const after = (f: () => void) => setTimeout(f, 340)
+  const backToList = () => after(() => setEditing(true))
 
   useEffect(() => {
     let alive = true
@@ -305,20 +309,20 @@ export default function Bench() {
   const pickCard = async (id: string) => {
     setAdding(false)
     try {
-      const c = await getCard(id, { quick: true })
+      const [c] = await Promise.all([getCard(id, { quick: true }), new Promise((r) => setTimeout(r, 340))])
       const options = finishesOf(c)
       setPending({ id, name: `${c.name}${c.lang === 'ja' ? ' (JP)' : ''}`, number: `${c.localId}/${c.setTotal || '?'} · ${printedCode(c.setId).toUpperCase()}`, options, finish: options[0], ...(c.lang === 'ja' ? { lang: 'ja' as const } : {}) })
-    } catch { toast('Could not load that card') }
+    } catch { toast('Could not load that card'); backToList() }
   }
   const addPending = () => {
     if (!pending) return
     saveDeck([...deck, { name: pending.name, number: pending.number, expected: [pending.id], finish: pending.finish, ...(pending.lang ? { lang: pending.lang } : {}) }])
-    setPending(null)
+    setPending(null); backToList()
   }
   const addUnlisted = () => {
     if (!unlisted || !unlisted.name.trim()) return
     saveDeck([...deck, { name: `${unlisted.name.trim()}${unlisted.ja ? ' (JP)' : ''}`, number: unlisted.number.trim() || '—', expected: [], finish: unlisted.finish, note: 'not in the catalogue', ...(unlisted.ja ? { lang: 'ja' as const } : {}) }])
-    setUnlisted(null)
+    setUnlisted(null); backToList()
   }
   const resetDeck = () => { setSettings({ benchCards: null }); setRuns([]); setIdx(0); clearDraft() }
   const discardRun = () => { setRuns([]); crops.current = []; setIdx(0); sessionId.current = Math.random().toString(36).slice(2, 8); clearDraft(); toast('Run discarded') }
@@ -392,10 +396,10 @@ export default function Bench() {
           <div className="row row--between">
             <span className="title title--sm">Test deck</span>
             <div className="row" style={{ gap: 6 }}>
-              {runs.length > 0 && <button className="btn btn--sm btn--ghost" onClick={() => { setEditing(false); discardRun() }}>Discard run</button>}
+              {runs.length > 0 && <button className="btn btn--sm btn--ghost" onClick={discardRun}>Discard run</button>}
               {benchCards && <button className="btn btn--sm btn--ghost" onClick={resetDeck}>Reset</button>}
-              <button className="btn btn--sm btn--ghost" onClick={() => { setEditing(false); setUnlisted({ name: '', number: '', finish: 'normal', ja: false }) }}>Unlisted</button>
-              <button className="btn btn--sm btn--accent" onClick={() => { setEditing(false); setAdding(true) }}><Plus size={14} /> Add card</button>
+              <button className="btn btn--sm btn--ghost" onClick={() => { setEditing(false); after(() => setUnlisted({ name: '', number: '', finish: 'normal', ja: false })) }}>Unlisted</button>
+              <button className="btn btn--sm btn--accent" onClick={() => { setEditing(false); after(() => setAdding(true)) }}><Plus size={14} /> Add card</button>
             </div>
           </div>
           <div className="stack" style={{ gap: 6 }}>
@@ -411,8 +415,8 @@ export default function Bench() {
           </div>
         </div>
       </Sheet>
-      <SearchSheet open={adding} onClose={() => setAdding(false)} onPick={(id) => void pickCard(id)} />
-      <Sheet open={!!pending} onClose={() => setPending(null)}>
+      <SearchSheet open={adding} onClose={() => { setAdding(false); backToList() }} onPick={(id) => void pickCard(id)} />
+      <Sheet open={!!pending} onClose={() => { setPending(null); backToList() }}>
         {pending && (
           <div className="stack">
             <span className="title title--sm">Which finish is your copy?</span>
@@ -422,7 +426,7 @@ export default function Bench() {
           </div>
         )}
       </Sheet>
-      <Sheet open={!!unlisted} onClose={() => setUnlisted(null)}>
+      <Sheet open={!!unlisted} onClose={() => { setUnlisted(null); backToList() }}>
         {unlisted && (
           <div className="stack">
             <span className="title title--sm">A card the catalogue lacks</span>
