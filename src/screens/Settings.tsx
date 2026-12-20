@@ -5,7 +5,7 @@ import { db } from '../data/db'
 import { indexStatus, loadIndex } from '../api/tcgdex'
 import { useSettings } from '../store/settings'
 import { exportJson, importJson } from '../store/collection'
-import { signIn, signOut, supabase, syncNow, useAuth } from '../sync/supabase'
+import { signIn, signUp, signOut, supabase, syncNow, useAuth } from '../sync/supabase'
 import { Stepper, Switch, Title, TitleBar, toast } from '../components/ui'
 import { useNavigate } from 'react-router-dom'
 import { fmtAud } from '../utils/price'
@@ -95,6 +95,11 @@ export default function Settings() {
     setBusy(true)
     try { await signIn(email.trim(), pw); toast('Signed in') } catch (e: any) { toast(e.message ?? 'Sign-in failed') } finally { setBusy(false) }
   }
+  const doSignUp = async () => {
+    if (!window.confirm(`Create a new account for ${email.trim()}? Use Sign in if you already have one.`)) return
+    setBusy(true)
+    try { await signUp(email.trim(), pw); toast('Account created and signed in') } catch (e: any) { toast(e.message ?? 'Could not create the account') } finally { setBusy(false) }
+  }
   const wipe = async () => {
     if (!confirm('Delete every scan and owned card on this device? Artists and binder stay.')) return
     await db.owned.clear(); await db.scans.clear()
@@ -161,7 +166,8 @@ export default function Settings() {
               <input className="input" placeholder="Email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
               <input className="input" placeholder="Password" type="password" autoComplete="current-password" value={pw} onChange={(e) => setPw(e.target.value)} />
               <button className="btn btn--accent" onClick={doSignIn} disabled={busy || !email || pw.length < 6}>Sign in</button>
-              <div className="setting__sub">First sign-in creates the account.</div>
+              <button className="btn btn--ghost" onClick={doSignUp} disabled={busy || !email || pw.length < 6}>Create account</button>
+              <div className="setting__sub">Use the same account on the phone and the desk; the Desk link is per account.</div>
             </div>
           )}
           {auth.session && (

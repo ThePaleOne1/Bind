@@ -50,11 +50,17 @@ export async function signIn(email: string, password: string) {
   const sb = supabase()
   if (!sb) throw new Error('Supabase not configured')
   const { error } = await sb.auth.signInWithPassword({ email, password })
-  if (error) {
-    // first time: create the account
-    const { error: e2 } = await sb.auth.signUp({ email, password })
-    if (e2) throw e2
-  }
+  // Never fall through to creating an account: a mistyped email would quietly become a
+  // new, empty account on its own link channel. Supabase answers a wrong password and an
+  // unknown email with the same message, so say both.
+  if (error) throw new Error(/invalid login credentials/i.test(error.message) ? 'Wrong email or password (or no account yet: use Create account)' : error.message)
+}
+/** Create the account; an existing email is reported, not signed in. */
+export async function signUp(email: string, password: string) {
+  const sb = supabase()
+  if (!sb) throw new Error('Supabase not configured')
+  const { error } = await sb.auth.signUp({ email, password })
+  if (error) throw error
 }
 export async function signOut() { await supabase()?.auth.signOut() }
 
