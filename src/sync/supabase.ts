@@ -78,8 +78,11 @@ export async function backupDeck(cards: BenchCard[] | null) {
   try { await sb.auth.updateUser({ data: { benchCards: cards } }) } catch { /* next edit tries again */ }
 }
 function restoreDeck(session: Session | null) {
-  const cards = session?.user.user_metadata?.benchCards as BenchCard[] | undefined
-  if (Array.isArray(cards) && cards.length && useSettings.getState().benchCards == null) useSettings.getState().set({ benchCards: cards })
+  if (!session) return
+  const cards = session.user.user_metadata?.benchCards as BenchCard[] | undefined
+  const local = useSettings.getState().benchCards
+  if (Array.isArray(cards) && cards.length && local == null) useSettings.getState().set({ benchCards: cards })
+  else if (local && !(Array.isArray(cards) && cards.length)) void backupDeck(local)   // first sign-in with an edited deck: copy it up now
 }
 
 // ---------- sync ----------
