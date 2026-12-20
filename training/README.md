@@ -16,6 +16,10 @@ Run everything from `bind-training\synth` with `..\venv\Scripts\python` (`THREAD
 - `refine_all.py <coarse.onnx> <start.pt> <out.onnx> [epochs] [synthN] [realX]`: the shipped recipe —
   fine-tune the refiner on every verified corpus corner (x realX with augmentation) plus synthetic patches.
   `refine_real.py` is the leave-one-bench-out check of the same (`HOLD=bench,bench`).
+- `coarse_real.py <start.pt> <out.onnx> [epochs] [synthN] [realX]`: the same idea for the coarse detector —
+  fine-tune on the verified corpus frames (random crop-and-rescale, flips, colour jitter) plus a synthetic
+  subsample; `HOLD=bench,bench` holds benches out for the honest check. The shipped coarse model is run 7
+  (run 5 → run 6 on all renders incl. the black tray → 6 epochs of this on all 11 benches).
 - `perbench.py`, `stage_table.py`, `br_table.py`, `side_black.py`, `viz_corner.py`, `gallery.py`: per-bench,
   per-stage and per-corner diagnostics and pictures.
 
